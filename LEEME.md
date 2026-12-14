@@ -62,3 +62,10 @@ Pestaña **Actions → Prueba con datos históricos → Run workflow**, y pones 
 - Sin apalancamiento, el bot como mucho invierte todo el saldo en una operación. Con stops de alrededor de un 0,5-1%, cada operación suele ganar o perder entre 0,5€ y 2€ con 100€ de capital.
 - Las comisiones (0,25% al entrar y 0,25% al salir) son el gran enemigo de esta estrategia. Mira siempre cuánto se lleva el apartado de comisiones en las pruebas.
 - Hacienda: cada venta es una ganancia o pérdida patrimonial que tendrás que declarar.
+
+## Novedades (15-12-2026)
+
+- Velas de **1 minuto** (antes 5).
+- Además de Bitcoin, vigila acciones de EE. UU.: SPY, QQQ, Apple, Nvidia, Tesla, Microsoft, Amazon, Meta y AMD. En cada minuto evalúa todas y entra en la que tenga la mejor nota (una posición cada vez).
+- Las acciones son **solo simulación** (precios de Yahoo Finance, comisión tipo Interactive Brokers: 0,05 % con mínimo 1 €) hasta conectar una cuenta real de Interactive Brokers.
+- Cada compra y venta se publica en la issue **"Operaciones en directo"**.

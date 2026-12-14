@@ -24,13 +24,17 @@ def cargar_config() -> dict:
     return json.loads((AQUI / "config.json").read_text(encoding="utf-8"))
 
 
+def cripto(cfg: dict) -> dict:
+    return next(m for m in cfg["mercados"] if m["tipo"] == "cripto")
+
+
 def descargar_velas(cfg: dict, dias: int) -> pd.DataFrame:
     import ccxt
     ex = getattr(ccxt, cfg["exchange"])({"enableRateLimit": True})
     desde = ex.milliseconds() - dias * 86_400_000
     filas = []
     while True:
-        lote = ex.fetch_ohlcv(cfg["par"], "5m", since=desde, limit=1000)
+        lote = ex.fetch_ohlcv(cripto(cfg)["simbolo"], f"{cfg.get('vela_minutos', 1)}m", since=desde, limit=1000)
         if not lote:
             break
         filas += lote
@@ -63,9 +67,10 @@ def leer_csv(ruta: str) -> pd.DataFrame:
 
 def simular(velas: pd.DataFrame, cfg: dict, verbose: bool = True) -> dict:
     hor = st.Horario.desde_config(cfg)
-    com = cfg["costes"]["comision_pct"] / 100
-    desl = cfg["costes"]["deslizamiento_pct"] / 100
-    df = st.preparar(velas)
+    vmin = cfg.get("vela_minutos", 1)
+    com = cfg["costes"]["cripto"]["comision_pct"] / 100
+    desl = cfg["costes"]["cripto"]["deslizamiento_pct"] / 100
+    df = st.preparar(velas, 1440 // vmin)
 
     saldo = cfg["saldo_inicial_simulacion"]
     racha = 0
@@ -77,7 +82,7 @@ def simular(velas: pd.DataFrame, cfg: dict, verbose: bool = True) -> dict:
     for dia in dias:
         if parado or not st.es_dia_operable(dia, cfg):
             continue
-        sesion = st.datos_sesion(df, dia, hor)
+        sesion = st.datos_sesion(df, dia, hor, vmin)
         if sesion is None:
             continue
         ini = hor.momento(dia, hor.fin_rango)
@@ -86,7 +91,7 @@ def simular(velas: pd.DataFrame, cfg: dict, verbose: bool = True) -> dict:
         saldo_inicio, ops_hoy, pos = saldo, 0, None
 
         for ts, v in velas_dia.iterrows():
-            cierre_vela = ts + pd.Timedelta(minutes=5)
+            cierre_vela = ts + pd.Timedelta(minutes=vmin)
             if pos is not None:
                 salida = st.motivo_salida(v["low"], v["high"], cierre_vela, pos, hor, cfg)
                 if salida:
@@ -116,10 +121,10 @@ def simular(velas: pd.DataFrame, cfg: dict, verbose: bool = True) -> dict:
                 if saldo < cfg["riesgo"]["saldo_minimo_para_parar"]:
                     parado = True
                 break
-            senal = st.evaluar_entrada(df, ts, sesion, hor, cfg)
+            senal = st.evaluar_entrada(df, ts, sesion, hor, cfg, com)
             if senal is None:
                 continue
-            importe, rp = st.tamano_posicion(saldo, senal, racha, cfg)
+            importe, rp = st.tamano_posicion(saldo, senal, racha, cfg, com)
             if importe <= 0:
                 continue
             precio_ej = senal.precio * (1 + desl)
@@ -151,7 +156,7 @@ def resumen(ops: list, curva: list, cfg: dict) -> dict:
         "factor_beneficio": round(g / p, 2) if p > 0 else None,
         "caida_maxima_pct": round(max_dd, 1),
         "comisiones_aprox_eur": round(sum(o["importe_eur"] for o in ops)
-                                      * 2 * cfg["costes"]["comision_pct"] / 100, 2),
+                                      * 2 * cfg["costes"]["cripto"]["comision_pct"] / 100, 2),
         "detalle": ops,
     }
 

@@ -1,8 +1,60 @@
 {
   "modo": "simulacion",
   "exchange": "bitvavo",
-  "par": "BTC/EUR",
   "saldo_inicial_simulacion": 1000.0,
+  "vela_minutos": 1,
+  "mercados": [
+    {
+      "tipo": "cripto",
+      "simbolo": "BTC/EUR",
+      "nombre": "Bitcoin"
+    },
+    {
+      "tipo": "accion",
+      "simbolo": "SPY",
+      "nombre": "S&P 500 (SPY)"
+    },
+    {
+      "tipo": "accion",
+      "simbolo": "QQQ",
+      "nombre": "Nasdaq 100 (QQQ)"
+    },
+    {
+      "tipo": "accion",
+      "simbolo": "AAPL",
+      "nombre": "Apple"
+    },
+    {
+      "tipo": "accion",
+      "simbolo": "NVDA",
+      "nombre": "Nvidia"
+    },
+    {
+      "tipo": "accion",
+      "simbolo": "TSLA",
+      "nombre": "Tesla"
+    },
+    {
+      "tipo": "accion",
+      "simbolo": "MSFT",
+      "nombre": "Microsoft"
+    },
+    {
+      "tipo": "accion",
+      "simbolo": "AMZN",
+      "nombre": "Amazon"
+    },
+    {
+      "tipo": "accion",
+      "simbolo": "META",
+      "nombre": "Meta"
+    },
+    {
+      "tipo": "accion",
+      "simbolo": "AMD",
+      "nombre": "AMD"
+    }
+  ],
   "horario_nueva_york": {
     "apertura": "09:30",
     "minutos_rango_apertura": 15,
@@ -11,7 +63,7 @@
   },
   "senal": {
     "volumen_minimo_vs_media": 1.2,
-    "max_extension_atr": 1.0,
+    "max_extension_atr": 2.0,
     "puntuacion_minima": 0.4,
     "colchon_atr_stop": 0.25,
     "stop_minimo_pct": 0.5,
@@ -19,6 +71,12 @@
     "beneficio_riesgo": 2.0,
     "objetivo_minimo_pct": 1.0,
     "minutos_maximos_operacion": 90
+  },
+  "ajustes_senal": {
+    "accion": {
+      "stop_minimo_pct": 0.25,
+      "objetivo_minimo_pct": 0.5
+    }
   },
   "riesgo": {
     "riesgo_min_pct": 2.0,
@@ -30,8 +88,15 @@
     "orden_minima_eur": 5.0
   },
   "costes": {
-    "comision_pct": 0.25,
-    "deslizamiento_pct": 0.05
+    "cripto": {
+      "comision_pct": 0.25,
+      "deslizamiento_pct": 0.05
+    },
+    "accion": {
+      "comision_pct": 0.05,
+      "comision_min_eur": 1.0,
+      "deslizamiento_pct": 0.03
+    }
   },
   "dias_sin_operar": [
     "2026-12-25",

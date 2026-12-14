@@ -47,8 +47,9 @@ def es_dia_operable(dia: date, cfg: dict) -> bool:
 
 
 # ---------------------------------------------------------------- indicadores
-def preparar(velas: pd.DataFrame) -> pd.DataFrame:
-    """velas: índice UTC (velas de 5 min) y columnas open, high, low, close, volume."""
+def preparar(velas: pd.DataFrame, span_tendencia: int = 288) -> pd.DataFrame:
+    """velas: índice UTC y columnas open, high, low, close, volume.
+    span_tendencia: nº de velas de la media de tendencia (más o menos un día)."""
     df = velas.copy()
     prev_close = df["close"].shift(1)
     tr = pd.concat([df["high"] - df["low"],
@@ -56,17 +57,17 @@ def preparar(velas: pd.DataFrame) -> pd.DataFrame:
                     (df["low"] - prev_close).abs()], axis=1).max(axis=1)
     df["atr"] = tr.rolling(14, min_periods=5).mean()
     df["vol_media"] = df["volume"].shift(1).rolling(20, min_periods=5).mean()
-    df["ema_tendencia"] = df["close"].ewm(span=288, adjust=False).mean()  # ~1 día
+    df["ema_tendencia"] = df["close"].ewm(span=span_tendencia, adjust=False).mean()
     return df
 
 
-def datos_sesion(df: pd.DataFrame, dia: date, hor: Horario) -> dict | None:
+def datos_sesion(df: pd.DataFrame, dia: date, hor: Horario, vela_min: int = 5) -> dict | None:
     """Rango de apertura y VWAP de la sesión de ese día. None si faltan datos."""
     ini = hor.momento(dia, hor.apertura)
     fin_rango = hor.momento(dia, hor.fin_rango)
     rango = df[(df.index >= ini) & (df.index < fin_rango)]
-    esperadas = int((fin_rango - ini) / pd.Timedelta(minutes=5))
-    if len(rango) < esperadas:
+    esperadas = int((fin_rango - ini) / pd.Timedelta(minutes=vela_min))
+    if len(rango) < max(1, int(esperadas * 0.8)):  # tolera alguna vela sin operaciones
         return None
     sesion = df[df.index >= ini]
     tipico = (sesion["high"] + sesion["low"] + sesion["close"]) / 3
@@ -90,10 +91,12 @@ class Senal:
 
 
 def evaluar_entrada(df: pd.DataFrame, ts: pd.Timestamp, sesion: dict,
-                    hor: Horario, cfg: dict) -> Senal | None:
-    """Mira la vela de 5 min que empieza en `ts` (ya cerrada) y decide si comprar."""
+                    hor: Horario, cfg: dict, comision: float | None = None) -> Senal | None:
+    """Mira la vela que empieza en `ts` (ya cerrada) y decide si comprar.
+    comision: fracción por lado (0.0025 = 0,25 %)."""
     s = cfg["senal"]
-    comision = cfg["costes"]["comision_pct"] / 100
+    if comision is None:
+        comision = cfg["costes"]["comision_pct"] / 100
     dia = ts.tz_convert(NY).date()
     if not (hor.momento(dia, hor.fin_rango) <= ts < hor.momento(dia, hor.fin_entradas)):
         return None
@@ -159,10 +162,12 @@ def riesgo_pct(puntuacion: float, racha_perdidas: int, cfg: dict) -> float:
     return base
 
 
-def tamano_posicion(saldo: float, senal: Senal, racha_perdidas: int, cfg: dict) -> tuple[float, float]:
+def tamano_posicion(saldo: float, senal: Senal, racha_perdidas: int, cfg: dict,
+                    comision: float | None = None) -> tuple[float, float]:
     """Devuelve (euros a invertir, % de riesgo usado). 0 si no llega al mínimo."""
     r = cfg["riesgo"]
-    comision = cfg["costes"]["comision_pct"] / 100
+    if comision is None:
+        comision = cfg["costes"]["comision_pct"] / 100
     rp = riesgo_pct(senal.puntuacion, racha_perdidas, cfg)
     dist_stop = (senal.precio - senal.stop) / senal.precio
     # pérdida si salta el stop = importe * (distancia al stop + 2 comisiones)
