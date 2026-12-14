@@ -1,0 +1,72 @@
+{
+  "saldo_simulacion": 994.4999,
+  "racha_perdidas": 1,
+  "posicion": null,
+  "parado": false,
+  "ventanas": {
+    "europa_apertura": {
+      "dia": "2026-12-14",
+      "ops": 0,
+      "anunciada": false,
+      "terminada": false
+    },
+    "eeuu_apertura": {
+      "dia": "2026-12-14",
+      "ops": 0,
+      "anunciada": false,
+      "terminada": false
+    },
+    "europa_cierre": {
+      "dia": "2026-12-14",
+      "ops": 0,
+      "anunciada": false,
+      "terminada": false
+    },
+    "eeuu_cierre": {
+      "dia": "2026-12-14",
+      "ops": 1,
+      "anunciada": true,
+      "terminada": true
+    },
+    "cripto_00": {
+      "dia": "2026-12-14",
+      "ops": 0,
+      "anunciada": false,
+      "terminada": false
+    },
+    "cripto_04": {
+      "dia": "2026-12-14",
+      "ops": 0,
+      "anunciada": false,
+      "terminada": false
+    },
+    "cripto_08": {
+      "dia": "2026-12-14",
+      "ops": 0,
+      "anunciada": false,
+      "terminada": false
+    },
+    "cripto_12": {
+      "dia": "2026-12-14",
+      "ops": 0,
+      "anunciada": false,
+      "terminada": false
+    },
+    "cripto_16": {
+      "dia": "2026-12-14",
+      "ops": 0,
+      "anunciada": true,
+      "terminada": true
+    },
+    "cripto_20": {
+      "dia": "2026-12-14",
+      "ops": 0,
+      "anunciada": true,
+      "terminada": false
+    }
+  },
+  "dia": {
+    "fecha": "2026-12-14",
+    "saldo_inicio": 1000.0
+  }
+}

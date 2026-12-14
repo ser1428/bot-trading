@@ -1,0 +1,2 @@
+modo,ventana,region,simbolo,nombre,entrada,salida,precio_entrada,precio_salida,importe_eur,riesgo_pct,puntuacion,motivo,comisiones_eur,resultado_eur,saldo_eur
+simulacion,eeuu_cierre,US,META,Meta,2026-12-14T20:28:23.618526+00:00,2026-12-14T20:40:59+00:00,662.6988,660.3319,980.0,3.23,0.41,stop,2.0,-5.5,994.5
