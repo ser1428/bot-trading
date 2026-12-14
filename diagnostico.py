@@ -38,5 +38,7 @@ for v in ventanas:
             if 2 * d < s["objetivo_minimo_pct"] / 100 or 2 * d <= 4 * com: c["no compensa comisiones"] += 1; continue
             sen = st.evaluar_entrada(dfp, ts, ses, v.hor, a.cfg, com)
             c["SEÑAL" if sen else "nota baja"] += 1
+            if sen:
+                c[f"señal {bot.hora_madrid(ts + pd.Timedelta(minutes=1))}"] += 1
         rango = (ses["rango_max"] - ses["rango_min"]) / ses["rango_min"] * 100
         print(f"{a.nombre:18} rango apertura {rango:.2f}% | " + ", ".join(f"{k}: {n}" for k, n in c.most_common()))
