@@ -1,0 +1,202 @@
+"""
+Estrategia: ruptura del rango de apertura de Wall Street + VWAP, en BTC/EUR.
+
+Toda la lógica de decisión está aquí, para que el backtest y el bot en vivo
+usen exactamente las mismas reglas.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date, datetime, time, timedelta
+from zoneinfo import ZoneInfo
+
+import numpy as np
+import pandas as pd
+
+NY = ZoneInfo("America/New_York")
+
+
+def _hora(txt: str) -> time:
+    h, m = txt.split(":")
+    return time(int(h), int(m))
+
+
+# ---------------------------------------------------------------- horario
+@dataclass
+class Horario:
+    apertura: time
+    fin_rango: time
+    fin_entradas: time
+    cierre_forzoso: time
+
+    @classmethod
+    def desde_config(cls, cfg: dict) -> "Horario":
+        h = cfg["horario_nueva_york"]
+        ap = _hora(h["apertura"])
+        fin_rango = (datetime.combine(date.today(), ap)
+                     + timedelta(minutes=h["minutos_rango_apertura"])).time()
+        return cls(ap, fin_rango, _hora(h["fin_entradas"]), _hora(h["cierre_forzoso"]))
+
+    def momento(self, dia: date, t: time) -> pd.Timestamp:
+        """Hora de Nueva York de ese día, convertida a UTC."""
+        return pd.Timestamp(datetime.combine(dia, t, tzinfo=NY)).tz_convert("UTC")
+
+
+def es_dia_operable(dia: date, cfg: dict) -> bool:
+    return dia.weekday() < 5 and dia.isoformat() not in cfg.get("dias_sin_operar", [])
+
+
+# ---------------------------------------------------------------- indicadores
+def preparar(velas: pd.DataFrame) -> pd.DataFrame:
+    """velas: índice UTC (velas de 5 min) y columnas open, high, low, close, volume."""
+    df = velas.copy()
+    prev_close = df["close"].shift(1)
+    tr = pd.concat([df["high"] - df["low"],
+                    (df["high"] - prev_close).abs(),
+                    (df["low"] - prev_close).abs()], axis=1).max(axis=1)
+    df["atr"] = tr.rolling(14, min_periods=5).mean()
+    df["vol_media"] = df["volume"].shift(1).rolling(20, min_periods=5).mean()
+    df["ema_tendencia"] = df["close"].ewm(span=288, adjust=False).mean()  # ~1 día
+    return df
+
+
+def datos_sesion(df: pd.DataFrame, dia: date, hor: Horario) -> dict | None:
+    """Rango de apertura y VWAP de la sesión de ese día. None si faltan datos."""
+    ini = hor.momento(dia, hor.apertura)
+    fin_rango = hor.momento(dia, hor.fin_rango)
+    rango = df[(df.index >= ini) & (df.index < fin_rango)]
+    esperadas = int((fin_rango - ini) / pd.Timedelta(minutes=5))
+    if len(rango) < esperadas:
+        return None
+    sesion = df[df.index >= ini]
+    tipico = (sesion["high"] + sesion["low"] + sesion["close"]) / 3
+    vol_acum = sesion["volume"].cumsum().replace(0, np.nan)
+    vwap = (tipico * sesion["volume"]).cumsum() / vol_acum
+    return {
+        "rango_max": float(rango["high"].max()),
+        "rango_min": float(rango["low"].min()),
+        "vwap": vwap,
+    }
+
+
+# ---------------------------------------------------------------- señal
+@dataclass
+class Senal:
+    precio: float
+    stop: float
+    objetivo: float
+    puntuacion: float
+    detalle: dict
+
+
+def evaluar_entrada(df: pd.DataFrame, ts: pd.Timestamp, sesion: dict,
+                    hor: Horario, cfg: dict) -> Senal | None:
+    """Mira la vela de 5 min que empieza en `ts` (ya cerrada) y decide si comprar."""
+    s = cfg["senal"]
+    comision = cfg["costes"]["comision_pct"] / 100
+    dia = ts.tz_convert(NY).date()
+    if not (hor.momento(dia, hor.fin_rango) <= ts < hor.momento(dia, hor.fin_entradas)):
+        return None
+
+    v = df.loc[ts]
+    precio, atr = float(v["close"]), float(v["atr"])
+    vwap = float(sesion["vwap"].get(ts, np.nan))
+    if any(np.isnan(x) for x in (atr, vwap)) or atr <= 0:
+        return None
+
+    rmax, rmin = sesion["rango_max"], sesion["rango_min"]
+    vol_ratio = float(v["volume"] / v["vol_media"]) if v["vol_media"] > 0 else 0.0
+    extension = (precio - rmax) / atr
+
+    # Reglas obligatorias (punto 7 del texto)
+    if precio <= rmax:                                  # tiene que romper el máximo del rango
+        return None
+    if precio <= vwap:                                  # por encima de la VWAP
+        return None
+    if vol_ratio < s["volumen_minimo_vs_media"]:        # con volumen creciente
+        return None
+    if extension > s["max_extension_atr"]:              # sin perseguir el precio
+        return None
+
+    # Stop bajo el nivel que invalida la operación (mínimo del rango con un pequeño
+    # colchón), objetivo a 2x el riesgo. Un stop muy pegado hace que las comisiones
+    # se coman el beneficio, por eso se usa la estructura y no un stop estrecho.
+    stop = rmin - s["colchon_atr_stop"] * atr
+    dist_stop = (precio - stop) / precio
+    if not (s["stop_minimo_pct"] / 100 <= dist_stop <= s["stop_maximo_pct"] / 100):
+        return None
+    objetivo = precio + s["beneficio_riesgo"] * (precio - stop)
+    mov_objetivo = (objetivo - precio) / precio
+    if mov_objetivo < s["objetivo_minimo_pct"] / 100 or mov_objetivo <= 4 * comision:
+        return None  # el movimiento esperado no compensa las comisiones
+
+    # "Análisis": calidad de la señal, de 0 a 1
+    rango_vela = float(v["high"] - v["low"])
+    componentes = {
+        "volumen": float(np.clip((vol_ratio - 1) / 2, 0, 1)),
+        "fuerza_sobre_vwap": float(np.clip((precio - vwap) / atr / 2, 0, 1)),
+        "tendencia_diaria": 1.0 if precio > float(v["ema_tendencia"]) else 0.0,
+        "cierre_en_maximos": float((precio - v["low"]) / rango_vela) if rango_vela > 0 else 0.5,
+    }
+    puntuacion = float(np.mean(list(componentes.values())))
+    if puntuacion < s["puntuacion_minima"]:
+        return None
+
+    componentes.update(vol_ratio=round(vol_ratio, 2), extension_atr=round(extension, 2),
+                       rango_max=rmax, rango_min=rmin, vwap=round(vwap, 2))
+    return Senal(precio, stop, objetivo, puntuacion, componentes)
+
+
+# ---------------------------------------------------------------- riesgo
+def riesgo_pct(puntuacion: float, racha_perdidas: int, cfg: dict) -> float:
+    """El bot decide cuánto arriesgar: más con señales buenas, menos tras pérdidas."""
+    r = cfg["riesgo"]
+    base = r["riesgo_min_pct"] + puntuacion * (r["riesgo_max_pct"] - r["riesgo_min_pct"])
+    if racha_perdidas >= 4:
+        base *= 0.25
+    elif racha_perdidas >= 2:
+        base *= 0.5
+    return base
+
+
+def tamano_posicion(saldo: float, senal: Senal, racha_perdidas: int, cfg: dict) -> tuple[float, float]:
+    """Devuelve (euros a invertir, % de riesgo usado). 0 si no llega al mínimo."""
+    r = cfg["riesgo"]
+    comision = cfg["costes"]["comision_pct"] / 100
+    rp = riesgo_pct(senal.puntuacion, racha_perdidas, cfg)
+    dist_stop = (senal.precio - senal.stop) / senal.precio
+    # pérdida si salta el stop = importe * (distancia al stop + 2 comisiones)
+    importe = saldo * rp / 100 / (dist_stop + 2 * comision)
+    importe = min(importe, saldo * r["max_posicion_pct_saldo"] / 100)
+    if importe < r["orden_minima_eur"]:
+        return 0.0, rp
+    return round(importe, 2), rp
+
+
+def puede_operar_hoy(saldo: float, saldo_inicio_dia: float, operaciones_hoy: int,
+                     cfg: dict) -> tuple[bool, str]:
+    r = cfg["riesgo"]
+    if saldo < r["saldo_minimo_para_parar"]:
+        return False, f"saldo {saldo:.2f}€ por debajo del mínimo ({r['saldo_minimo_para_parar']}€): bot parado"
+    if operaciones_hoy >= r["max_operaciones_dia"]:
+        return False, "máximo de operaciones del día alcanzado"
+    if saldo_inicio_dia > 0 and (saldo_inicio_dia - saldo) / saldo_inicio_dia * 100 >= r["perdida_max_dia_pct"]:
+        return False, "pérdida máxima diaria alcanzada"
+    return True, ""
+
+
+def motivo_salida(precio_min: float, precio_max: float, ahora: pd.Timestamp,
+                  pos: dict, hor: Horario, cfg: dict) -> tuple[str, float] | None:
+    """Comprueba stop, objetivo, tiempo máximo y cierre forzoso.
+    Si en el mismo intervalo se tocan stop y objetivo, se asume lo peor (stop)."""
+    if precio_min <= pos["stop"]:
+        return "stop", pos["stop"]
+    if precio_max >= pos["objetivo"]:
+        return "objetivo", pos["objetivo"]
+    entrada = pd.Timestamp(pos["hora_entrada"])
+    if ahora - entrada >= pd.Timedelta(minutes=cfg["senal"]["minutos_maximos_operacion"]):
+        return "tiempo", None
+    dia = entrada.tz_convert(NY).date()
+    if ahora >= hor.momento(dia, hor.cierre_forzoso):
+        return "cierre_sesion", None
+    return None
