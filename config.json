@@ -13,7 +13,8 @@
       "regiones": [
         "ES",
         "UK",
-        "DE"
+        "DE",
+        "CRIPTO"
       ]
     },
     {
@@ -24,7 +25,8 @@
       "fin_entradas": "10:30",
       "cierre": "11:30",
       "regiones": [
-        "US"
+        "US",
+        "CRIPTO"
       ]
     },
     {
@@ -37,7 +39,8 @@
       "regiones": [
         "ES",
         "UK",
-        "DE"
+        "DE",
+        "CRIPTO"
       ]
     },
     {
@@ -48,7 +51,8 @@
       "fin_entradas": "15:35",
       "cierre": "15:55",
       "regiones": [
-        "US"
+        "US",
+        "CRIPTO"
       ]
     }
   ],
@@ -167,6 +171,16 @@
       "simbolo": "ALV.DE",
       "nombre": "Allianz",
       "region": "DE"
+    },
+    {
+      "simbolo": "BTC/EUR",
+      "nombre": "Bitcoin",
+      "region": "CRIPTO"
+    },
+    {
+      "simbolo": "ETH/EUR",
+      "nombre": "Ethereum",
+      "region": "CRIPTO"
     }
   ],
   "senal": {
@@ -196,6 +210,10 @@
     "DE": {
       "stop_minimo_pct": 0.25,
       "objetivo_minimo_pct": 0.5
+    },
+    "CRIPTO": {
+      "stop_minimo_pct": 0.5,
+      "objetivo_minimo_pct": 1.0
     }
   },
   "riesgo": {
@@ -228,6 +246,10 @@
     "DE": {
       "comision_pct": 0.05,
       "comision_min_eur": 3.0,
+      "deslizamiento_pct": 0.05
+    },
+    "CRIPTO": {
+      "comision_pct": 0.25,
       "deslizamiento_pct": 0.05
     }
   }

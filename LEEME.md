@@ -63,9 +63,9 @@ Pestaña **Actions → Prueba con datos históricos → Run workflow**, y pones 
 - Las comisiones (0,25% al entrar y 0,25% al salir) son el gran enemigo de esta estrategia. Mira siempre cuánto se lleva el apartado de comisiones en las pruebas.
 - Hacienda: cada venta es una ganancia o pérdida patrimonial que tendrás que declarar.
 
-## Versión actual: solo bolsa (desde el 14-12-2026)
+## Versión actual: bolsa + cripto (desde el 14-12-2026)
 
-El bot opera **solo acciones**, en simulación (1.000 € ficticios), en cuatro ventanas de lunes a viernes (hora de Madrid):
+El bot opera **acciones y cripto (Bitcoin y Ethereum, en todas las ventanas)**, en simulación (1.000 € ficticios), en cuatro ventanas de lunes a viernes (hora de Madrid):
 
 | Ventana | Horario | Bolsas |
 |---|---|---|

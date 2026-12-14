@@ -1,5 +1,6 @@
 """
-Bot de trading en bolsa: aperturas y cierres de Europa (España, Reino Unido, Alemania) y EE. UU.
+Bot de trading: bolsa (España, Reino Unido, Alemania, EE. UU.) y cripto (Bitcoin, Ethereum),
+aprovechando las aperturas y cierres de las bolsas.
 
 Lo lanza GitHub Actions cada hora en días laborables. Cada ejecución se encarga de las
 "ventanas" de config.json que empiezan pronto (apertura y cierre de cada bolsa), vigila
@@ -141,7 +142,8 @@ class Accion:
         self.com_min = c.get("comision_min_eur", 0.0)
         self.impuesto = c.get("impuesto_compra_pct", 0.0) / 100
         self.desl = c["deslizamiento_pct"] / 100
-        self.span = 390 if self.region == "US" else 510     # ~1 sesión de velas de 1 min
+        self.es_cripto = "/" in self.simbolo                  # p. ej. BTC/EUR (Bitvavo)
+        self.span = 1440 if self.es_cripto else (390 if self.region == "US" else 510)  # ~1 día/sesión
         self.cfg = copy.deepcopy(cfg)
         self.cfg["senal"].update(cfg.get("ajustes_senal", {}).get(self.region, {}))
 
@@ -175,13 +177,33 @@ def _cortar_vela_abierta(df: pd.DataFrame) -> pd.DataFrame:
     return df[df.index + pd.Timedelta(minutes=1) <= ahora_utc()]
 
 
+_EX = {"ex": None}
+
+
+def exchange():
+    if _EX["ex"] is None:
+        import ccxt
+        _EX["ex"] = ccxt.bitvavo({"enableRateLimit": True})
+        _EX["ex"].load_markets()
+    return _EX["ex"]
+
+
 def velas(simbolos: list[str]) -> dict[str, pd.DataFrame]:
-    import yfinance as yf
+    res = {}
+    for s in [x for x in simbolos if "/" in x]:          # cripto: Bitvavo
+        try:
+            filas = exchange().fetch_ohlcv(s, "1m", limit=1000)
+            d = pd.DataFrame(filas, columns=["ts", "open", "high", "low", "close", "volume"])
+            d["ts"] = pd.to_datetime(d["ts"], unit="ms", utc=True)
+            res[s] = _cortar_vela_abierta(d.set_index("ts").astype(float))
+        except Exception as e:
+            log(f"Sin datos de {s}: {e!r}")
+    simbolos = [x for x in simbolos if "/" not in x]       # acciones: Yahoo Finance
     if not simbolos:
-        return {}
+        return res
+    import yfinance as yf
     crudo = yf.download(" ".join(simbolos), period="5d", interval="1m", group_by="ticker",
                         progress=False, auto_adjust=False, prepost=False, threads=True)
-    res = {}
     for s in simbolos:
         try:
             d = crudo[s] if isinstance(crudo.columns, pd.MultiIndex) else crudo
@@ -195,6 +217,8 @@ def velas(simbolos: list[str]) -> dict[str, pd.DataFrame]:
 
 
 def precio(simbolo: str) -> float:
+    if "/" in simbolo:
+        return float(exchange().fetch_ticker(simbolo)["last"])
     import yfinance as yf
     d = yf.download(simbolo, period="1d", interval="1m", progress=False, auto_adjust=False, prepost=False)
     if isinstance(d.columns, pd.MultiIndex):
