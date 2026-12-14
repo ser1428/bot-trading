@@ -5,7 +5,7 @@
   "parado": false,
   "ventanas": {
     "europa_apertura": {
-      "dia": "2026-12-14",
+      "dia": "2026-12-15",
       "ops": 0,
       "anunciada": false,
       "terminada": false
@@ -17,7 +17,7 @@
       "terminada": false
     },
     "europa_cierre": {
-      "dia": "2026-12-14",
+      "dia": "2026-12-15",
       "ops": 0,
       "anunciada": false,
       "terminada": false
@@ -62,11 +62,11 @@
       "dia": "2026-12-14",
       "ops": 0,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     }
   },
   "dia": {
-    "fecha": "2026-12-14",
-    "saldo_inicio": 1000.0
+    "fecha": "2026-12-15",
+    "saldo_inicio": 994.4999
   }
 }
