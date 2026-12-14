@@ -94,12 +94,24 @@ Todo está en `filtros.py`, y los ajustes en `config.json`, en el apartado `filt
 
   En ellas el bot busca rupturas de consolidaciones, usando el rango de los últimos 30 minutos en lugar del rango de apertura. Siguen activas las cuatro ventanas de apertura y cierre con su técnica original.
 - **Escáner de EE. UU.**: cada hora añade a la vigilancia hasta 8 acciones grandes y líquidas (más de 10 $ y más de 2.000 M$ de capitalización) que se mueven con volumen alto ese día. Suelen ser valores con noticias.
-- **Filtro de noticias**: no entra en un valor que presenta resultados hoy o los presentó la sesión anterior. En EE. UU. tampoco entra si hay un hecho relevante (8-K importante) en la SEC en las últimas 24 h.
+- **Noticias evaluadas, buenas o malas**: el bot no se limita a esquivarlas, sino que las valora con una nota de −1 (muy malas) a +1 (muy buenas). Para calcularla mira tres cosas:
+  - El tono de los titulares de las últimas 36 h, en inglés y en español. Los más recientes pesan más.
+  - La sorpresa de los resultados trimestrales frente a lo que esperaban los analistas.
+  - Los hechos relevantes (8-K) publicados en la SEC, solo en EE. UU.
+
+  Esa nota se suma a la nota de la señal (por 0,3). Las buenas noticias suben la nota, y con ella lo que se arriesga, y pueden hacer que compre con una señal técnica algo más floja. Las malas la bajan.
+
+  No compra en tres casos:
+  - Si la nota de las noticias es de −0,3 o menos.
+  - Si la empresa presenta resultados hoy y todavía no se conocen.
+  - Si hay un 8-K grave: quiebra, exclusión de cotización o cuentas no fiables.
+
+  El escáner también ordena sus candidatos por noticias y descarta los que las tienen malas.
 - **Time Machine**: antes de comprar, simula 5.000 veces el resto de la operación con 60 días de velas de 5 minutos a esa misma hora. Solo entra si el objetivo llega antes que el stop con la frecuencia necesaria para ganar dinero después de comisiones.
 - **Gestor de riesgo**: aplica estas reglas antes de cada orden:
   - Beneficio/riesgo de al menos 1,0 después de comisiones.
   - Pérdida máxima del 3 % del saldo por operación (si se supera, recorta el importe).
-  - Como mucho 8 operaciones al día.
+  - Sin límite de operaciones: si ve una buena oportunidad, la ejecuta (de una en una).
   - Respeta el margen que queda hasta la pérdida máxima diaria.
 
 Si una fuente de datos no responde, el filtro correspondiente se salta y lo anota en `bot.log`; el bot no se para.

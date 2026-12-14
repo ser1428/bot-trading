@@ -124,7 +124,8 @@ class Senal:
 
 
 def evaluar_entrada(df: pd.DataFrame, ts: pd.Timestamp, sesion: dict,
-                    hor: Horario, cfg: dict, comision: float | None = None) -> Senal | None:
+                    hor: Horario, cfg: dict, comision: float | None = None,
+                    puntuacion_minima: float | None = None) -> Senal | None:
     """Mira la vela que empieza en `ts` (ya cerrada) y decide si comprar.
     comision: fracción por lado (0.0025 = 0,25 %)."""
     s = cfg["senal"]
@@ -175,7 +176,7 @@ def evaluar_entrada(df: pd.DataFrame, ts: pd.Timestamp, sesion: dict,
         "cierre_en_maximos": float((precio - v["low"]) / rango_vela) if rango_vela > 0 else 0.5,
     }
     puntuacion = float(np.mean(list(componentes.values())))
-    if puntuacion < s["puntuacion_minima"]:
+    if puntuacion < (s["puntuacion_minima"] if puntuacion_minima is None else puntuacion_minima):
         return None
 
     componentes.update(vol_ratio=round(vol_ratio, 2), extension_atr=round(extension, 2),
@@ -216,7 +217,7 @@ def puede_operar_hoy(saldo: float, saldo_inicio_dia: float, operaciones_hoy: int
     r = cfg["riesgo"]
     if saldo < r["saldo_minimo_para_parar"]:
         return False, f"saldo {saldo:.2f}€ por debajo del mínimo ({r['saldo_minimo_para_parar']}€): bot parado"
-    if operaciones_hoy >= r["max_operaciones_dia"]:
+    if r.get("max_operaciones_dia") is not None and operaciones_hoy >= r["max_operaciones_dia"]:
         return False, "máximo de operaciones del día alcanzado"
     if saldo_inicio_dia > 0 and (saldo_inicio_dia - saldo) / saldo_inicio_dia * 100 >= r["perdida_max_dia_pct"]:
         return False, "pérdida máxima diaria alcanzada"
@@ -233,7 +234,7 @@ def revisar_orden(senal: Senal, importe: float, saldo: float, saldo_inicio_dia: 
     p, stop, obj = senal.precio, senal.stop, senal.objetivo
     if not stop or stop >= p:
         return 0.0, ["sin stop válido por debajo de la entrada"], ajustes
-    if operaciones_hoy >= r.get("max_operaciones_dia", 99):
+    if r.get("max_operaciones_dia") is not None and operaciones_hoy >= r["max_operaciones_dia"]:
         bloqueos.append(f"ya hay {operaciones_hoy} operaciones hoy (máximo {r['max_operaciones_dia']})")
     # beneficio/riesgo después de pagar comisiones de entrada y salida
     rr = (obj - p - 2 * comision * p) / (p - stop + 2 * comision * p)

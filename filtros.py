@@ -8,9 +8,10 @@ Aquí se han convertido en filtros automáticos para el bot:
 - Time Machine (trader-timemachine): antes de comprar, repite miles de veces la sesión
   usando velas de 5 minutos de los últimos ~60 días a esa misma hora, y mide si el
   objetivo se toca antes que el stop con la frecuencia necesaria para ganar dinero.
-- Noticias (trader-news / trader-analyst): no entra en un valor que presenta resultados
-  hoy (o los presentó ayer), ni en uno de EE. UU. con un hecho relevante (8-K importante)
-  en las últimas horas.
+- Noticias (trader-news / trader-analyst): valora si las noticias del valor son buenas o
+  malas para comprar (tono de los titulares recientes, sorpresa en los resultados
+  trimestrales y hechos relevantes 8-K en la SEC). Las buenas suben la nota de la señal
+  (y con ella lo que se arriesga), las malas la bajan, y las muy malas bloquean la compra.
 - Escáner de EE. UU. (trader-scanner): en cada ventana de EE. UU. añade a la lista fija
   las acciones grandes y líquidas que más se mueven ese día.
 
@@ -20,7 +21,9 @@ en bot.log) en lugar de bloquear el bot.
 from __future__ import annotations
 
 import json
+import math
 import random
+import re
 import urllib.request
 from datetime import date, timedelta
 
@@ -29,6 +32,88 @@ import pandas as pd
 # Puntos del formulario 8-K que mueven el precio (los mismos que usa trader-news)
 ITEMS_8K_IMPORTANTES = {"1.03", "1.05", "2.02", "2.04", "2.06", "3.01", "4.02", "5.01", "5.02"}
 UA_DEFECTO = "bot-trading-simulacion ser1428@users.noreply.github.com"
+
+# Puntos 8-K tan graves que no se compra pase lo que pase: quiebra, deja de cotizar,
+# las cuentas anteriores no son fiables
+ITEMS_8K_GRAVES = {"1.03", "3.01", "4.02"}
+
+# Vocabulario para valorar titulares (inglés y español). Peso positivo = bueno para comprar.
+# Inspirado en los KEYWORDS de trader-news, ampliado con tono a favor o en contra.
+VOCABULARIO = {
+    # --- a favor
+    r"beats?( (analyst |wall street |consensus )?(estimates|expectations|forecasts))?": 1.5,
+    r"tops? (estimates|expectations|forecasts)": 1.5, r"better[- ]than[- ]expected": 1.5,
+    r"raises? (its |full[- ]year |annual )?(guidance|outlook|forecast)": 2.0,
+    r"(record|all[- ]time high) (revenue|sales|profit|earnings|quarter)": 1.2,
+    r"upgrades?|upgraded": 1.5, r"price target (raised|hike)|raises? price target": 1.0,
+    r"(buy|outperform|overweight) rating": 0.8,
+    r"(share )?buyback|share repurchase": 1.0, r"(raises?|hikes?|boosts?) (its )?dividend": 1.0,
+    r"fda approv\w*|approval|approved": 1.0, r"wins? (a |the )?(contract|deal|order)|awarded": 1.0,
+    r"partnership|strategic (deal|agreement)|teams up": 0.6,
+    r"to be acquired|takeover (bid|offer)|buyout offer|agrees to be bought": 1.5,
+    r"surges?|soars?|jumps?|rall(y|ies)|skyrockets?|spikes?": 0.8,
+    r"strong (demand|growth|results|quarter)|profit (rises|jumps|grows)": 1.0,
+    r"supera (las )?(previsiones|estimaciones|expectativas)": 1.5,
+    r"(eleva|mejora) (sus |las )?(previsiones|perspectivas|objetivos)": 2.0,
+    r"beneficio récord|récord de (ventas|beneficio)": 1.2,
+    r"recompra de acciones|aumenta el dividendo": 1.0, r"se adjudica|adjudicación|nuevo contrato": 1.0,
+    r"se dispara|sube con fuerza|lidera las subidas": 0.8, r"mejora (la )?recomendación": 1.5,
+    # --- en contra
+    r"miss(es|ed)? (analyst |wall street |consensus )?(estimates|expectations|forecasts)": -1.5,
+    r"worse[- ]than[- ]expected|falls? short": -1.5,
+    r"(cuts?|lowers?|slashes?|trims?) (its |full[- ]year |annual )?(guidance|outlook|forecast)": -2.0,
+    r"profit warning|warns?": -1.5, r"downgrades?|downgraded": -1.5,
+    r"price target (cut|lowered)|cuts? price target": -1.0, r"(sell|underperform|underweight) rating": -0.8,
+    r"lawsuit|sued|class action": -1.0, r"probe|investigation|subpoena|sec charges": -1.5,
+    r"recall": -1.0, r"fraud|accounting (issues|irregularities)": -2.5,
+    r"bankruptcy|chapter 11|insolvency|default": -3.0,
+    r"(ceo|cfo|chief executive) (resigns?|steps down|departs|exits|ousted)": -1.2,
+    r"(stock|share|equity|secondary) offering|dilut\w*": -1.2, r"data breach|cyberattack|hack": -1.0,
+    r"antitrust|fined?|penalty": -0.8, r"layoffs?|job cuts": -0.4,
+    r"plunges?|plummets?|tumbles?|sinks?|slumps?|crashes?|sell[- ]off": -0.8,
+    r"halts?|suspends?|delay(s|ed)?": -0.6,
+    r"no alcanza (las )?(previsiones|estimaciones)|por debajo de lo esperado": -1.5,
+    r"(rebaja|recorta) (sus |las )?(previsiones|perspectivas|objetivos)": -2.0,
+    r"rebaja (la )?recomendación": -1.5, r"pérdidas|números rojos": -1.0,
+    r"investigación|multa|sanción|demanda": -1.0, r"ampliación de capital": -1.2,
+    r"despidos|ere\b": -0.4, r"dimite|dimisión|cese del consejero delegado": -1.2,
+    r"se desploma|se hunde|cae con fuerza|lidera las caídas": -0.8, r"concurso de acreedores|quiebra": -3.0,
+}
+_VOCAB = [(re.compile(r"\b(?:" + k + r")\b", re.IGNORECASE), v) for k, v in VOCABULARIO.items()]
+
+
+def puntuar_titular(texto: str) -> float:
+    """Suma los pesos de las expresiones que aparecen. 0 = sin tono claro."""
+    return float(sum(v for rx, v in _VOCAB if rx.search(texto or "")))
+
+
+def nota_titulares(titulares: list, ahora: pd.Timestamp, vida_media_h: float = 12.0):
+    """(nota -1..1, nº de titulares con tono, ejemplos). Los recientes pesan más."""
+    total, n, ejemplos = 0.0, 0, []
+    for t, txt in sorted(titulares, key=lambda x: x[0], reverse=True):
+        p = puntuar_titular(txt)
+        if p == 0:
+            continue
+        edad = max(0.0, (ahora - t) / pd.Timedelta(hours=1))
+        total += p * 0.5 ** (edad / vida_media_h)
+        n += 1
+        if len(ejemplos) < 2:
+            ejemplos.append(txt[:90])
+    return math.tanh(total / 3), n, ejemplos
+
+
+def leer_noticia(it: dict):
+    """(hora UTC, titular + resumen) de una noticia de yfinance (formato nuevo o antiguo)."""
+    c = it.get("content") if isinstance(it.get("content"), dict) else it
+    titulo = c.get("title") or ""
+    resumen = c.get("summary") or ""
+    t = c.get("pubDate") or c.get("displayTime") or it.get("providerPublishTime")
+    try:
+        t = pd.Timestamp(t, unit="s", tz="UTC") if isinstance(t, (int, float)) else pd.Timestamp(t)
+        t = t.tz_localize("UTC") if t.tz is None else t.tz_convert("UTC")
+    except Exception:
+        return None, ""
+    return t, (titulo + ". " + resumen).strip(". ")
 
 
 def simbolo_yahoo(simbolo: str) -> str:
@@ -110,8 +195,8 @@ class Filtros:
         self.cfg = cfg.get("filtros", {})
         self.log = log
         self._velas5: dict[tuple[str, date], pd.DataFrame | None] = {}
-        self._resultados: dict[tuple[str, date], tuple[bool, str]] = {}
-        self._sec: dict[tuple[str, str], tuple[bool, str]] = {}
+        self._resultados_cache: dict[tuple[str, date], dict] = {}
+        self._eval_noticias: dict[tuple[str, str], dict] = {}
         self._cik: dict[str, str] | None = None
         self._avisados: set[str] = set()
 
@@ -172,47 +257,101 @@ class Filtros:
         texto += f" · necesita {100 * necesaria:.0f} % y tiene {100 * cuota:.0f} %"
         return v >= float(c.get("ventaja_minima", 0.0)), texto, info
 
-    # ---------------- Noticias y resultados
-    def noticias(self, simbolo: str, region: str, ahora: pd.Timestamp) -> tuple[bool, str]:
-        """(se puede operar, motivo si no)."""
+    # ---------------- Noticias: evaluar si son buenas o malas para comprar
+    def noticias(self, simbolo: str, region: str, ahora: pd.Timestamp) -> dict:
+        """Evalúa las noticias del valor y devuelve
+        {"bloquear": bool, "nota": -1..1, "texto": resumen}.
+        La nota sube o baja la nota de la señal: buenas noticias empujan a comprar,
+        malas noticias frenan, y las muy malas o un resultado aún por publicar bloquean."""
         c = self.cfg.get("noticias", {})
+        neutro = {"bloquear": False, "nota": 0.0, "texto": ""}
         if not c.get("activo", True) or "/" in simbolo:
-            return True, ""
-        hoy = ahora.date()
-        clave = (simbolo, hoy)
-        if c.get("bloquear_resultados", True):
-            if clave not in self._resultados:
-                self._resultados[clave] = self._resultados_cerca(simbolo, hoy)
-            ok, motivo = self._resultados[clave]
-            if not ok:
-                return False, motivo
-        if region == "US" and c.get("bloquear_8k", True):
-            clave_sec = (simbolo, ahora.floor("30min").isoformat())
-            if clave_sec not in self._sec:
-                self._sec[clave_sec] = self._hecho_relevante(simbolo, ahora, float(c.get("horas_8k", 24)))
-            ok, motivo = self._sec[clave_sec]
-            if not ok:
-                return False, motivo
-        return True, ""
+            return neutro
+        clave = (simbolo, ahora.floor("30min").isoformat())
+        if clave in self._eval_noticias:
+            return self._eval_noticias[clave]
+        partes, notas, pesos, bloqueo = [], [], [], None
 
-    def _resultados_cerca(self, simbolo: str, hoy: date) -> tuple[bool, str]:
+        # 1) Titulares recientes (Yahoo Finance, también para valores europeos)
+        horas = float(c.get("horas_titulares", 36))
+        tit = self._titulares(simbolo, ahora, horas)
+        nt, n_tit, ejemplos = nota_titulares(tit, ahora, float(c.get("vida_media_horas", 12)))
+        if n_tit:
+            notas.append(nt)
+            pesos.append(1.0)
+            partes.append(f"titulares {nt:+.2f} ({n_tit} con tono)" + (f": «{ejemplos[0]}»" if ejemplos else ""))
+
+        # 2) Resultados trimestrales: si toca hoy y aún no se conocen, no se apuesta
+        res = self._resultados(simbolo, ahora.date())
+        if res["estado"] == "pendiente" and c.get("bloquear_resultados_pendientes", True):
+            bloqueo = f"presenta resultados {res['fecha']} y aún no se conocen"
+        elif res["estado"] == "publicado":
+            maximo = float(c.get("sorpresa_nota_maxima_pct", 20))
+            nr = max(-1.0, min(1.0, res["sorpresa"] / maximo))
+            notas.append(nr)
+            pesos.append(1.0)
+            partes.append(f"resultados {res['fecha']}: sorpresa {res['sorpresa']:+.1f} % sobre lo esperado")
+
+        # 3) Hechos relevantes en la SEC (solo EE. UU.)
+        if region == "US" and c.get("bloquear_8k", True):
+            graves, otros = self._hecho_relevante(simbolo, ahora, float(c.get("horas_8k", 24)))
+            if graves:
+                bloqueo = bloqueo or f"hecho relevante grave en la SEC ({graves})"
+            elif otros:
+                partes.append(f"8-K reciente ({otros}): se valora por los titulares")
+
+        nota = sum(n * p for n, p in zip(notas, pesos)) / sum(pesos) if pesos else 0.0
+        umbral = float(c.get("nota_bloqueo", -0.3))
+        if bloqueo is None and nota <= umbral:
+            bloqueo = f"noticias negativas (nota {nota:+.2f})"
+        r = {"bloquear": bloqueo is not None, "nota": round(nota, 3),
+             "texto": bloqueo or ("Noticias " + f"{nota:+.2f}: " + "; ".join(partes) if partes else "")}
+        self._eval_noticias[clave] = r
+        return r
+
+    def _titulares(self, simbolo: str, ahora: pd.Timestamp, horas: float) -> list[tuple[pd.Timestamp, str]]:
         try:
             import yfinance as yf
-            cal = yf.Ticker(simbolo).calendar or {}
-            fechas = cal.get("Earnings Date") or []
-            if not isinstance(fechas, (list, tuple)):
-                fechas = [fechas]
-            ayer = hoy - timedelta(days=3 if hoy.weekday() == 0 else 1)
-            for f in fechas:
-                f = pd.Timestamp(f).date()
-                if f == hoy:
-                    return False, f"presenta resultados hoy ({f})"
-                if f == ayer:
-                    return False, f"presentó resultados el día anterior ({f})"
+            crudo = yf.Ticker(simbolo).get_news(count=30) or []
         except Exception as e:
-            self._aviso_unico(f"cal:{simbolo}", f"Noticias: no pude leer el calendario de resultados de "
-                                                f"{simbolo} ({e!r}). No filtro por resultados.")
-        return True, ""
+            self._aviso_unico(f"news:{simbolo}", f"Noticias: no pude leer titulares de {simbolo} ({e!r}).")
+            return []
+        res = []
+        for it in crudo:
+            t, txt = leer_noticia(it)
+            if t is not None and txt and ahora - pd.Timedelta(hours=horas) <= t <= ahora + pd.Timedelta(minutes=5):
+                res.append((t, txt))
+        return res
+
+    def _resultados(self, simbolo: str, hoy: date) -> dict:
+        """{"estado": "ninguno" | "pendiente" | "publicado", "fecha", "sorpresa"}"""
+        clave = (simbolo, hoy)
+        if clave in self._resultados_cache:
+            return self._resultados_cache[clave]
+        r = {"estado": "ninguno", "fecha": None, "sorpresa": 0.0}
+        try:
+            import yfinance as yf
+            ed = yf.Ticker(simbolo).get_earnings_dates(limit=8)
+            anterior = hoy - timedelta(days=3 if hoy.weekday() == 0 else 1)
+            if ed is not None and not ed.empty:
+                for ts, fila in ed.iterrows():
+                    f = pd.Timestamp(ts).date()
+                    if f not in (hoy, anterior):
+                        continue
+                    real = fila.get("Reported EPS")
+                    sorpresa = fila.get("Surprise(%)")
+                    if pd.isna(real):
+                        r = {"estado": "pendiente", "fecha": f.strftime("%d-%m"), "sorpresa": 0.0}
+                    else:
+                        if pd.isna(sorpresa):
+                            est = fila.get("EPS Estimate")
+                            sorpresa = (real - est) / abs(est) * 100 if est and not pd.isna(est) else 0.0
+                        r = {"estado": "publicado", "fecha": f.strftime("%d-%m"), "sorpresa": float(sorpresa)}
+                    break
+        except Exception as e:
+            self._aviso_unico(f"cal:{simbolo}", f"Noticias: no pude leer los resultados de {simbolo} ({e!r}).")
+        self._resultados_cache[clave] = r
+        return r
 
     def _get_json(self, url: str):
         ua = self.cfg.get("noticias", {}).get("sec_user_agent") or UA_DEFECTO
@@ -220,33 +359,31 @@ class Filtros:
         with urllib.request.urlopen(req, timeout=20) as r:
             return json.loads(r.read().decode("utf-8"))
 
-    def _hecho_relevante(self, simbolo: str, ahora: pd.Timestamp, horas: float) -> tuple[bool, str]:
+    def _hecho_relevante(self, simbolo: str, ahora: pd.Timestamp, horas: float) -> tuple[str, str]:
+        """(puntos graves, otros puntos importantes) de los 8-K recientes."""
+        graves, otros = set(), set()
         try:
             if self._cik is None:
                 datos = self._get_json("https://www.sec.gov/files/company_tickers.json")
                 self._cik = {v["ticker"].upper(): str(v["cik_str"]).zfill(10) for v in datos.values()}
             cik = self._cik.get(simbolo.upper().replace(".", "-"))
-            if not cik:
-                return True, ""  # ETF (SPY, QQQ) u otro sin ficha en la SEC
-            rec = self._get_json(f"https://data.sec.gov/submissions/CIK{cik}.json")["filings"]["recent"]
-            limite = ahora - pd.Timedelta(hours=horas)
-            for form, acept, items in zip(rec.get("form", []), rec.get("acceptanceDateTime", []),
-                                          rec.get("items", [])):
-                if form not in ("8-K", "8-K/A") or not acept:
-                    continue
-                t = pd.Timestamp(acept)
-                t = t.tz_localize("UTC") if t.tz is None else t.tz_convert("UTC")
-                if t < limite:
-                    break  # vienen ordenadas de la más reciente a la más antigua
-                puntos = {x.strip() for x in str(items).split(",") if x.strip()}
-                importantes = puntos & ITEMS_8K_IMPORTANTES
-                if importantes:
-                    return False, (f"hecho relevante 8-K (puntos {', '.join(sorted(importantes))}) "
-                                   f"publicado {t.strftime('%d-%m %H:%M')} UTC")
+            if cik:
+                rec = self._get_json(f"https://data.sec.gov/submissions/CIK{cik}.json")["filings"]["recent"]
+                limite = ahora - pd.Timedelta(hours=horas)
+                for form, acept, items in zip(rec.get("form", []), rec.get("acceptanceDateTime", []),
+                                              rec.get("items", [])):
+                    if form not in ("8-K", "8-K/A") or not acept:
+                        continue
+                    t = pd.Timestamp(acept)
+                    t = t.tz_localize("UTC") if t.tz is None else t.tz_convert("UTC")
+                    if t < limite:
+                        break  # vienen de la más reciente a la más antigua
+                    puntos = {x.strip() for x in str(items).split(",") if x.strip()}
+                    graves |= puntos & ITEMS_8K_GRAVES
+                    otros |= (puntos & ITEMS_8K_IMPORTANTES) - ITEMS_8K_GRAVES
         except Exception as e:
-            self._aviso_unico(f"sec:{simbolo}", f"Noticias: no pude consultar la SEC para {simbolo} ({e!r}). "
-                                                f"No filtro por 8-K.")
-        return True, ""
+            self._aviso_unico(f"sec:{simbolo}", f"Noticias: no pude consultar la SEC para {simbolo} ({e!r}).")
+        return ", ".join(sorted(graves)), ", ".join(sorted(otros))
 
     # ---------------- Escáner de EE. UU.
     def escanear_eeuu(self, excluir: set[str]) -> list[dict]:

@@ -47,7 +47,7 @@ class TestTimeMachine(unittest.TestCase):
 
 
 class TestRiesgo(unittest.TestCase):
-    cfg = {"riesgo": {"max_operaciones_dia": 8, "beneficio_riesgo_neto_minimo": 1.0,
+    cfg = {"riesgo": {"max_operaciones_dia": None, "beneficio_riesgo_neto_minimo": 1.0,
                       "max_perdida_operacion_pct": 3.0, "perdida_max_dia_pct": 10.0, "orden_minima_eur": 5.0}}
 
     def test_bloquea_si_comisiones_comen_el_beneficio(self):
@@ -63,10 +63,50 @@ class TestRiesgo(unittest.TestCase):
         self.assertLess(imp, 980)
         self.assertAlmostEqual(imp * (0.04 + 0.001), 30, places=1)
 
-    def test_maximo_operaciones(self):
+    def test_sin_limite_de_operaciones(self):
         s = st.Senal(100, 99, 103, 0.8, {})
-        _, bloq, _ = st.revisar_orden(s, 500, 1000, 1000, 8, self.cfg, 0.0005)
-        self.assertTrue(bloq)
+        _, bloq, _ = st.revisar_orden(s, 500, 1000, 1000, 50, self.cfg, 0.0005)
+        self.assertFalse(bloq)
+
+
+class TestNoticias(unittest.TestCase):
+    ahora = pd.Timestamp("2026-12-14 16:00", tz="UTC")
+
+    def test_tono_titulares(self):
+        self.assertGreater(fl.puntuar_titular("Nvidia beats estimates and raises guidance"), 0)
+        self.assertLess(fl.puntuar_titular("Tesla cuts outlook after deliveries miss expectations"), 0)
+        self.assertGreater(fl.puntuar_titular("Iberdrola se adjudica un nuevo contrato"), 0)
+        self.assertLess(fl.puntuar_titular("Telefónica rebaja sus previsiones"), 0)
+        self.assertEqual(fl.puntuar_titular("Apple to hold annual meeting"), 0)
+
+    def test_recientes_pesan_mas(self):
+        t = [(self.ahora - pd.Timedelta(hours=1), "Company beats estimates"),
+             (self.ahora - pd.Timedelta(hours=30), "Company downgraded to sell rating")]
+        nota, n, _ = fl.nota_titulares(t, self.ahora)
+        self.assertEqual(n, 2)
+        self.assertGreater(nota, 0)
+
+    def test_evaluacion_completa(self):
+        f = fl.Filtros({"filtros": {"noticias": {"bloquear_8k": False}}}, lambda m: None)
+        f._titulares = lambda s, a, h: [(self.ahora, "Shares jump after company raises guidance")]
+        f._resultados = lambda s, h: {"estado": "publicado", "fecha": "14-12", "sorpresa": 10.0}
+        r = f.noticias("XYZ", "US", self.ahora)
+        self.assertFalse(r["bloquear"])
+        self.assertGreater(r["nota"], 0.4)
+        f2 = fl.Filtros({"filtros": {"noticias": {"bloquear_8k": False}}}, lambda m: None)
+        f2._titulares = lambda s, a, h: [(self.ahora, "Shares plunge as company warns, SEC probe")]
+        f2._resultados = lambda s, h: {"estado": "ninguno", "fecha": None, "sorpresa": 0.0}
+        self.assertTrue(f2.noticias("XYZ", "US", self.ahora)["bloquear"])
+        f3 = fl.Filtros({"filtros": {"noticias": {"bloquear_8k": False}}}, lambda m: None)
+        f3._titulares = lambda s, a, h: []
+        f3._resultados = lambda s, h: {"estado": "pendiente", "fecha": "14-12", "sorpresa": 0.0}
+        self.assertTrue(f3.noticias("XYZ", "US", self.ahora)["bloquear"])
+
+    def test_formatos_yfinance(self):
+        t, txt = fl.leer_noticia({"content": {"title": "A beats", "summary": "x", "pubDate": "2026-12-14T15:00:00Z"}})
+        self.assertEqual(t, pd.Timestamp("2026-12-14 15:00", tz="UTC"))
+        t, txt = fl.leer_noticia({"title": "B", "providerPublishTime": 1797260400})
+        self.assertIsNotNone(t)
 
 
 class TestEscaner(unittest.TestCase):

@@ -70,8 +70,7 @@
         "UK",
         "DE"
       ],
-      "minutos_rango_movil": 30,
-      "max_operaciones": 4
+      "minutos_rango_movil": 30
     },
     {
       "id": "eeuu_sesion",
@@ -85,7 +84,6 @@
         "US"
       ],
       "minutos_rango_movil": 30,
-      "max_operaciones": 4,
       "escaner": true
     },
     {
@@ -331,13 +329,14 @@
     "riesgo_min_pct": 2.0,
     "riesgo_max_pct": 5.0,
     "max_posicion_pct_saldo": 98.0,
-    "max_operaciones_ventana": 2,
+    "max_operaciones_ventana": null,
     "perdida_max_dia_pct": 10.0,
     "saldo_minimo_para_parar": 500.0,
     "orden_minima_eur": 5.0,
-    "max_operaciones_dia": 8,
+    "max_operaciones_dia": null,
     "max_perdida_operacion_pct": 3.0,
-    "beneficio_riesgo_neto_minimo": 1.0
+    "beneficio_riesgo_neto_minimo": 1.0,
+    "_nota_operaciones": "Sin límite de operaciones (null). Siguen los frenos de pérdida: por operación, diaria y saldo mínimo."
   },
   "costes": {
     "_nota": "Aproximación a Interactive Brokers. UK incluye el impuesto de timbre (0,5 % al comprar).",
@@ -378,7 +377,13 @@
     },
     "noticias": {
       "activo": true,
-      "bloquear_resultados": true,
+      "_nota": "Valora las noticias: nota de -1 (muy malas) a +1 (muy buenas). Se suma a la nota de la señal multiplicada por peso_en_nota. Con nota_bloqueo o menos no compra.",
+      "peso_en_nota": 0.3,
+      "nota_bloqueo": -0.3,
+      "horas_titulares": 36,
+      "vida_media_horas": 12,
+      "bloquear_resultados_pendientes": true,
+      "sorpresa_nota_maxima_pct": 20,
       "bloquear_8k": true,
       "horas_8k": 24,
       "sec_user_agent": "bot-trading-simulacion ser1428@users.noreply.github.com"
@@ -395,7 +400,8 @@
       "capitalizacion_minima": 2000000000,
       "volumen_medio_minimo": 1000000,
       "cambio_maximo_pct": 25,
-      "refrescar_minutos": 60
+      "refrescar_minutos": 60,
+      "peso_noticias": 2.0
     }
   }
 }

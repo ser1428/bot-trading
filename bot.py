@@ -172,7 +172,8 @@ class Ventana:
         self.tipo = v.get("tipo", "apertura_cierre")
         self.minutos_movil = v.get("minutos_rango_movil", 30)
         self.escaner = v.get("escaner", False)
-        self.max_ops = v.get("max_operaciones", cfg["riesgo"]["max_operaciones_ventana"])
+        # None = sin límite de operaciones en la ventana
+        self.max_ops = v.get("max_operaciones", cfg["riesgo"].get("max_operaciones_ventana"))
         self.ultimo_escaneo = None
 
     def dia(self, ts=None):
@@ -422,8 +423,8 @@ def ejecutar(cfg: dict) -> None:
                         and ahora - minuto >= pd.Timedelta(seconds=10)):
                     ultimo_min = minuto
                     candidatas = [(v, reg) for v, reg, fr, fe, ci in activas
-                                  if fr <= ahora < fe and reg["ops"] < v.max_ops]
-                    hallazgos, revisadas = buscar(candidatas, saldo)
+                                  if fr <= ahora < fe and (v.max_ops is None or reg["ops"] < v.max_ops)]
+                    hallazgos, revisadas = buscar(candidatas, saldo, filtros, ahora)
                     if candidatas and not hallazgos:
                         log(f"{hora_madrid()} Madrid: sin señal ({revisadas} acciones revisadas en "
                             f"{', '.join(v.nombre for v, _ in candidatas)}).")
@@ -453,6 +454,32 @@ def ejecutar(cfg: dict) -> None:
     guardar_estado(estado)
 
 
+def valorar_noticias(senal, a: Accion, filtros: Filtros, ahora: pd.Timestamp):
+    """Corrige la nota técnica de la señal con las noticias. Devuelve None si no se compra."""
+    c = a.cfg.get("filtros", {}).get("noticias", {})
+    tecnica = senal.puntuacion
+    ev = filtros.noticias(a.simbolo, a.region, ahora)
+    if ev["bloquear"]:
+        log(f"{hora_madrid()} Madrid: {a.nombre} da señal técnica ({tecnica:.2f}) pero no compro: {ev['texto']}")
+        return None
+    nota = max(0.0, min(1.0, tecnica + float(c.get("peso_en_nota", 0.3)) * ev["nota"]))
+    minimo = a.cfg["senal"]["puntuacion_minima"]
+    if nota < minimo:
+        if ev["nota"] != 0 and tecnica >= minimo:
+            log(f"{hora_madrid()} Madrid: {a.nombre} da señal ({tecnica:.2f}) pero las noticias la bajan a "
+                f"{nota:.2f}. {ev['texto']}")
+        return None
+    if ev["nota"] != 0:
+        senal.detalle["noticias"] = f"{ev['texto']} → nota de la señal {tecnica:.2f} → {nota:.2f}"
+        senal.detalle["nota_tecnica"] = round(tecnica, 3)
+        senal.detalle["nota_noticias"] = ev["nota"]
+        if tecnica < minimo:
+            log(f"{hora_madrid()} Madrid: {a.nombre}: las buenas noticias suben la señal de {tecnica:.2f} a "
+                f"{nota:.2f}. {ev['texto']}")
+    senal.puntuacion = nota
+    return senal
+
+
 def revisar(senal, a: Accion, v: Ventana, importe: float, saldo: float, saldo_inicio_dia: float,
             ops_hoy: int, ahora: pd.Timestamp, filtros: Filtros):
     """Antes de comprar: gestor de riesgo, noticias y Time Machine (day-trader-skill).
@@ -463,17 +490,14 @@ def revisar(senal, a: Accion, v: Ventana, importe: float, saldo: float, saldo_in
         log(f"{hora_madrid()} Madrid: {a.nombre} da señal pero el gestor de riesgo la bloquea: "
             + "; ".join(bloqueos))
         return None, bloqueos
-    ok, motivo = filtros.noticias(a.simbolo, a.region, ahora)
-    if not ok:
-        log(f"{hora_madrid()} Madrid: {a.nombre} da señal pero no entro: {motivo}")
-        return None, [motivo]
     fin = min(v.tiempos(v.dia(ahora))[3],
               ahora + pd.Timedelta(minutes=a.cfg["senal"]["minutos_maximos_operacion"]))
     ok, texto, info = filtros.time_machine(a.simbolo, senal, ahora, fin, v.hor.tz, a.comision_frac(importe))
     if not ok:
         log(f"{hora_madrid()} Madrid: {a.nombre} da señal pero no entro. {texto}")
         return None, [texto]
-    notas = list(ajustes) + ([texto] if texto else [])
+    notas = list(ajustes) + ([senal.detalle["noticias"]] if senal.detalle.get("noticias") else []) \
+        + ([texto] if texto else [])
     for n in notas:
         log(f"  {a.nombre}: {n}")
     return (importe, info), notas
@@ -487,6 +511,17 @@ def escanear(v: Ventana, cfg: dict, filtros: Filtros, por_simbolo: dict, ahora: 
         return
     v.ultimo_escaneo = ahora
     extra = filtros.escanear_eeuu({a.simbolo for a in v.base})
+    peso = cfg.get("filtros", {}).get("escaner_eeuu", {}).get("peso_noticias", 2.0)
+    valorados = []
+    for d in extra:
+        ev = filtros.noticias(d["simbolo"], "US", ahora)
+        if ev["bloquear"]:
+            log(f"Escáner: descarto {d['simbolo']}: {ev['texto']}")
+            continue
+        d["nota_noticias"] = ev["nota"]
+        d["_orden"] = d.get("_orden", 0) + peso * ev["nota"]
+        valorados.append(d)
+    extra = sorted(valorados, key=lambda d: d["_orden"], reverse=True)
     nuevas = []
     for d in extra:
         a = por_simbolo.get(d["simbolo"]) or Accion(d, cfg)
@@ -496,15 +531,18 @@ def escanear(v: Ventana, cfg: dict, filtros: Filtros, por_simbolo: dict, ahora: 
     v.acciones = v.base + nuevas
     if extra:
         log(f"Escáner EE. UU. [{v.nombre}]: " + ", ".join(
-            f"{d['simbolo']} ({d['cambio_pct']:+.1f} %, vol. x{d['vol_rel']})" for d in extra))
+            f"{d['simbolo']} ({d['cambio_pct']:+.1f} %, vol. x{d['vol_rel']}, noticias {d['nota_noticias']:+.2f})"
+            for d in extra))
         anadidas = [a.nombre for a in nuevas if a.simbolo not in antes]
         if anadidas and v.avisos:
             avisar(f"🔎 **Escáner EE. UU.** ({v.nombre}) {hora_madrid()}: añado a la vigilancia "
                    + ", ".join(anadidas))
 
 
-def buscar(candidatas, saldo: float):
-    """Evalúa la última vela cerrada de las acciones de las ventanas activas."""
+def buscar(candidatas, saldo: float, filtros: Filtros | None = None, ahora: pd.Timestamp | None = None):
+    """Evalúa la última vela cerrada de las acciones de las ventanas activas.
+    Las noticias forman parte de la evaluación: la nota técnica de la señal se corrige con
+    la nota de las noticias (buenas la suben, malas la bajan) antes de compararla con el mínimo."""
     hallazgos, revisadas = [], 0
     simbolos = sorted({a.simbolo for v, _ in candidatas for a in v.acciones})
     try:
@@ -527,7 +565,10 @@ def buscar(candidatas, saldo: float):
                 if ses is None:
                     continue
                 revisadas += 1
-                senal = st.evaluar_entrada(dfp, dfp.index[-1], ses, v.hor, a.cfg, a.comision_frac(saldo))
+                senal = st.evaluar_entrada(dfp, dfp.index[-1], ses, v.hor, a.cfg, a.comision_frac(saldo),
+                                           puntuacion_minima=0.0 if filtros else None)
+                if senal and filtros:
+                    senal = valorar_noticias(senal, a, filtros, ahora or ahora_utc())
                 if senal:
                     hallazgos.append((senal, a, v, reg))
             except Exception as e:
