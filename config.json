@@ -2,15 +2,13 @@
   "modo": "simulacion",
   "exchange": "bitvavo",
   "par": "BTC/EUR",
-  "saldo_inicial_simulacion": 100.0,
-
+  "saldo_inicial_simulacion": 1000.0,
   "horario_nueva_york": {
     "apertura": "09:30",
     "minutos_rango_apertura": 15,
     "fin_entradas": "10:30",
     "cierre_forzoso": "11:30"
   },
-
   "senal": {
     "volumen_minimo_vs_media": 1.2,
     "max_extension_atr": 1.0,
@@ -22,21 +20,30 @@
     "objetivo_minimo_pct": 1.0,
     "minutos_maximos_operacion": 90
   },
-
   "riesgo": {
     "riesgo_min_pct": 2.0,
     "riesgo_max_pct": 5.0,
     "max_posicion_pct_saldo": 98.0,
     "max_operaciones_dia": 2,
     "perdida_max_dia_pct": 10.0,
-    "saldo_minimo_para_parar": 50.0,
+    "saldo_minimo_para_parar": 500.0,
     "orden_minima_eur": 5.0
   },
-
   "costes": {
     "comision_pct": 0.25,
     "deslizamiento_pct": 0.05
   },
-
-  "dias_sin_operar": ["2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"]
+  "dias_sin_operar": [
+    "2026-12-25",
+    "2027-01-01",
+    "2027-01-18",
+    "2027-02-15",
+    "2027-03-26",
+    "2027-05-31",
+    "2027-06-18",
+    "2027-07-05",
+    "2027-09-06",
+    "2027-11-25",
+    "2027-12-24"
+  ]
 }

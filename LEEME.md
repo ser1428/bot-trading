@@ -11,9 +11,9 @@ Cada día laborable, a las 15:30 (hora de Madrid), abre la bolsa de Nueva York. 
 5. Pone el stop bajo el mínimo del rango y el objetivo a 2 veces el riesgo.
 6. Vende al tocar el stop o el objetivo, si pasan 90 minutos o como muy tarde a las 17:30 (hora de Madrid).
 
-Hace como mucho 2 operaciones al día y no compra después de las 16:30. Deja de operar ese día si pierde un 10%, y se para del todo si el saldo baja de 50€. Los beneficios se reinvierten solos, porque todo se calcula sobre el saldo del momento.
+Hace como mucho 2 operaciones al día y no compra después de las 16:30. Deja de operar ese día si pierde un 10%, y se para del todo si el saldo baja de 500€. Los beneficios se reinvierten solos, porque todo se calcula sobre el saldo del momento.
 
-Arranca en **modo simulación**: usa precios reales de Bitvavo, pero dinero ficticio (100€). No necesita cuenta en Bitvavo.
+Arranca en **modo simulación**: usa precios reales de Bitvavo, pero dinero ficticio (1.000€). No necesita cuenta en Bitvavo.
 
 ## Ponerlo en marcha (gratis, en GitHub)
 
