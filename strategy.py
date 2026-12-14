@@ -90,6 +90,29 @@ def datos_sesion(df: pd.DataFrame, dia: date, hor: Horario, vela_min: int = 5) -
     }
 
 
+def datos_sesion_movil(df: pd.DataFrame, dia: date, hor: Horario, minutos: int,
+                       vela_min: int = 1) -> dict | None:
+    """Para las ventanas de sesión continua: en vez del rango de apertura usa el rango de
+    los últimos `minutos` antes de la vela actual (una consolidación, como las «banderas»
+    del escáner de day-trader-skill). La VWAP sigue siendo la de toda la sesión."""
+    ini = hor.momento(dia, hor.apertura)
+    sesion = df[df.index >= ini]
+    if len(sesion) < 2:
+        return None
+    ultima = sesion.index[-1]
+    rango = sesion[(sesion.index >= ultima - pd.Timedelta(minutes=minutos)) & (sesion.index < ultima)]
+    if len(rango) < max(1, int(minutos / vela_min * 0.8)):
+        return None
+    tipico = (sesion["high"] + sesion["low"] + sesion["close"]) / 3
+    vol_acum = sesion["volume"].cumsum().replace(0, np.nan)
+    vwap = (tipico * sesion["volume"]).cumsum() / vol_acum
+    return {
+        "rango_max": float(rango["high"].max()),
+        "rango_min": float(rango["low"].min()),
+        "vwap": vwap,
+    }
+
+
 # ---------------------------------------------------------------- señal
 @dataclass
 class Senal:
@@ -198,6 +221,42 @@ def puede_operar_hoy(saldo: float, saldo_inicio_dia: float, operaciones_hoy: int
     if saldo_inicio_dia > 0 and (saldo_inicio_dia - saldo) / saldo_inicio_dia * 100 >= r["perdida_max_dia_pct"]:
         return False, "pérdida máxima diaria alcanzada"
     return True, ""
+
+
+def revisar_orden(senal: Senal, importe: float, saldo: float, saldo_inicio_dia: float,
+                  operaciones_hoy: int, cfg: dict, comision: float) -> tuple[float, list[str], list[str]]:
+    """Gestor de riesgo al estilo de trader-risk / trader-budget de day-trader-skill:
+    revisa la orden antes de enviarla. Devuelve (importe ajustado, bloqueos, ajustes).
+    Si hay algún bloqueo, la orden no se hace."""
+    r = cfg["riesgo"]
+    bloqueos, ajustes = [], []
+    p, stop, obj = senal.precio, senal.stop, senal.objetivo
+    if not stop or stop >= p:
+        return 0.0, ["sin stop válido por debajo de la entrada"], ajustes
+    if operaciones_hoy >= r.get("max_operaciones_dia", 99):
+        bloqueos.append(f"ya hay {operaciones_hoy} operaciones hoy (máximo {r['max_operaciones_dia']})")
+    # beneficio/riesgo después de pagar comisiones de entrada y salida
+    rr = (obj - p - 2 * comision * p) / (p - stop + 2 * comision * p)
+    minimo = r.get("beneficio_riesgo_neto_minimo", 1.0)
+    if rr < minimo - 1e-9:
+        bloqueos.append(f"beneficio/riesgo neto {rr:.2f} por debajo del mínimo {minimo}")
+    perdida_unit = (p - stop) / p + 2 * comision          # pérdida por € invertido si salta el stop
+    # tope de pérdida por operación (presupuesto)
+    tope = saldo * r.get("max_perdida_operacion_pct", 100) / 100
+    if importe * perdida_unit > tope:
+        importe = tope / perdida_unit
+        ajustes.append(f"importe recortado para no perder más de {tope:.2f} € en la operación")
+    # margen que queda hasta la pérdida máxima del día
+    if saldo_inicio_dia > 0:
+        margen = saldo_inicio_dia * r["perdida_max_dia_pct"] / 100 - max(0.0, saldo_inicio_dia - saldo)
+        if margen <= 0:
+            bloqueos.append("pérdida máxima del día alcanzada")
+        elif importe * perdida_unit > margen:
+            importe = margen / perdida_unit
+            ajustes.append(f"importe recortado al margen de pérdida del día ({margen:.2f} €)")
+    if importe < r["orden_minima_eur"]:
+        bloqueos.append(f"importe {importe:.2f} € por debajo de la orden mínima")
+    return round(importe, 2), bloqueos, ajustes
 
 
 def motivo_salida(precio_min: float, precio_max: float, ahora: pd.Timestamp,

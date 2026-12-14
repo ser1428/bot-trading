@@ -25,6 +25,7 @@ from pathlib import Path
 import pandas as pd
 
 import strategy as st
+from filtros import Filtros
 
 AQUI = Path(__file__).parent
 ESTADO = AQUI / "estado.json"
@@ -164,7 +165,15 @@ class Ventana:
         self.todos_los_dias = v.get("todos_los_dias", False)   # cripto: también fines de semana
         self.avisos = v.get("avisos", True)                     # anunciar inicio y fin en la issue
         self.hor = st.Horario.desde_ventana(v, cfg["minutos_rango"])
-        self.acciones = [a for a in acciones if a.region in v["regiones"]]
+        self.base = [a for a in acciones if a.region in v["regiones"]]
+        self.acciones = list(self.base)
+        # "apertura_cierre": rango de apertura (técnica original). "continua": toda la sesión,
+        # con el rango de los últimos minutos (consolidaciones) y el escáner de EE. UU.
+        self.tipo = v.get("tipo", "apertura_cierre")
+        self.minutos_movil = v.get("minutos_rango_movil", 30)
+        self.escaner = v.get("escaner", False)
+        self.max_ops = v.get("max_operaciones", cfg["riesgo"]["max_operaciones_ventana"])
+        self.ultimo_escaneo = None
 
     def dia(self, ts=None):
         return self.hor.dia_de(ahora_utc() if ts is None else ts)
@@ -241,7 +250,8 @@ def saldo_actual(estado: dict) -> float:
     return s
 
 
-def comprar(estado: dict, a: Accion, v: Ventana, senal, importe: float, rp: float, otras: list[str]) -> None:
+def comprar(estado: dict, a: Accion, v: Ventana, senal, importe: float, rp: float, otras: list[str],
+            notas: list[str] | None = None) -> None:
     p = precio(a.simbolo) * (1 + a.desl)
     riesgo_unit = (senal.precio - senal.stop) / senal.precio * p
     estado["posicion"] = {
@@ -256,6 +266,8 @@ def comprar(estado: dict, a: Accion, v: Ventana, senal, importe: float, rp: floa
     log(f"COMPRA {a.nombre} [{v.nombre}] {importe:.2f}€ a {p:.4f} | stop {pos['stop']:.4f}"
         f" | objetivo {pos['objetivo']:.4f} | nota {senal.puntuacion:.2f} | riesgo {rp:.1f}%")
     extra = f"\n\nTambién daban señal: {', '.join(otras)}" if otras else ""
+    if notas:
+        extra += "\n\n" + "\n".join(f"• {n}" for n in notas)
     avisar(f"🔵 **COMPRA {a.nombre}** ({v.nombre}) {hora_madrid()}\n\n"
            f"Invertido {importe:.2f} € a {p:.2f}\n\n"
            f"Stop {pos['stop']:.2f} · objetivo {pos['objetivo']:.2f} · "
@@ -301,7 +313,7 @@ def ejecutar(cfg: dict) -> None:
     ventanas = [Ventana(v, cfg, acciones) for v in cfg["ventanas"]]
     por_id = {v.id: v for v in ventanas}
     inicio_ejecucion = ahora_utc()
-    max_ops = cfg["riesgo"]["max_operaciones_ventana"]
+    filtros = Filtros(cfg, log)
 
     # Una posición de una ejecución anterior que se cortó se cierra ya.
     if estado.get("posicion"):
@@ -357,6 +369,8 @@ def ejecutar(cfg: dict) -> None:
                            f"Vigilo: {', '.join(a.nombre for a in v.acciones)}\n\n"
                            f"Entradas hasta las {hora_madrid(fin_ent)} · cierro todo a las {hora_madrid(cierre)}")
                 vistas_en_esta_ejecucion.add(v.id)
+                if v.escaner and fin_rango <= ahora < fin_ent:
+                    escanear(v, cfg, filtros, por_simbolo, ahora)
             else:
                 proximas.append((ini, cierre, v))
 
@@ -408,18 +422,26 @@ def ejecutar(cfg: dict) -> None:
                         and ahora - minuto >= pd.Timedelta(seconds=10)):
                     ultimo_min = minuto
                     candidatas = [(v, reg) for v, reg, fr, fe, ci in activas
-                                  if fr <= ahora < fe and reg["ops"] < max_ops]
+                                  if fr <= ahora < fe and reg["ops"] < v.max_ops]
                     hallazgos, revisadas = buscar(candidatas, saldo)
                     if candidatas and not hallazgos:
                         log(f"{hora_madrid()} Madrid: sin señal ({revisadas} acciones revisadas en "
                             f"{', '.join(v.nombre for v, _ in candidatas)}).")
+                    ops_hoy = sum(r.get("ops", 0) for r in estado["ventanas"].values()
+                                  if r.get("dia") == hoy_madrid)
                     for senal, a, v, reg in hallazgos:
                         importe, rp = st.tamano_posicion(saldo, senal, estado["racha_perdidas"], a.cfg,
                                                          a.comision_frac(saldo))
                         if importe <= 0:
                             continue
+                        aprobada, notas = revisar(senal, a, v, importe, saldo, ini_dia, ops_hoy,
+                                                  ahora, filtros)
+                        if not aprobada:
+                            continue
+                        importe, info = aprobada
+                        senal.detalle.update(info)
                         otras = [x[1].nombre for x in hallazgos if x[1] is not a]
-                        comprar(estado, a, v, senal, importe, rp, otras)
+                        comprar(estado, a, v, senal, importe, rp, otras, notas)
                         reg["ops"] += 1
                         guardar_estado(estado)
                         break
@@ -429,6 +451,56 @@ def ejecutar(cfg: dict) -> None:
         _time.sleep(CADA_SEGUNDOS)
 
     guardar_estado(estado)
+
+
+def revisar(senal, a: Accion, v: Ventana, importe: float, saldo: float, saldo_inicio_dia: float,
+            ops_hoy: int, ahora: pd.Timestamp, filtros: Filtros):
+    """Antes de comprar: gestor de riesgo, noticias y Time Machine (day-trader-skill).
+    Devuelve ((importe, info), notas) si se aprueba, o (None, notas) si se bloquea."""
+    com = a.comision_frac(importe)
+    importe, bloqueos, ajustes = st.revisar_orden(senal, importe, saldo, saldo_inicio_dia, ops_hoy, a.cfg, com)
+    if bloqueos:
+        log(f"{hora_madrid()} Madrid: {a.nombre} da señal pero el gestor de riesgo la bloquea: "
+            + "; ".join(bloqueos))
+        return None, bloqueos
+    ok, motivo = filtros.noticias(a.simbolo, a.region, ahora)
+    if not ok:
+        log(f"{hora_madrid()} Madrid: {a.nombre} da señal pero no entro: {motivo}")
+        return None, [motivo]
+    fin = min(v.tiempos(v.dia(ahora))[3],
+              ahora + pd.Timedelta(minutes=a.cfg["senal"]["minutos_maximos_operacion"]))
+    ok, texto, info = filtros.time_machine(a.simbolo, senal, ahora, fin, v.hor.tz, a.comision_frac(importe))
+    if not ok:
+        log(f"{hora_madrid()} Madrid: {a.nombre} da señal pero no entro. {texto}")
+        return None, [texto]
+    notas = list(ajustes) + ([texto] if texto else [])
+    for n in notas:
+        log(f"  {a.nombre}: {n}")
+    return (importe, info), notas
+
+
+def escanear(v: Ventana, cfg: dict, filtros: Filtros, por_simbolo: dict, ahora: pd.Timestamp) -> None:
+    """Escáner de EE. UU. (trader-scanner): añade a la ventana los valores grandes y líquidos
+    que más se mueven hoy (normalmente por noticias). Se repite cada cierto tiempo."""
+    cada = pd.Timedelta(minutes=cfg.get("filtros", {}).get("escaner_eeuu", {}).get("refrescar_minutos", 60))
+    if v.ultimo_escaneo is not None and ahora - v.ultimo_escaneo < cada:
+        return
+    v.ultimo_escaneo = ahora
+    extra = filtros.escanear_eeuu({a.simbolo for a in v.base})
+    nuevas = []
+    for d in extra:
+        a = por_simbolo.get(d["simbolo"]) or Accion(d, cfg)
+        por_simbolo[a.simbolo] = a
+        nuevas.append(a)
+    antes = {a.simbolo for a in v.acciones}
+    v.acciones = v.base + nuevas
+    if extra:
+        log(f"Escáner EE. UU. [{v.nombre}]: " + ", ".join(
+            f"{d['simbolo']} ({d['cambio_pct']:+.1f} %, vol. x{d['vol_rel']})" for d in extra))
+        anadidas = [a.nombre for a in nuevas if a.simbolo not in antes]
+        if anadidas and v.avisos:
+            avisar(f"🔎 **Escáner EE. UU.** ({v.nombre}) {hora_madrid()}: añado a la vigilancia "
+                   + ", ".join(anadidas))
 
 
 def buscar(candidatas, saldo: float):
@@ -448,7 +520,10 @@ def buscar(candidatas, saldo: float):
                 continue
             try:
                 dfp = st.preparar(df, a.span)
-                ses = st.datos_sesion(dfp, dia, v.hor, 1)
+                if v.tipo == "continua":
+                    ses = st.datos_sesion_movil(dfp, dia, v.hor, v.minutos_movil, 1)
+                else:
+                    ses = st.datos_sesion(dfp, dia, v.hor, 1)
                 if ses is None:
                     continue
                 revisadas += 1

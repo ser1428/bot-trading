@@ -81,3 +81,26 @@ El bot opera **acciones y cripto (Bitcoin y Ethereum, en todas las ventanas)**, 
 - Cada compra y venta se publica en la issue **"Operaciones en directo"**.
 - **Cripto 24/7:** además, Bitcoin y Ethereum se operan todos los días (también fines de semana) en sesiones de 4 horas (00, 04, 08, 12, 16 y 20 h UTC): rango de los primeros 15 min, entradas durante 2 h y cierre a las 3 h 50 min.
 - `backtest.py` es de la versión anterior (Bitcoin) y no aplica a la versión de bolsa.
+
+## Más autonomía (añadido el 14-12-2026, adaptado de day-trader-skill)
+
+Se han incorporado al bot, como filtros automáticos, varias herramientas de
+[day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill) (Jake Schincariol, licencia MIT).
+Todo está en `filtros.py`, y los ajustes en `config.json`, en el apartado `filtros`:
+
+- **Opera toda la sesión, no solo en aperturas y cierres.** Hay dos ventanas nuevas de tipo `continua`:
+  - **Sesión Europa**: de 9:00 a 17:25, hora de Madrid.
+  - **Sesión EE. UU.**: de 15:30 a 21:55, hora de Madrid.
+
+  En ellas el bot busca rupturas de consolidaciones, usando el rango de los últimos 30 minutos en lugar del rango de apertura. Siguen activas las cuatro ventanas de apertura y cierre con su técnica original.
+- **Escáner de EE. UU.**: cada hora añade a la vigilancia hasta 8 acciones grandes y líquidas (más de 10 $ y más de 2.000 M$ de capitalización) que se mueven con volumen alto ese día. Suelen ser valores con noticias.
+- **Filtro de noticias**: no entra en un valor que presenta resultados hoy o los presentó la sesión anterior. En EE. UU. tampoco entra si hay un hecho relevante (8-K importante) en la SEC en las últimas 24 h.
+- **Time Machine**: antes de comprar, simula 5.000 veces el resto de la operación con 60 días de velas de 5 minutos a esa misma hora. Solo entra si el objetivo llega antes que el stop con la frecuencia necesaria para ganar dinero después de comisiones.
+- **Gestor de riesgo**: aplica estas reglas antes de cada orden:
+  - Beneficio/riesgo de al menos 1,0 después de comisiones.
+  - Pérdida máxima del 3 % del saldo por operación (si se supera, recorta el importe).
+  - Como mucho 8 operaciones al día.
+  - Respeta el margen que queda hasta la pérdida máxima diaria.
+
+Si una fuente de datos no responde, el filtro correspondiente se salta y lo anota en `bot.log`; el bot no se para.
+Las pruebas sin conexión se lanzan con `python -m unittest discover -s tests -v`.

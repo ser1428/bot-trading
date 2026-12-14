@@ -27,7 +27,8 @@
       "regiones": [
         "US",
         "CRIPTO"
-      ]
+      ],
+      "escaner": true
     },
     {
       "id": "europa_cierre",
@@ -53,7 +54,39 @@
       "regiones": [
         "US",
         "CRIPTO"
-      ]
+      ],
+      "escaner": true
+    },
+    {
+      "id": "europa_sesion",
+      "nombre": "Sesión Europa",
+      "tipo": "continua",
+      "zona": "Europe/Madrid",
+      "inicio": "09:00",
+      "fin_entradas": "17:00",
+      "cierre": "17:25",
+      "regiones": [
+        "ES",
+        "UK",
+        "DE"
+      ],
+      "minutos_rango_movil": 30,
+      "max_operaciones": 4
+    },
+    {
+      "id": "eeuu_sesion",
+      "nombre": "Sesión EE. UU.",
+      "tipo": "continua",
+      "zona": "America/New_York",
+      "inicio": "09:30",
+      "fin_entradas": "15:30",
+      "cierre": "15:55",
+      "regiones": [
+        "US"
+      ],
+      "minutos_rango_movil": 30,
+      "max_operaciones": 4,
+      "escaner": true
     },
     {
       "id": "cripto_00",
@@ -301,7 +334,10 @@
     "max_operaciones_ventana": 2,
     "perdida_max_dia_pct": 10.0,
     "saldo_minimo_para_parar": 500.0,
-    "orden_minima_eur": 5.0
+    "orden_minima_eur": 5.0,
+    "max_operaciones_dia": 8,
+    "max_perdida_operacion_pct": 3.0,
+    "beneficio_riesgo_neto_minimo": 1.0
   },
   "costes": {
     "_nota": "Aproximación a Interactive Brokers. UK incluye el impuesto de timbre (0,5 % al comprar).",
@@ -329,6 +365,37 @@
     "CRIPTO": {
       "comision_pct": 0.25,
       "deslizamiento_pct": 0.05
+    }
+  },
+  "filtros": {
+    "_nota": "Adaptado de day-trader-skill (github.com/Jakeschincariol/day-trader-skill, MIT). Pon activo: false para apagar cada filtro.",
+    "time_machine": {
+      "activo": true,
+      "dias": 60,
+      "dias_minimos": 15,
+      "simulaciones": 5000,
+      "ventaja_minima": 0.0
+    },
+    "noticias": {
+      "activo": true,
+      "bloquear_resultados": true,
+      "bloquear_8k": true,
+      "horas_8k": 24,
+      "sec_user_agent": "bot-trading-simulacion ser1428@users.noreply.github.com"
+    },
+    "escaner_eeuu": {
+      "activo": true,
+      "listas": [
+        "most_actives",
+        "day_gainers"
+      ],
+      "por_lista": 50,
+      "max_extra": 8,
+      "precio_minimo": 10,
+      "capitalizacion_minima": 2000000000,
+      "volumen_medio_minimo": 1000000,
+      "cambio_maximo_pct": 25,
+      "refrescar_minutos": 60
     }
   }
 }
