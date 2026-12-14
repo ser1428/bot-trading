@@ -44,6 +44,47 @@ def recortar_log(max_lineas: int = 5000) -> None:
             LOG.write_text("\n".join(lineas[-max_lineas:]) + "\n", encoding="utf-8")
 
 
+# ---------------------------------------------------------------- avisos en directo
+_ISSUE = {"num": None}
+TITULO_ISSUE = "Operaciones en directo"
+
+
+def _gh(metodo: str, ruta: str, datos: dict | None = None):
+    import urllib.request
+    token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+    if not token or not repo:
+        return None
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{repo}{ruta}", method=metodo,
+        data=json.dumps(datos).encode() if datos is not None else None,
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                 "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        return json.loads(r.read() or b"null")
+
+
+def avisar(msg: str) -> None:
+    """Publica un comentario en la issue 'Operaciones en directo' (visible en la app de GitHub)."""
+    try:
+        if _ISSUE["num"] is None:
+            abiertas = _gh("GET", "/issues?state=open&per_page=100") or []
+            num = next((i["number"] for i in abiertas if i.get("title") == TITULO_ISSUE), None)
+            if num is None:
+                creada = _gh("POST", "/issues", {"title": TITULO_ISSUE, "body":
+                              "Aquí el bot publica en directo cada compra, venta y el resumen de cada sesión."})
+                num = creada["number"] if creada else None
+            _ISSUE["num"] = num
+        if _ISSUE["num"]:
+            _gh("POST", f"/issues/{_ISSUE['num']}/comments", {"body": msg})
+    except Exception as e:
+        print(f"(no pude publicar el aviso: {e!r})", flush=True)
+
+
+def hora_madrid(ts=None) -> str:
+    t = pd.Timestamp.now(tz="UTC") if ts is None else pd.Timestamp(ts)
+    return t.tz_convert("Europe/Madrid").strftime("%H:%M")
+
+
 def cargar_config() -> dict:
     return json.loads((AQUI / "config.json").read_text(encoding="utf-8"))
 
@@ -164,6 +205,10 @@ def cerrar(mercado: Mercado, estado: dict, motivo: str) -> None:
         "resultado_eur": round(resultado, 2), "saldo_eur": round(saldo, 2),
     })
     log(f"VENTA ({motivo}) a {precio:.2f}  resultado {resultado:+.2f}€  saldo {saldo:.2f}€")
+    icono = "🟢" if resultado >= 0 else "🔴"
+    avisar(f"{icono} **VENTA** {hora_madrid()} · motivo: {motivo}\n\n"
+           f"Precio {pos['precio_entrada']:.2f} → {precio:.2f} · invertido {pos['importe_eur']:.2f} €\n\n"
+           f"**Resultado: {resultado:+.2f} €** · saldo: {saldo:.2f} €")
     estado["posicion"] = None
     guardar_estado(estado)
 
@@ -199,6 +244,9 @@ def sesion(cfg: dict) -> None:
     guardar_estado(estado)
     saldo_inicio = mercado.saldo_total()
     log(f"=== Sesión {hoy} | modo {cfg['modo']} | saldo {saldo_inicio:.2f}€ ===")
+    avisar(f"▶️ **Sesión {hoy}** ({cfg['modo']}) · saldo {saldo_inicio:.2f} € · "
+           f"busca entradas hasta las {hora_madrid(hor.momento(hoy, hor.fin_entradas))} y cierra todo a las "
+           f"{hora_madrid(fin)}")
 
     if ahora < apertura:
         espera = (apertura - ahora).total_seconds()
@@ -223,6 +271,7 @@ def sesion(cfg: dict) -> None:
                 ok, motivo = st.puede_operar_hoy(saldo, saldo_inicio, ops_hoy, cfg)
                 if not ok:
                     log(f"No abro más operaciones hoy: {motivo}")
+                    avisar(f"⏸️ {hora_madrid()} · no abro más operaciones hoy: {motivo}")
                     if saldo < cfg["riesgo"]["saldo_minimo_para_parar"]:
                         estado["parado"] = True
                         guardar_estado(estado)
@@ -258,6 +307,11 @@ def sesion(cfg: dict) -> None:
                                 log(f"COMPRA {importe:.2f}€ a {precio:.2f} | stop {estado['posicion']['stop']:.2f}"
                                     f" | objetivo {estado['posicion']['objetivo']:.2f}"
                                     f" | puntuación {senal.puntuacion:.2f} | riesgo {rp:.1f}%")
+                                p_ = estado["posicion"]
+                                avisar(f"🔵 **COMPRA** {hora_madrid()} · {cfg['par']}\n\n"
+                                       f"Invertido {importe:.2f} € a {precio:.2f}\n\n"
+                                       f"Stop {p_['stop']:.2f} · objetivo {p_['objetivo']:.2f} · "
+                                       f"nota de la señal {senal.puntuacion:.2f} · riesgo {rp:.1f}%")
                         else:
                             log(f"Vela {ultima_vela.tz_convert(st.NY):%H:%M} NY: sin señal.")
         except Exception as e:  # un fallo de red no debe tumbar el bot
@@ -277,7 +331,12 @@ def sesion(cfg: dict) -> None:
             log(f"Error vigilando posición: {e!r}")
         _time.sleep(CADA_SEGUNDOS)
 
-    log(f"=== Fin de sesión. Saldo {mercado.saldo_total():.2f}€ ===")
+    saldo_fin = mercado.saldo_total()
+    log(f"=== Fin de sesión. Saldo {saldo_fin:.2f}€ ===")
+    inicial = cfg["saldo_inicial_simulacion"]
+    avisar(f"⏹️ **Fin de sesión {hoy}** · operaciones hoy: {ops_hoy}\n\n"
+           f"Resultado del día: {saldo_fin - saldo_inicio:+.2f} € · saldo: {saldo_fin:.2f} €"
+           + (f" · acumulado: {(saldo_fin / inicial - 1) * 100:+.2f} %" if not mercado.real else ""))
 
 
 def main() -> None:

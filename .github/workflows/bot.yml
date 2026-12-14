@@ -14,6 +14,7 @@ concurrency:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   sesion:
@@ -33,6 +34,7 @@ jobs:
         env:
           BITVAVO_API_KEY: ${{ secrets.BITVAVO_API_KEY }}
           BITVAVO_API_SECRET: ${{ secrets.BITVAVO_API_SECRET }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python bot.py
 
       - name: Guardar estado y operaciones
