@@ -2,8 +2,9 @@ name: Bot de trading
 
 on:
   schedule:
-    # Cada hora en días laborables: cada ejecución se encarga de las ventanas que empiezan pronto.
-    - cron: "40 6-20 * * 1-5"
+    # Cada hora, todos los días: cada ejecución se encarga de las ventanas que empiezan pronto
+    # y, tras ~4 h, deja paso a la siguiente (la cripto se opera 24/7).
+    - cron: "40 * * * *"
   workflow_dispatch: {}   # botón "Run workflow" para lanzarlo a mano
 
 concurrency:
@@ -20,6 +21,8 @@ jobs:
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # siempre el último estado guardado
 
       - uses: actions/setup-python@v5
         with:

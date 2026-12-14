@@ -79,4 +79,5 @@ El bot opera **acciones y cripto (Bitcoin y Ethereum, en todas las ventanas)**, 
 - Comisiones aproximadas de Interactive Brokers; en Reino Unido se suma el impuesto de timbre del 0,5 % al comprar.
 - GitHub lo lanza cada hora; cada ejecución se encarga de las ventanas que empiezan pronto.
 - Cada compra y venta se publica en la issue **"Operaciones en directo"**.
+- **Cripto 24/7:** además, Bitcoin y Ethereum se operan todos los días (también fines de semana) en sesiones de 4 horas (00, 04, 08, 12, 16 y 20 h UTC): rango de los primeros 15 min, entradas durante 2 h y cierre a las 3 h 50 min.
 - `backtest.py` es de la versión anterior (Bitcoin) y no aplica a la versión de bolsa.

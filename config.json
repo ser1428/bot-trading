@@ -54,6 +54,84 @@
         "US",
         "CRIPTO"
       ]
+    },
+    {
+      "id": "cripto_00",
+      "nombre": "Cripto 00:00 UTC",
+      "zona": "UTC",
+      "inicio": "00:00",
+      "fin_entradas": "02:00",
+      "cierre": "03:50",
+      "regiones": [
+        "CRIPTO"
+      ],
+      "todos_los_dias": true,
+      "avisos": false
+    },
+    {
+      "id": "cripto_04",
+      "nombre": "Cripto 04:00 UTC",
+      "zona": "UTC",
+      "inicio": "04:00",
+      "fin_entradas": "06:00",
+      "cierre": "07:50",
+      "regiones": [
+        "CRIPTO"
+      ],
+      "todos_los_dias": true,
+      "avisos": false
+    },
+    {
+      "id": "cripto_08",
+      "nombre": "Cripto 08:00 UTC",
+      "zona": "UTC",
+      "inicio": "08:00",
+      "fin_entradas": "10:00",
+      "cierre": "11:50",
+      "regiones": [
+        "CRIPTO"
+      ],
+      "todos_los_dias": true,
+      "avisos": false
+    },
+    {
+      "id": "cripto_12",
+      "nombre": "Cripto 12:00 UTC",
+      "zona": "UTC",
+      "inicio": "12:00",
+      "fin_entradas": "14:00",
+      "cierre": "15:50",
+      "regiones": [
+        "CRIPTO"
+      ],
+      "todos_los_dias": true,
+      "avisos": false
+    },
+    {
+      "id": "cripto_16",
+      "nombre": "Cripto 16:00 UTC",
+      "zona": "UTC",
+      "inicio": "16:00",
+      "fin_entradas": "18:00",
+      "cierre": "19:50",
+      "regiones": [
+        "CRIPTO"
+      ],
+      "todos_los_dias": true,
+      "avisos": false
+    },
+    {
+      "id": "cripto_20",
+      "nombre": "Cripto 20:00 UTC",
+      "zona": "UTC",
+      "inicio": "20:00",
+      "fin_entradas": "22:00",
+      "cierre": "23:50",
+      "regiones": [
+        "CRIPTO"
+      ],
+      "todos_los_dias": true,
+      "avisos": false
     }
   ],
   "acciones": [

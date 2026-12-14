@@ -32,6 +32,7 @@ OPERACIONES = AQUI / "operaciones.csv"
 LOG = AQUI / "bot.log"
 CADA_SEGUNDOS = 15
 MAX_DURACION = pd.Timedelta(hours=5, minutes=40)   # GitHub corta los trabajos a las 6 h
+LIMITE_ENTRADAS = pd.Timedelta(hours=4, minutes=15)  # después, no abre nuevas y deja paso a otra ejecución
 MADRID = "Europe/Madrid"
 
 
@@ -160,6 +161,8 @@ class Accion:
 class Ventana:
     def __init__(self, v: dict, cfg: dict, acciones: list[Accion]):
         self.id, self.nombre = v["id"], v["nombre"]
+        self.todos_los_dias = v.get("todos_los_dias", False)   # cripto: también fines de semana
+        self.avisos = v.get("avisos", True)                     # anunciar inicio y fin en la issue
         self.hor = st.Horario.desde_ventana(v, cfg["minutos_rango"])
         self.acciones = [a for a in acciones if a.region in v["regiones"]]
 
@@ -324,7 +327,7 @@ def ejecutar(cfg: dict) -> None:
         activas, proximas = [], []
         for v in ventanas:
             dia = v.dia(ahora)
-            if dia.weekday() >= 5:
+            if dia.weekday() >= 5 and not v.todos_los_dias:
                 continue
             ini, fin_rango, fin_ent, cierre = v.tiempos(dia)
             reg = estado["ventanas"].get(v.id, {})
@@ -338,7 +341,7 @@ def ejecutar(cfg: dict) -> None:
                     reg["terminada"] = True
                     saldo = saldo_actual(estado)
                     log(f"--- Fin de {v.nombre}. Operaciones: {reg['ops']}. Saldo {saldo:.2f}€")
-                    avisar(f"⏹️ **Fin de {v.nombre}** · operaciones: {reg['ops']} · saldo: {saldo:.2f} € "
+                    if v.avisos: avisar(f"⏹️ **Fin de {v.nombre}** · operaciones: {reg['ops']} · saldo: {saldo:.2f} € "
                            f"({(saldo / cfg['saldo_inicial_simulacion'] - 1) * 100:+.2f} % acumulado)")
                     guardar_estado(estado)
                 continue
@@ -350,12 +353,18 @@ def ejecutar(cfg: dict) -> None:
                     guardar_estado(estado)
                     log(f"--- {v.nombre}: rango {hora_madrid(ini)}-{hora_madrid(fin_rango)}, "
                         f"entradas hasta {hora_madrid(fin_ent)}, cierre {hora_madrid(cierre)} (Madrid)")
-                    avisar(f"▶️ **{v.nombre}** · saldo {saldo_actual(estado):.2f} €\n\n"
+                    if v.avisos: avisar(f"▶️ **{v.nombre}** · saldo {saldo_actual(estado):.2f} €\n\n"
                            f"Vigilo: {', '.join(a.nombre for a in v.acciones)}\n\n"
                            f"Entradas hasta las {hora_madrid(fin_ent)} · cierro todo a las {hora_madrid(cierre)}")
                 vistas_en_esta_ejecucion.add(v.id)
             else:
                 proximas.append((ini, cierre, v))
+
+        # --- relevo: tras ~4 h esta ejecución deja de abrir operaciones y se apaga al quedar sin posición
+        relevo = ahora - inicio_ejecucion >= LIMITE_ENTRADAS
+        if relevo and not estado.get("posicion"):
+            log("Relevo: me apago para que siga la siguiente ejecución.")
+            break
 
         # --- ¿seguir o salir?
         if not activas and not estado.get("posicion"):
@@ -385,7 +394,7 @@ def ejecutar(cfg: dict) -> None:
                     cerrar(estado, por_simbolo, cfg, salida[0])
 
             # --- buscar entradas (una posición cada vez)
-            if not estado.get("posicion"):
+            if not estado.get("posicion") and not relevo:
                 saldo = saldo_actual(estado)
                 if saldo < cfg["riesgo"]["saldo_minimo_para_parar"]:
                     estado["parado"] = True
