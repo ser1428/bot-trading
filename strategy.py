@@ -28,6 +28,7 @@ class Horario:
     fin_rango: time
     fin_entradas: time
     cierre_forzoso: time
+    tz: ZoneInfo = NY
 
     @classmethod
     def desde_config(cls, cfg: dict) -> "Horario":
@@ -37,9 +38,18 @@ class Horario:
                      + timedelta(minutes=h["minutos_rango_apertura"])).time()
         return cls(ap, fin_rango, _hora(h["fin_entradas"]), _hora(h["cierre_forzoso"]))
 
+    @classmethod
+    def desde_ventana(cls, v: dict, minutos_rango: int) -> "Horario":
+        ap = _hora(v["inicio"])
+        fin_rango = (datetime.combine(date.today(), ap) + timedelta(minutes=minutos_rango)).time()
+        return cls(ap, fin_rango, _hora(v["fin_entradas"]), _hora(v["cierre"]), ZoneInfo(v["zona"]))
+
     def momento(self, dia: date, t: time) -> pd.Timestamp:
-        """Hora de Nueva York de ese día, convertida a UTC."""
-        return pd.Timestamp(datetime.combine(dia, t, tzinfo=NY)).tz_convert("UTC")
+        """Hora local de la bolsa de ese día, convertida a UTC."""
+        return pd.Timestamp(datetime.combine(dia, t, tzinfo=self.tz)).tz_convert("UTC")
+
+    def dia_de(self, ts: pd.Timestamp) -> date:
+        return pd.Timestamp(ts).tz_convert(self.tz).date()
 
 
 def es_dia_operable(dia: date, cfg: dict) -> bool:
@@ -97,7 +107,7 @@ def evaluar_entrada(df: pd.DataFrame, ts: pd.Timestamp, sesion: dict,
     s = cfg["senal"]
     if comision is None:
         comision = cfg["costes"]["comision_pct"] / 100
-    dia = ts.tz_convert(NY).date()
+    dia = hor.dia_de(ts)
     if not (hor.momento(dia, hor.fin_rango) <= ts < hor.momento(dia, hor.fin_entradas)):
         return None
 
@@ -201,7 +211,7 @@ def motivo_salida(precio_min: float, precio_max: float, ahora: pd.Timestamp,
     entrada = pd.Timestamp(pos["hora_entrada"])
     if ahora - entrada >= pd.Timedelta(minutes=cfg["senal"]["minutos_maximos_operacion"]):
         return "tiempo", None
-    dia = entrada.tz_convert(NY).date()
+    dia = hor.dia_de(entrada)
     if ahora >= hor.momento(dia, hor.cierre_forzoso):
         return "cierre_sesion", None
     return None

@@ -1,15 +1,13 @@
 """
-Bot de trading: ruptura de la apertura de Wall Street, en cripto y en acciones de EE. UU.
+Bot de trading en bolsa: aperturas y cierres de Europa (España, Reino Unido, Alemania) y EE. UU.
 
-Se ejecuta una vez por día laborable (lo lanza GitHub Actions). Durante la primera
-parte de la sesión de Nueva York vigila todos los mercados de config.json con velas
-de 1 minuto, entra en el que dé la mejor señal y cierra todo antes de apagarse.
+Lo lanza GitHub Actions cada hora en días laborables. Cada ejecución se encarga de las
+"ventanas" de config.json que empiezan pronto (apertura y cierre de cada bolsa), vigila
+las acciones con velas de 1 minuto, entra en la mejor señal y cierra todo dentro de la
+ventana. Nunca deja posiciones abiertas de un día para otro.
 
-Modo "simulacion" (por defecto): dinero ficticio, precios reales
-  - cripto: Bitvavo (vía ccxt)
-  - acciones: Yahoo Finance (vía yfinance), con comisiones tipo Interactive Brokers
-Modo "real": solo cripto, con BITVAVO_API_KEY y BITVAVO_API_SECRET. Las acciones siguen
-en simulación hasta conectar una cuenta de Interactive Brokers.
+Solo SIMULACIÓN: dinero ficticio, precios reales de Yahoo Finance y comisiones parecidas
+a las de Interactive Brokers. Para dinero real haría falta conectar una cuenta de IBKR.
 """
 from __future__ import annotations
 
@@ -32,6 +30,8 @@ ESTADO = AQUI / "estado.json"
 OPERACIONES = AQUI / "operaciones.csv"
 LOG = AQUI / "bot.log"
 CADA_SEGUNDOS = 15
+MAX_DURACION = pd.Timedelta(hours=5, minutes=40)   # GitHub corta los trabajos a las 6 h
+MADRID = "Europe/Madrid"
 
 
 # ---------------------------------------------------------------- utilidades
@@ -42,16 +42,20 @@ def log(msg: str) -> None:
         f.write(linea + "\n")
 
 
-def recortar_log(max_lineas: int = 8000) -> None:
+def recortar_log(max_lineas: int = 10000) -> None:
     if LOG.exists():
         lineas = LOG.read_text(encoding="utf-8").splitlines()
         if len(lineas) > max_lineas:
             LOG.write_text("\n".join(lineas[-max_lineas:]) + "\n", encoding="utf-8")
 
 
+def ahora_utc() -> pd.Timestamp:
+    return pd.Timestamp.now(tz="UTC")
+
+
 def hora_madrid(ts=None) -> str:
-    t = pd.Timestamp.now(tz="UTC") if ts is None else pd.Timestamp(ts)
-    return t.tz_convert("Europe/Madrid").strftime("%H:%M")
+    t = ahora_utc() if ts is None else pd.Timestamp(ts)
+    return t.tz_convert(MADRID).strftime("%H:%M")
 
 
 # ---------------------------------------------------------------- avisos en directo
@@ -96,18 +100,22 @@ def cargar_config() -> dict:
 
 
 def cargar_estado(cfg: dict) -> dict:
-    if ESTADO.exists():
-        return json.loads(ESTADO.read_text(encoding="utf-8"))
-    return {"saldo_simulacion": cfg["saldo_inicial_simulacion"], "racha_perdidas": 0,
-            "ultima_sesion": None, "posicion": None, "parado": False}
+    e = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {}
+    e.setdefault("saldo_simulacion", cfg["saldo_inicial_simulacion"])
+    e.setdefault("racha_perdidas", 0)
+    e.setdefault("posicion", None)
+    e.setdefault("parado", False)
+    e.setdefault("ventanas", {})
+    e.setdefault("dia", {})
+    return e
 
 
 def guardar_estado(estado: dict) -> None:
     ESTADO.write_text(json.dumps(estado, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-CAMPOS_CSV = ["modo", "mercado", "simbolo", "entrada", "salida", "precio_entrada", "precio_salida",
-              "importe_eur", "riesgo_pct", "puntuacion", "motivo", "comisiones_eur",
+CAMPOS_CSV = ["modo", "ventana", "region", "simbolo", "nombre", "entrada", "salida", "precio_entrada",
+              "precio_salida", "importe_eur", "riesgo_pct", "puntuacion", "motivo", "comisiones_eur",
               "resultado_eur", "saldo_eur"]
 
 
@@ -115,7 +123,6 @@ def anotar_operacion(op: dict) -> None:
     if OPERACIONES.exists():
         cabecera = OPERACIONES.read_text(encoding="utf-8").splitlines()[:1]
         if cabecera and cabecera[0].split(",") != CAMPOS_CSV:
-            # formato antiguo: se renombra para empezar uno nuevo sin mezclar columnas
             OPERACIONES.rename(AQUI / "operaciones_antiguas.csv")
     nuevo = not OPERACIONES.exists()
     with OPERACIONES.open("a", newline="", encoding="utf-8") as f:
@@ -125,387 +132,315 @@ def anotar_operacion(op: dict) -> None:
         w.writerow(op)
 
 
-# ---------------------------------------------------------------- mercados
-def _cortar_vela_abierta(df: pd.DataFrame, vela_min: int) -> pd.DataFrame:
-    ahora = pd.Timestamp.now(tz="UTC")
-    return df[df.index + pd.Timedelta(minutes=vela_min) <= ahora]
-
-
-class Mercado:
-    """Un instrumento (cripto o acción) con sus costes y ajustes propios."""
-
-    def __init__(self, def_mercado: dict, cfg: dict):
-        self.tipo = def_mercado["tipo"]                 # "cripto" | "accion"
-        self.simbolo = def_mercado["simbolo"]
-        self.nombre = def_mercado.get("nombre", self.simbolo)
-        c = cfg["costes"][self.tipo]
+# ---------------------------------------------------------------- mercados y ventanas
+class Accion:
+    def __init__(self, d: dict, cfg: dict):
+        self.simbolo, self.nombre, self.region = d["simbolo"], d.get("nombre", d["simbolo"]), d["region"]
+        c = cfg["costes"][self.region]
         self.com_pct = c["comision_pct"] / 100
         self.com_min = c.get("comision_min_eur", 0.0)
+        self.impuesto = c.get("impuesto_compra_pct", 0.0) / 100
         self.desl = c["deslizamiento_pct"] / 100
-        self.span = 1440 if self.tipo == "cripto" else 390   # ~1 día de velas de 1 min
-        # cfg con los ajustes de señal propios de este mercado
+        self.span = 390 if self.region == "US" else 510     # ~1 sesión de velas de 1 min
         self.cfg = copy.deepcopy(cfg)
-        self.cfg["senal"].update(cfg.get("ajustes_senal", {}).get(self.tipo, {}))
+        self.cfg["senal"].update(cfg.get("ajustes_senal", {}).get(self.region, {}))
 
-    def comision(self, importe: float) -> float:
-        return max(self.com_min, importe * self.com_pct)
+    def comision(self, importe: float, compra: bool) -> float:
+        return max(self.com_min, importe * self.com_pct) + (importe * self.impuesto if compra else 0.0)
 
     def comision_frac(self, importe: float) -> float:
-        return self.comision(importe) / importe if importe > 0 else self.com_pct
+        """Coste medio por lado, como fracción, para una operación de este importe."""
+        if importe <= 0:
+            return self.com_pct
+        return (self.comision(importe, True) + self.comision(importe, False)) / 2 / importe
 
 
-class Datos:
-    """Descarga velas y precios de todos los mercados (cripto vía ccxt, acciones vía yfinance)."""
+class Ventana:
+    def __init__(self, v: dict, cfg: dict, acciones: list[Accion]):
+        self.id, self.nombre = v["id"], v["nombre"]
+        self.hor = st.Horario.desde_ventana(v, cfg["minutos_rango"])
+        self.acciones = [a for a in acciones if a.region in v["regiones"]]
 
-    def __init__(self, cfg: dict, real: bool):
-        self.cfg, self.real = cfg, real
-        self.vela_min = cfg.get("vela_minutos", 1)
-        self.tf = f"{self.vela_min}m"
-        self._ex = None
+    def dia(self, ts=None):
+        return self.hor.dia_de(ahora_utc() if ts is None else ts)
 
-    @property
-    def ex(self):
-        if self._ex is None:
-            import ccxt
-            opciones = {"enableRateLimit": True}
-            if self.real:
-                clave = os.environ.get("BITVAVO_API_KEY")
-                secreto = os.environ.get("BITVAVO_API_SECRET")
-                if not clave or not secreto:
-                    raise SystemExit("Modo real sin BITVAVO_API_KEY / BITVAVO_API_SECRET. Paro.")
-                opciones.update(apiKey=clave, secret=secreto)
-            self._ex = getattr(ccxt, self.cfg["exchange"])(opciones)
-            self._ex.load_markets()
-        return self._ex
-
-    # --- velas
-    def velas_cripto(self, simbolo: str) -> pd.DataFrame:
-        filas = self.ex.fetch_ohlcv(simbolo, self.tf, limit=1000)
-        df = pd.DataFrame(filas, columns=["ts", "open", "high", "low", "close", "volume"])
-        df["ts"] = pd.to_datetime(df["ts"], unit="ms", utc=True)
-        return _cortar_vela_abierta(df.set_index("ts").astype(float), self.vela_min)
-
-    def velas_acciones(self, simbolos: list[str]) -> dict[str, pd.DataFrame]:
-        if not simbolos:
-            return {}
-        import yfinance as yf
-        crudo = yf.download(" ".join(simbolos), period="5d", interval=self.tf, group_by="ticker",
-                            progress=False, auto_adjust=False, prepost=False, threads=True)
-        res = {}
-        for s in simbolos:
-            try:
-                d = crudo[s] if isinstance(crudo.columns, pd.MultiIndex) else crudo
-                d = d.rename(columns=str.lower)[["open", "high", "low", "close", "volume"]].dropna()
-                idx = pd.DatetimeIndex(d.index)
-                d.index = idx.tz_localize("UTC") if idx.tz is None else idx.tz_convert("UTC")
-                res[s] = _cortar_vela_abierta(d.astype(float), self.vela_min)
-            except Exception as e:
-                log(f"Sin datos de {s}: {e!r}")
-        return res
-
-    # --- precio actual
-    def precio(self, m: Mercado) -> float:
-        if m.tipo == "cripto":
-            return float(self.ex.fetch_ticker(m.simbolo)["last"])
-        import yfinance as yf
-        d = yf.download(m.simbolo, period="1d", interval="1m", progress=False,
-                        auto_adjust=False, prepost=False)
-        if isinstance(d.columns, pd.MultiIndex):
-            d.columns = d.columns.get_level_values(0)
-        return float(d["Close"].dropna().iloc[-1])
+    def tiempos(self, dia):
+        h = self.hor
+        return (h.momento(dia, h.apertura), h.momento(dia, h.fin_rango),
+                h.momento(dia, h.fin_entradas), h.momento(dia, h.cierre_forzoso))
 
 
-# ---------------------------------------------------------------- cartera
-class Cartera:
-    """Saldo y operaciones. En simulación todo es ficticio; en real solo la cripto va al exchange."""
-
-    def __init__(self, cfg: dict, estado: dict, datos: Datos):
-        self.cfg, self.estado, self.datos = cfg, estado, datos
-        self.real = cfg["modo"] == "real"
-
-    def saldo(self) -> float:
-        if not self.real:
-            pos = self.estado.get("posicion")
-            extra = 0.0
-            if pos:  # valor de mercado de la posición abierta
-                try:
-                    p = self.datos.precio(self._mercado(pos))
-                    extra = pos["importe_eur"] * (p / pos["precio_entrada"] - 1)
-                except Exception:
-                    pass
-            return float(self.estado["saldo_simulacion"]) + extra
-        ex, par = self.datos.ex, self.cfg["mercados"][0]["simbolo"]
-        base, cotiza = par.split("/")
-        b = ex.fetch_balance()
-        return float(b["total"].get(cotiza, 0) or 0) + float(b["total"].get(base, 0) or 0) * \
-            float(ex.fetch_ticker(par)["last"])
-
-    def _mercado(self, pos: dict) -> Mercado:
-        d = next((x for x in self.cfg["mercados"] if x["simbolo"] == pos["simbolo"]),
-                 {"tipo": pos["tipo"], "simbolo": pos["simbolo"]})
-        return Mercado(d, self.cfg)
-
-    def comprar(self, m: Mercado, importe: float) -> tuple[float, float, float]:
-        """Devuelve (precio de compra, cantidad, comisión en €)."""
-        p = self.datos.precio(m)
-        if self.real and m.tipo == "cripto":
-            ex = self.datos.ex
-            cantidad = float(ex.amount_to_precision(m.simbolo, importe / p))
-            orden = self._esperar(ex.create_market_buy_order(m.simbolo, cantidad), m.simbolo)
-            precio = float(orden.get("average") or p)
-            fee = (orden.get("fee") or {}).get("cost")
-            return precio, float(orden.get("filled") or cantidad), float(fee) if fee is not None else m.comision(importe)
-        precio = p * (1 + m.desl)
-        return precio, importe / precio, m.comision(importe)
-
-    def vender(self, pos: dict) -> tuple[float, float]:
-        """Devuelve (precio de venta, comisión en €). En simulación ajusta el saldo."""
-        m = self._mercado(pos)
-        p = self.datos.precio(m)
-        if self.real and m.tipo == "cripto":
-            ex = self.datos.ex
-            base = m.simbolo.split("/")[0]
-            libre = float(ex.fetch_balance()["free"].get(base, 0) or 0)
-            cantidad = float(ex.amount_to_precision(m.simbolo, min(pos["cantidad"], libre)))
-            orden = self._esperar(ex.create_market_sell_order(m.simbolo, cantidad), m.simbolo)
-            precio = float(orden.get("average") or p)
-            fee = (orden.get("fee") or {}).get("cost")
-            return precio, float(fee) if fee is not None else m.comision(cantidad * precio)
-        precio = p * (1 - m.desl)
-        valor = pos["importe_eur"] * precio / pos["precio_entrada"]
-        com = m.comision(valor)
-        self.estado["saldo_simulacion"] = round(
-            self.estado["saldo_simulacion"] + valor - pos["importe_eur"] - pos["comision_entrada"] - com, 4)
-        return precio, com
-
-    def _esperar(self, orden: dict, simbolo: str) -> dict:
-        for _ in range(10):
-            if orden.get("status") == "closed":
-                return orden
-            _time.sleep(1)
-            orden = self.datos.ex.fetch_order(orden["id"], simbolo)
-        return orden
+# ---------------------------------------------------------------- datos (Yahoo Finance)
+def _cortar_vela_abierta(df: pd.DataFrame) -> pd.DataFrame:
+    return df[df.index + pd.Timedelta(minutes=1) <= ahora_utc()]
 
 
-# ---------------------------------------------------------------- lógica de sesión
-def cerrar(cartera: Cartera, estado: dict, motivo: str) -> None:
+def velas(simbolos: list[str]) -> dict[str, pd.DataFrame]:
+    import yfinance as yf
+    if not simbolos:
+        return {}
+    crudo = yf.download(" ".join(simbolos), period="5d", interval="1m", group_by="ticker",
+                        progress=False, auto_adjust=False, prepost=False, threads=True)
+    res = {}
+    for s in simbolos:
+        try:
+            d = crudo[s] if isinstance(crudo.columns, pd.MultiIndex) else crudo
+            d = d.rename(columns=str.lower)[["open", "high", "low", "close", "volume"]].dropna()
+            idx = pd.DatetimeIndex(d.index)
+            d.index = idx.tz_localize("UTC") if idx.tz is None else idx.tz_convert("UTC")
+            res[s] = _cortar_vela_abierta(d.astype(float))
+        except Exception as e:
+            log(f"Sin datos de {s}: {e!r}")
+    return res
+
+
+def precio(simbolo: str) -> float:
+    import yfinance as yf
+    d = yf.download(simbolo, period="1d", interval="1m", progress=False, auto_adjust=False, prepost=False)
+    if isinstance(d.columns, pd.MultiIndex):
+        d.columns = d.columns.get_level_values(0)
+    return float(d["Close"].dropna().iloc[-1])
+
+
+# ---------------------------------------------------------------- operaciones (simuladas)
+def saldo_actual(estado: dict) -> float:
+    s = float(estado["saldo_simulacion"])
+    pos = estado.get("posicion")
+    if pos:
+        try:
+            s += pos["importe_eur"] * (precio(pos["simbolo"]) / pos["precio_entrada"] - 1)
+        except Exception:
+            pass
+    return s
+
+
+def comprar(estado: dict, a: Accion, v: Ventana, senal, importe: float, rp: float, otras: list[str]) -> None:
+    p = precio(a.simbolo) * (1 + a.desl)
+    riesgo_unit = (senal.precio - senal.stop) / senal.precio * p
+    estado["posicion"] = {
+        "simbolo": a.simbolo, "nombre": a.nombre, "region": a.region, "ventana": v.id,
+        "hora_entrada": ahora_utc().isoformat(), "precio_entrada": p, "importe_eur": importe,
+        "comision_entrada": a.comision(importe, True),
+        "stop": p - riesgo_unit, "objetivo": p + a.cfg["senal"]["beneficio_riesgo"] * riesgo_unit,
+        "puntuacion": round(senal.puntuacion, 2), "riesgo_pct": round(rp, 2), "analisis": senal.detalle,
+    }
+    guardar_estado(estado)
     pos = estado["posicion"]
-    saldo_antes = cartera.saldo() if cartera.real else estado["saldo_simulacion"]
-    precio, com = cartera.vender(pos)
-    if cartera.real:
-        saldo = cartera.saldo()
-        resultado = saldo - pos.get("saldo_antes_entrada", saldo_antes)
-    else:
-        saldo = estado["saldo_simulacion"]
-        resultado = saldo - saldo_antes
+    log(f"COMPRA {a.nombre} [{v.nombre}] {importe:.2f}€ a {p:.4f} | stop {pos['stop']:.4f}"
+        f" | objetivo {pos['objetivo']:.4f} | nota {senal.puntuacion:.2f} | riesgo {rp:.1f}%")
+    extra = f"\n\nTambién daban señal: {', '.join(otras)}" if otras else ""
+    avisar(f"🔵 **COMPRA {a.nombre}** ({v.nombre}) {hora_madrid()}\n\n"
+           f"Invertido {importe:.2f} € a {p:.2f}\n\n"
+           f"Stop {pos['stop']:.2f} · objetivo {pos['objetivo']:.2f} · "
+           f"nota de la señal {senal.puntuacion:.2f} · riesgo {rp:.1f}%{extra}")
+
+
+def cerrar(estado: dict, acciones: dict[str, Accion], cfg: dict, motivo: str) -> None:
+    pos = estado["posicion"]
+    a = acciones.get(pos["simbolo"]) or Accion({"simbolo": pos["simbolo"], "region": pos["region"]}, cfg)
+    p = precio(pos["simbolo"]) * (1 - a.desl)
+    valor = pos["importe_eur"] * p / pos["precio_entrada"]
+    com = pos["comision_entrada"] + a.comision(valor, False)
+    resultado = valor - pos["importe_eur"] - com
+    estado["saldo_simulacion"] = round(estado["saldo_simulacion"] + resultado, 4)
     estado["racha_perdidas"] = estado["racha_perdidas"] + 1 if resultado < 0 else 0
+    saldo = estado["saldo_simulacion"]
     anotar_operacion({
-        "modo": cartera.cfg["modo"], "mercado": pos["tipo"], "simbolo": pos["simbolo"],
-        "entrada": pos["hora_entrada"], "salida": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"),
-        "precio_entrada": round(pos["precio_entrada"], 4), "precio_salida": round(precio, 4),
+        "modo": cfg["modo"], "ventana": pos["ventana"], "region": pos["region"], "simbolo": pos["simbolo"],
+        "nombre": pos["nombre"], "entrada": pos["hora_entrada"],
+        "salida": ahora_utc().isoformat(timespec="seconds"),
+        "precio_entrada": round(pos["precio_entrada"], 4), "precio_salida": round(p, 4),
         "importe_eur": pos["importe_eur"], "riesgo_pct": pos["riesgo_pct"], "puntuacion": pos["puntuacion"],
-        "motivo": motivo, "comisiones_eur": round(pos["comision_entrada"] + com, 2),
-        "resultado_eur": round(resultado, 2), "saldo_eur": round(saldo, 2),
+        "motivo": motivo, "comisiones_eur": round(com, 2), "resultado_eur": round(resultado, 2),
+        "saldo_eur": round(saldo, 2),
     })
-    log(f"VENTA {pos['nombre']} ({motivo}) a {precio:.4f}  resultado {resultado:+.2f}€  saldo {saldo:.2f}€")
+    log(f"VENTA {pos['nombre']} ({motivo}) a {p:.4f}  resultado {resultado:+.2f}€  saldo {saldo:.2f}€")
     icono = "🟢" if resultado >= 0 else "🔴"
     avisar(f"{icono} **VENTA {pos['nombre']}** {hora_madrid()} · motivo: {motivo}\n\n"
-           f"Precio {pos['precio_entrada']:.2f} → {precio:.2f} · invertido {pos['importe_eur']:.2f} €"
-           f" · comisiones {pos['comision_entrada'] + com:.2f} €\n\n"
-           f"**Resultado: {resultado:+.2f} €** · saldo: {saldo:.2f} €")
+           f"Precio {pos['precio_entrada']:.2f} → {p:.2f} · invertido {pos['importe_eur']:.2f} €"
+           f" · comisiones {com:.2f} €\n\n**Resultado: {resultado:+.2f} €** · saldo: {saldo:.2f} €")
     estado["posicion"] = None
     guardar_estado(estado)
 
 
-def buscar_senales(datos: Datos, mercados: list[Mercado], hoy, hor, saldo: float, cartera_real: bool):
-    """Evalúa la última vela cerrada de cada mercado. Devuelve [(senal, mercado, ts)] y un resumen."""
-    hallazgos, vistos = [], 0
-    acciones = [m for m in mercados if m.tipo == "accion" and not cartera_real]
-    velas = {}
-    try:
-        velas.update(datos.velas_acciones([m.simbolo for m in acciones]))
-    except Exception as e:
-        log(f"Error descargando acciones: {e!r}")
-    for m in mercados:
-        try:
-            if m.tipo == "cripto":
-                df = datos.velas_cripto(m.simbolo)
-            elif m.simbolo in velas:
-                df = velas[m.simbolo]
-            else:
-                continue
-            if len(df) < 30:
-                continue
-            dfp = st.preparar(df, m.span)
-            ses = st.datos_sesion(dfp, hoy, hor, datos.vela_min)
-            if ses is None:
-                continue
-            vistos += 1
-            ts = dfp.index[-1]
-            senal = st.evaluar_entrada(dfp, ts, ses, hor, m.cfg, m.comision_frac(saldo))
-            if senal:
-                hallazgos.append((senal, m, ts))
-        except Exception as e:
-            log(f"Error evaluando {m.nombre}: {e!r}")
-    hallazgos.sort(key=lambda x: x[0].puntuacion, reverse=True)
-    return hallazgos, vistos
-
-
-def sesion(cfg: dict) -> None:
-    hor = st.Horario.desde_config(cfg)
+# ---------------------------------------------------------------- bucle principal
+def ejecutar(cfg: dict) -> None:
+    if cfg["modo"] != "simulacion":
+        log("El modo real de bolsa necesita una cuenta de Interactive Brokers conectada. Sigo en simulación.")
+        cfg["modo"] = "simulacion"
     estado = cargar_estado(cfg)
-    real = cfg["modo"] == "real"
-    datos = Datos(cfg, real)
-    cartera = Cartera(cfg, estado, datos)
-    mercados = [Mercado(d, cfg) for d in cfg["mercados"]]
-    if real and any(m.tipo == "accion" for m in mercados):
-        log("Modo real: las acciones se ignoran hasta conectar Interactive Brokers.")
-        mercados = [m for m in mercados if m.tipo == "cripto"]
-    ahora = pd.Timestamp.now(tz="UTC")
-    hoy = ahora.tz_convert(st.NY).date()
+    acciones = [Accion(d, cfg) for d in cfg["acciones"]]
+    por_simbolo = {a.simbolo: a for a in acciones}
+    ventanas = [Ventana(v, cfg, acciones) for v in cfg["ventanas"]]
+    por_id = {v.id: v for v in ventanas}
+    inicio_ejecucion = ahora_utc()
+    max_ops = cfg["riesgo"]["max_operaciones_ventana"]
 
-    # Posición que quedó abierta de una ejecución anterior cortada: se cierra ya.
+    # Una posición de una ejecución anterior que se cortó se cierra ya.
     if estado.get("posicion"):
-        log("Había una posición abierta de una ejecución anterior: la cierro.")
-        cerrar(cartera, estado, "recuperacion")
+        v = por_id.get(estado["posicion"].get("ventana"))
+        if not v or ahora_utc() >= v.tiempos(v.dia(estado["posicion"]["hora_entrada"]))[3]:
+            log("Había una posición abierta de una ejecución anterior fuera de su ventana: la cierro.")
+            cerrar(estado, por_simbolo, cfg, "recuperacion")
 
-    if not st.es_dia_operable(hoy, cfg):
-        log(f"{hoy}: día sin mercado en EE. UU. No opero.")
-        return
-    if estado.get("ultima_sesion") == hoy.isoformat():
-        log("La sesión de hoy ya se hizo. Salgo.")
-        return
-    apertura = hor.momento(hoy, hor.apertura)
-    fin = hor.momento(hoy, hor.cierre_forzoso)
-    fin_entradas = hor.momento(hoy, hor.fin_entradas)
-    if not (apertura - pd.Timedelta(minutes=40) <= ahora <= apertura + pd.Timedelta(minutes=40)):
-        log(f"Fuera de la ventana de arranque (apertura {apertura}). Salgo.")
-        return
     if estado.get("parado"):
-        log("Bot parado por saldo mínimo. Revisa la estrategia y pon \"parado\": false en estado.json.")
-        avisar("⛔ El bot está parado por saldo mínimo. Hay que revisarlo antes de que vuelva a operar.")
+        log("Bot parado por saldo mínimo. Pon \"parado\": false en estado.json para reactivarlo.")
         return
 
-    estado["ultima_sesion"] = hoy.isoformat()
-    guardar_estado(estado)
-    saldo_inicio = cartera.saldo()
-    nombres = ", ".join(m.nombre for m in mercados)
-    log(f"=== Sesión {hoy} | modo {cfg['modo']} | saldo {saldo_inicio:.2f}€ | velas de {datos.vela_min} min ===")
-    log(f"Mercados: {nombres}")
-    avisar(f"▶️ **Sesión {hoy}** ({cfg['modo']}) · saldo {saldo_inicio:.2f} €\n\n"
-           f"Vigilo con velas de {datos.vela_min} min: {nombres}\n\n"
-           f"Busco entradas hasta las {hora_madrid(fin_entradas)} y cierro todo a las {hora_madrid(fin)}")
-
-    if ahora < apertura:
-        espera = (apertura - ahora).total_seconds()
-        log(f"Espero {espera/60:.0f} min a la apertura de Nueva York.")
-        _time.sleep(max(0, espera))
-
-    ops_hoy, ultimo_min = 0, None
+    vistas_en_esta_ejecucion: set[str] = set()
+    ultimo_min = None
     while True:
-        ahora = pd.Timestamp.now(tz="UTC")
+        ahora = ahora_utc()
+        hoy_madrid = ahora.tz_convert(MADRID).date().isoformat()
+        if estado["dia"].get("fecha") != hoy_madrid:
+            estado["dia"] = {"fecha": hoy_madrid, "saldo_inicio": saldo_actual(estado)}
+            guardar_estado(estado)
+
+        # --- estado de cada ventana hoy
+        activas, proximas = [], []
+        for v in ventanas:
+            dia = v.dia(ahora)
+            if dia.weekday() >= 5:
+                continue
+            ini, fin_rango, fin_ent, cierre = v.tiempos(dia)
+            reg = estado["ventanas"].get(v.id, {})
+            if reg.get("dia") != dia.isoformat():
+                reg = {"dia": dia.isoformat(), "ops": 0, "anunciada": False, "terminada": False}
+                estado["ventanas"][v.id] = reg
+            if reg["terminada"]:
+                continue
+            if ahora >= cierre:
+                if v.id in vistas_en_esta_ejecucion:
+                    reg["terminada"] = True
+                    saldo = saldo_actual(estado)
+                    log(f"--- Fin de {v.nombre}. Operaciones: {reg['ops']}. Saldo {saldo:.2f}€")
+                    avisar(f"⏹️ **Fin de {v.nombre}** · operaciones: {reg['ops']} · saldo: {saldo:.2f} € "
+                           f"({(saldo / cfg['saldo_inicial_simulacion'] - 1) * 100:+.2f} % acumulado)")
+                    guardar_estado(estado)
+                continue
+            if ahora >= ini - pd.Timedelta(minutes=20):
+                activas.append((v, reg, fin_rango, fin_ent, cierre))
+                if not reg["anunciada"]:
+                    reg["anunciada"] = True
+                    vistas_en_esta_ejecucion.add(v.id)
+                    guardar_estado(estado)
+                    log(f"--- {v.nombre}: rango {hora_madrid(ini)}-{hora_madrid(fin_rango)}, "
+                        f"entradas hasta {hora_madrid(fin_ent)}, cierre {hora_madrid(cierre)} (Madrid)")
+                    avisar(f"▶️ **{v.nombre}** · saldo {saldo_actual(estado):.2f} €\n\n"
+                           f"Vigilo: {', '.join(a.nombre for a in v.acciones)}\n\n"
+                           f"Entradas hasta las {hora_madrid(fin_ent)} · cierro todo a las {hora_madrid(cierre)}")
+                vistas_en_esta_ejecucion.add(v.id)
+            else:
+                proximas.append((ini, cierre, v))
+
+        # --- ¿seguir o salir?
+        if not activas and not estado.get("posicion"):
+            proximas.sort(key=lambda x: x[0])
+            if not proximas:
+                log("No quedan ventanas hoy. Me apago.")
+                break
+            ini, cierre, v = proximas[0]
+            cabe = cierre - inicio_ejecucion <= MAX_DURACION
+            if ini - ahora > pd.Timedelta(minutes=60) and not cabe:
+                log(f"Próxima ventana: {v.nombre} a las {hora_madrid(ini)}. La lanzará otra ejecución. Me apago.")
+                break
+            if ultimo_min is None or ahora.floor("30min") != ultimo_min:
+                ultimo_min = ahora.floor("30min")
+                log(f"Esperando a {v.nombre} ({hora_madrid(ini)} Madrid).")
+            _time.sleep(30)
+            continue
+
         try:
+            # --- vigilar la posición abierta
             pos = estado.get("posicion")
             if pos:
-                p = datos.precio(cartera._mercado(pos))
-                salida = st.motivo_salida(p, p, ahora, pos, hor, cfg)
+                v = por_id.get(pos["ventana"])
+                p = precio(pos["simbolo"])
+                salida = st.motivo_salida(p, p, ahora, pos, v.hor, cfg)
                 if salida:
-                    cerrar(cartera, estado, salida[0])
-            if ahora >= fin:
-                break
+                    cerrar(estado, por_simbolo, cfg, salida[0])
 
+            # --- buscar entradas (una posición cada vez)
             if not estado.get("posicion"):
-                saldo = cartera.saldo()
-                ok, motivo = st.puede_operar_hoy(saldo, saldo_inicio, ops_hoy, cfg)
-                if not ok:
-                    log(f"No abro más operaciones hoy: {motivo}")
-                    avisar(f"⏸️ {hora_madrid()} · no abro más operaciones hoy: {motivo}")
-                    if saldo < cfg["riesgo"]["saldo_minimo_para_parar"]:
-                        estado["parado"] = True
-                        guardar_estado(estado)
+                saldo = saldo_actual(estado)
+                if saldo < cfg["riesgo"]["saldo_minimo_para_parar"]:
+                    estado["parado"] = True
+                    guardar_estado(estado)
+                    avisar(f"⛔ Saldo {saldo:.2f} € por debajo del mínimo. Bot parado.")
                     break
-                if ahora >= fin_entradas:
-                    log("Se acabó el horario de entradas.")
-                    break
-
-                minuto = ahora.floor(f"{datos.vela_min}min")
-                # se espera ~10 s tras el cierre de la vela para que los datos estén completos
-                if minuto != ultimo_min and ahora - minuto >= pd.Timedelta(seconds=10):
+                ini_dia = estado["dia"]["saldo_inicio"]
+                perdida_dia = (ini_dia - saldo) / ini_dia * 100 if ini_dia else 0
+                minuto = ahora.floor("1min")
+                if (perdida_dia < cfg["riesgo"]["perdida_max_dia_pct"] and minuto != ultimo_min
+                        and ahora - minuto >= pd.Timedelta(seconds=10)):
                     ultimo_min = minuto
-                    hallazgos, vistos = buscar_senales(datos, mercados, hoy, hor, saldo, real)
-                    if not hallazgos:
-                        log(f"{hora_madrid()} Madrid: sin señal ({vistos} mercados revisados).")
-                    for senal, m, ts in hallazgos:
-                        importe, rp = st.tamano_posicion(saldo, senal, estado["racha_perdidas"], m.cfg,
-                                                         m.comision_frac(saldo))
+                    candidatas = [(v, reg) for v, reg, fr, fe, ci in activas
+                                  if fr <= ahora < fe and reg["ops"] < max_ops]
+                    hallazgos, revisadas = buscar(candidatas, saldo)
+                    if candidatas and not hallazgos:
+                        log(f"{hora_madrid()} Madrid: sin señal ({revisadas} acciones revisadas en "
+                            f"{', '.join(v.nombre for v, _ in candidatas)}).")
+                    for senal, a, v, reg in hallazgos:
+                        importe, rp = st.tamano_posicion(saldo, senal, estado["racha_perdidas"], a.cfg,
+                                                         a.comision_frac(saldo))
                         if importe <= 0:
                             continue
-                        precio, cantidad, com = cartera.comprar(m, importe)
-                        riesgo_unit = (senal.precio - senal.stop) / senal.precio * precio
-                        estado["posicion"] = {
-                            "tipo": m.tipo, "simbolo": m.simbolo, "nombre": m.nombre,
-                            "dia": hoy.isoformat(), "hora_entrada": pd.Timestamp.now(tz="UTC").isoformat(),
-                            "precio_entrada": precio, "cantidad": cantidad, "importe_eur": importe,
-                            "comision_entrada": com, "saldo_antes_entrada": saldo,
-                            "stop": precio - riesgo_unit,
-                            "objetivo": precio + m.cfg["senal"]["beneficio_riesgo"] * riesgo_unit,
-                            "puntuacion": round(senal.puntuacion, 2), "riesgo_pct": round(rp, 2),
-                            "analisis": senal.detalle,
-                            "otras_senales": [x[1].nombre for x in hallazgos if x[1] is not m],
-                        }
+                        otras = [x[1].nombre for x in hallazgos if x[1] is not a]
+                        comprar(estado, a, v, senal, importe, rp, otras)
+                        reg["ops"] += 1
                         guardar_estado(estado)
-                        ops_hoy += 1
-                        p_ = estado["posicion"]
-                        log(f"COMPRA {m.nombre} {importe:.2f}€ a {precio:.4f} | stop {p_['stop']:.4f}"
-                            f" | objetivo {p_['objetivo']:.4f} | nota {senal.puntuacion:.2f} | riesgo {rp:.1f}%")
-                        otras = f" · también daban señal: {', '.join(p_['otras_senales'])}" if p_["otras_senales"] else ""
-                        avisar(f"🔵 **COMPRA {m.nombre}** {hora_madrid()}\n\n"
-                               f"Invertido {importe:.2f} € a {precio:.2f}\n\n"
-                               f"Stop {p_['stop']:.2f} · objetivo {p_['objetivo']:.2f} · "
-                               f"nota de la señal {senal.puntuacion:.2f} · riesgo {rp:.1f}%{otras}")
                         break
-        except SystemExit:
-            raise
         except Exception as e:  # un fallo de red no debe tumbar el bot
             log(f"Error: {e!r}")
             _time.sleep(20)
         _time.sleep(CADA_SEGUNDOS)
 
-    # Vigilar una posición abierta hasta que salga o llegue el cierre forzoso
-    while estado.get("posicion"):
-        ahora = pd.Timestamp.now(tz="UTC")
-        try:
-            p = datos.precio(cartera._mercado(estado["posicion"]))
-            salida = st.motivo_salida(p, p, ahora, estado["posicion"], hor, cfg)
-            if salida or ahora >= fin:
-                cerrar(cartera, estado, salida[0] if salida else "cierre_sesion")
-        except Exception as e:
-            log(f"Error vigilando posición: {e!r}")
-        _time.sleep(CADA_SEGUNDOS)
+    guardar_estado(estado)
 
-    saldo_fin = cartera.saldo()
-    log(f"=== Fin de sesión. Saldo {saldo_fin:.2f}€ ===")
-    inicial = cfg["saldo_inicial_simulacion"]
-    avisar(f"⏹️ **Fin de sesión {hoy}** · operaciones hoy: {ops_hoy}\n\n"
-           f"Resultado del día: {saldo_fin - saldo_inicio:+.2f} € · saldo: {saldo_fin:.2f} €"
-           + (f" · acumulado: {(saldo_fin / inicial - 1) * 100:+.2f} %" if not real else ""))
+
+def buscar(candidatas, saldo: float):
+    """Evalúa la última vela cerrada de las acciones de las ventanas activas."""
+    hallazgos, revisadas = [], 0
+    simbolos = sorted({a.simbolo for v, _ in candidatas for a in v.acciones})
+    try:
+        datos = velas(simbolos)
+    except Exception as e:
+        log(f"Error descargando datos: {e!r}")
+        return [], 0
+    for v, reg in candidatas:
+        dia = v.dia()
+        for a in v.acciones:
+            df = datos.get(a.simbolo)
+            if df is None or len(df) < 30:
+                continue
+            try:
+                dfp = st.preparar(df, a.span)
+                ses = st.datos_sesion(dfp, dia, v.hor, 1)
+                if ses is None:
+                    continue
+                revisadas += 1
+                senal = st.evaluar_entrada(dfp, dfp.index[-1], ses, v.hor, a.cfg, a.comision_frac(saldo))
+                if senal:
+                    hallazgos.append((senal, a, v, reg))
+            except Exception as e:
+                log(f"Error evaluando {a.nombre}: {e!r}")
+    hallazgos.sort(key=lambda x: x[0].puntuacion, reverse=True)
+    return hallazgos, revisadas
 
 
 def main() -> None:
     cfg = cargar_config()
     try:
-        sesion(cfg)
-    except SystemExit:
-        raise
+        ejecutar(cfg)
     except Exception:
         log("Fallo grave:\n" + traceback.format_exc())
-        avisar("⚠️ El bot ha tenido un fallo grave. Lo revisaré.")
+        avisar("⚠️ El bot ha tenido un fallo. Lo revisaré.")
         estado = cargar_estado(cfg)
         if estado.get("posicion"):
             try:
-                cerrar(Cartera(cfg, estado, Datos(cfg, cfg["modo"] == "real")), estado, "emergencia")
+                cerrar(estado, {a["simbolo"]: Accion(a, cfg) for a in cfg["acciones"]}, cfg, "emergencia")
             except Exception:
-                log("¡No pude cerrar la posición! Revísala a mano.\n" + traceback.format_exc())
+                log("No pude cerrar la posición simulada.\n" + traceback.format_exc())
         sys.exit(1)
     finally:
         recortar_log()

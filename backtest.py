@@ -25,12 +25,12 @@ def cargar_config() -> dict:
 
 
 def cripto(cfg: dict) -> dict:
-    return next(m for m in cfg["mercados"] if m["tipo"] == "cripto")
+    return next((m for m in cfg.get("mercados", []) if m["tipo"] == "cripto"), {"simbolo": "BTC/EUR"})
 
 
 def descargar_velas(cfg: dict, dias: int) -> pd.DataFrame:
     import ccxt
-    ex = getattr(ccxt, cfg["exchange"])({"enableRateLimit": True})
+    ex = getattr(ccxt, cfg.get("exchange", "bitvavo"))({"enableRateLimit": True})
     desde = ex.milliseconds() - dias * 86_400_000
     filas = []
     while True:

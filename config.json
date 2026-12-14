@@ -1,66 +1,174 @@
 {
   "modo": "simulacion",
-  "exchange": "bitvavo",
   "saldo_inicial_simulacion": 1000.0,
-  "vela_minutos": 1,
-  "mercados": [
+  "minutos_rango": 15,
+  "ventanas": [
     {
-      "tipo": "cripto",
-      "simbolo": "BTC/EUR",
-      "nombre": "Bitcoin"
+      "id": "europa_apertura",
+      "nombre": "Apertura Europa",
+      "zona": "Europe/Madrid",
+      "inicio": "09:00",
+      "fin_entradas": "10:00",
+      "cierre": "11:00",
+      "regiones": [
+        "ES",
+        "UK",
+        "DE"
+      ]
     },
     {
-      "tipo": "accion",
-      "simbolo": "SPY",
-      "nombre": "S&P 500 (SPY)"
+      "id": "eeuu_apertura",
+      "nombre": "Apertura EE. UU.",
+      "zona": "America/New_York",
+      "inicio": "09:30",
+      "fin_entradas": "10:30",
+      "cierre": "11:30",
+      "regiones": [
+        "US"
+      ]
     },
     {
-      "tipo": "accion",
-      "simbolo": "QQQ",
-      "nombre": "Nasdaq 100 (QQQ)"
+      "id": "europa_cierre",
+      "nombre": "Cierre Europa",
+      "zona": "Europe/Madrid",
+      "inicio": "16:30",
+      "fin_entradas": "17:05",
+      "cierre": "17:25",
+      "regiones": [
+        "ES",
+        "UK",
+        "DE"
+      ]
     },
     {
-      "tipo": "accion",
-      "simbolo": "AAPL",
-      "nombre": "Apple"
-    },
-    {
-      "tipo": "accion",
-      "simbolo": "NVDA",
-      "nombre": "Nvidia"
-    },
-    {
-      "tipo": "accion",
-      "simbolo": "TSLA",
-      "nombre": "Tesla"
-    },
-    {
-      "tipo": "accion",
-      "simbolo": "MSFT",
-      "nombre": "Microsoft"
-    },
-    {
-      "tipo": "accion",
-      "simbolo": "AMZN",
-      "nombre": "Amazon"
-    },
-    {
-      "tipo": "accion",
-      "simbolo": "META",
-      "nombre": "Meta"
-    },
-    {
-      "tipo": "accion",
-      "simbolo": "AMD",
-      "nombre": "AMD"
+      "id": "eeuu_cierre",
+      "nombre": "Cierre EE. UU.",
+      "zona": "America/New_York",
+      "inicio": "15:00",
+      "fin_entradas": "15:35",
+      "cierre": "15:55",
+      "regiones": [
+        "US"
+      ]
     }
   ],
-  "horario_nueva_york": {
-    "apertura": "09:30",
-    "minutos_rango_apertura": 15,
-    "fin_entradas": "10:30",
-    "cierre_forzoso": "11:30"
-  },
+  "acciones": [
+    {
+      "simbolo": "SPY",
+      "nombre": "S&P 500 (SPY)",
+      "region": "US"
+    },
+    {
+      "simbolo": "QQQ",
+      "nombre": "Nasdaq 100 (QQQ)",
+      "region": "US"
+    },
+    {
+      "simbolo": "AAPL",
+      "nombre": "Apple",
+      "region": "US"
+    },
+    {
+      "simbolo": "NVDA",
+      "nombre": "Nvidia",
+      "region": "US"
+    },
+    {
+      "simbolo": "TSLA",
+      "nombre": "Tesla",
+      "region": "US"
+    },
+    {
+      "simbolo": "MSFT",
+      "nombre": "Microsoft",
+      "region": "US"
+    },
+    {
+      "simbolo": "AMZN",
+      "nombre": "Amazon",
+      "region": "US"
+    },
+    {
+      "simbolo": "META",
+      "nombre": "Meta",
+      "region": "US"
+    },
+    {
+      "simbolo": "AMD",
+      "nombre": "AMD",
+      "region": "US"
+    },
+    {
+      "simbolo": "SAN.MC",
+      "nombre": "Banco Santander",
+      "region": "ES"
+    },
+    {
+      "simbolo": "BBVA.MC",
+      "nombre": "BBVA",
+      "region": "ES"
+    },
+    {
+      "simbolo": "ITX.MC",
+      "nombre": "Inditex",
+      "region": "ES"
+    },
+    {
+      "simbolo": "IBE.MC",
+      "nombre": "Iberdrola",
+      "region": "ES"
+    },
+    {
+      "simbolo": "TEF.MC",
+      "nombre": "Telefónica",
+      "region": "ES"
+    },
+    {
+      "simbolo": "REP.MC",
+      "nombre": "Repsol",
+      "region": "ES"
+    },
+    {
+      "simbolo": "SHEL.L",
+      "nombre": "Shell",
+      "region": "UK"
+    },
+    {
+      "simbolo": "AZN.L",
+      "nombre": "AstraZeneca",
+      "region": "UK"
+    },
+    {
+      "simbolo": "HSBA.L",
+      "nombre": "HSBC",
+      "region": "UK"
+    },
+    {
+      "simbolo": "BP.L",
+      "nombre": "BP",
+      "region": "UK"
+    },
+    {
+      "simbolo": "ULVR.L",
+      "nombre": "Unilever",
+      "region": "UK"
+    },
+    {
+      "simbolo": "SAP.DE",
+      "nombre": "SAP",
+      "region": "DE"
+    },
+    {
+      "simbolo": "SIE.DE",
+      "nombre": "Siemens",
+      "region": "DE"
+    },
+    {
+      "simbolo": "ALV.DE",
+      "nombre": "Allianz",
+      "region": "DE"
+    }
+  ],
   "senal": {
     "volumen_minimo_vs_media": 1.2,
     "max_extension_atr": 2.0,
@@ -73,7 +181,19 @@
     "minutos_maximos_operacion": 90
   },
   "ajustes_senal": {
-    "accion": {
+    "US": {
+      "stop_minimo_pct": 0.25,
+      "objetivo_minimo_pct": 0.5
+    },
+    "ES": {
+      "stop_minimo_pct": 0.25,
+      "objetivo_minimo_pct": 0.5
+    },
+    "UK": {
+      "stop_minimo_pct": 0.25,
+      "objetivo_minimo_pct": 0.5
+    },
+    "DE": {
       "stop_minimo_pct": 0.25,
       "objetivo_minimo_pct": 0.5
     }
@@ -82,33 +202,33 @@
     "riesgo_min_pct": 2.0,
     "riesgo_max_pct": 5.0,
     "max_posicion_pct_saldo": 98.0,
-    "max_operaciones_dia": 2,
+    "max_operaciones_ventana": 2,
     "perdida_max_dia_pct": 10.0,
     "saldo_minimo_para_parar": 500.0,
     "orden_minima_eur": 5.0
   },
   "costes": {
-    "cripto": {
-      "comision_pct": 0.25,
-      "deslizamiento_pct": 0.05
-    },
-    "accion": {
+    "_nota": "Aproximación a Interactive Brokers. UK incluye el impuesto de timbre (0,5 % al comprar).",
+    "US": {
       "comision_pct": 0.05,
       "comision_min_eur": 1.0,
       "deslizamiento_pct": 0.03
+    },
+    "ES": {
+      "comision_pct": 0.05,
+      "comision_min_eur": 3.0,
+      "deslizamiento_pct": 0.05
+    },
+    "UK": {
+      "comision_pct": 0.05,
+      "comision_min_eur": 3.0,
+      "impuesto_compra_pct": 0.5,
+      "deslizamiento_pct": 0.05
+    },
+    "DE": {
+      "comision_pct": 0.05,
+      "comision_min_eur": 3.0,
+      "deslizamiento_pct": 0.05
     }
-  },
-  "dias_sin_operar": [
-    "2026-12-25",
-    "2027-01-01",
-    "2027-01-18",
-    "2027-02-15",
-    "2027-03-26",
-    "2027-05-31",
-    "2027-06-18",
-    "2027-07-05",
-    "2027-09-06",
-    "2027-11-25",
-    "2027-12-24"
-  ]
+  }
 }

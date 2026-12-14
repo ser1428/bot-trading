@@ -63,9 +63,20 @@ Pestaña **Actions → Prueba con datos históricos → Run workflow**, y pones 
 - Las comisiones (0,25% al entrar y 0,25% al salir) son el gran enemigo de esta estrategia. Mira siempre cuánto se lleva el apartado de comisiones en las pruebas.
 - Hacienda: cada venta es una ganancia o pérdida patrimonial que tendrás que declarar.
 
-## Novedades (15-12-2026)
+## Versión actual: solo bolsa (desde el 14-12-2026)
 
-- Velas de **1 minuto** (antes 5).
-- Además de Bitcoin, vigila acciones de EE. UU.: SPY, QQQ, Apple, Nvidia, Tesla, Microsoft, Amazon, Meta y AMD. En cada minuto evalúa todas y entra en la que tenga la mejor nota (una posición cada vez).
-- Las acciones son **solo simulación** (precios de Yahoo Finance, comisión tipo Interactive Brokers: 0,05 % con mínimo 1 €) hasta conectar una cuenta real de Interactive Brokers.
+El bot opera **solo acciones**, en simulación (1.000 € ficticios), en cuatro ventanas de lunes a viernes (hora de Madrid):
+
+| Ventana | Horario | Bolsas |
+|---|---|---|
+| Apertura Europa | 9:00–11:00 | España, Reino Unido, Alemania |
+| Apertura EE. UU. | 15:30–17:30 | EE. UU. |
+| Cierre Europa | 16:30–17:25 | España, Reino Unido, Alemania |
+| Cierre EE. UU. | 21:00–21:55 | EE. UU. |
+
+- Velas de 1 minuto. En cada ventana marca el rango de los primeros 15 minutos y entra en la acción con la mejor señal (una posición cada vez, máximo 2 por ventana).
+- Precios de Yahoo Finance (las bolsas europeas pueden llegar con ~15 min de retraso; la simulación sigue siendo coherente porque compra y vende con los mismos datos).
+- Comisiones aproximadas de Interactive Brokers; en Reino Unido se suma el impuesto de timbre del 0,5 % al comprar.
+- GitHub lo lanza cada hora; cada ejecución se encarga de las ventanas que empiezan pronto.
 - Cada compra y venta se publica en la issue **"Operaciones en directo"**.
+- `backtest.py` es de la versión anterior (Bitcoin) y no aplica a la versión de bolsa.

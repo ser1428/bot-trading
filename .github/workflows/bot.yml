@@ -2,10 +2,8 @@ name: Bot de trading
 
 on:
   schedule:
-    # Dos arranques: uno sirve en horario de verano y otro en invierno.
-    # El bot comprueba la hora de Nueva York y el que no toca se cierra solo.
-    - cron: "15 13 * * 1-5"
-    - cron: "15 14 * * 1-5"
+    # Cada hora en días laborables: cada ejecución se encarga de las ventanas que empiezan pronto.
+    - cron: "40 6-20 * * 1-5"
   workflow_dispatch: {}   # botón "Run workflow" para lanzarlo a mano
 
 concurrency:
@@ -19,7 +17,7 @@ permissions:
 jobs:
   sesion:
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
 
