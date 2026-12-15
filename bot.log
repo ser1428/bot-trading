@@ -515,3 +515,18 @@
 2026-12-15 14:10:11 UTC  Precarga de Apertura EE. UU.: 11 valores listos en 9 s.
 2026-12-15 14:10:11 UTC  --- Sesión EE. UU.: rango 15:30-15:45, entradas hasta 21:30, cierre 21:55 (Madrid)
 2026-12-15 14:10:11 UTC  Precarga de Sesión EE. UU.: 9 valores listos en 0 s.
+2026-12-15 14:13:29 UTC  15:13 Madrid: sin señal (13 valores revisados en Sesión Europa).
+2026-12-15 14:18:38 UTC  15:18 Madrid: sin señal (13 valores revisados en Sesión Europa).
+2026-12-15 14:23:47 UTC  15:23 Madrid: sin señal (13 valores revisados en Sesión Europa).
+2026-12-15 14:28:56 UTC  15:28 Madrid: sin señal (13 valores revisados en Sesión Europa).
+2026-12-15 14:34:05 UTC  15:34 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-15 14:35:07 UTC  Noticias: no pude consultar la SEC para RLAY (<HTTPError 403: 'Forbidden'>).
+2026-12-15 14:35:08 UTC  Noticias: no pude consultar la SEC para ORCL (<HTTPError 403: 'Forbidden'>).
+2026-12-15 14:35:09 UTC  Noticias: no pude consultar la SEC para KOD (<HTTPError 403: 'Forbidden'>).
+2026-12-15 14:35:10 UTC  Noticias: no pude consultar la SEC para ABVX (<HTTPError 403: 'Forbidden'>).
+2026-12-15 14:35:10 UTC  Noticias: no pude consultar la SEC para CBRS (<HTTPError 403: 'Forbidden'>).
+2026-12-15 14:35:11 UTC  Noticias: no pude consultar la SEC para NBIS (<HTTPError 403: 'Forbidden'>).
+2026-12-15 14:35:12 UTC  Noticias: no pude consultar la SEC para SYM (<HTTPError 403: 'Forbidden'>).
+2026-12-15 14:35:13 UTC  Noticias: no pude consultar la SEC para SMTC (<HTTPError 403: 'Forbidden'>).
+2026-12-15 14:35:13 UTC  Escáner EE. UU. [Apertura EE. UU.]: RLAY (+16.2 %, vol. x0.22, noticias +0.29), ORCL (+10.0 %, vol. x0.49, noticias +0.70), KOD (+8.6 %, vol. x0.26, noticias +0.24), CBRS (+8.1 %, vol. x0.09, noticias +0.00), ABVX (+8.9 %, vol. x0.14, noticias -0.11), SYM (+7.0 %, vol. x0.2, noticias +0.00), SMTC (+7.1 %, vol. x0.03, noticias +0.00), NBIS (+7.7 %, vol. x0.09, noticias -0.22)
+2026-12-15 14:39:13 UTC  15:39 Madrid: sin señal (33 valores revisados en Apertura EE. UU., Sesión Europa).
