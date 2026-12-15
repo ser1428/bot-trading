@@ -598,3 +598,23 @@
 2026-12-15 15:56:13 UTC  16:56 Madrid: sin señal (46 valores revisados en Cierre Europa, Sesión Europa, Sesión EE. UU.).
 2026-12-15 16:01:30 UTC  17:01 Madrid: sin señal (32 valores revisados en Cierre Europa, Sesión EE. UU.).
 2026-12-15 16:03:37 UTC  17:03 Madrid: Ethereum da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 0 % · stop antes 8 % · ninguno 92 % · necesita 50 % y tiene 2 %
+2026-12-15 16:06:45 UTC  17:06 Madrid: sin señal (16 valores revisados en Sesión EE. UU.).
+2026-12-15 16:11:53 UTC  17:11 Madrid: sin señal (16 valores revisados en Sesión EE. UU.).
+2026-12-15 16:15:27 UTC  Sin datos de BTC/EUR: RequestTimeout('bitvavo GET https://api.bitvavo.com/v2/BTC-EUR/candles?interval=1m&limit=1000')
+2026-12-15 16:17:02 UTC  17:17 Madrid: Cloudflare, Inc. da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 1 % · stop antes 16 % · ninguno 84 % · necesita 37 % y tiene 4 %
+2026-12-15 16:17:23 UTC  17:17 Madrid: sin señal (18 valores revisados en Sesión EE. UU., Cripto 16:00 UTC).
+2026-12-15 16:20:31 UTC  17:20 Madrid: Ethereum da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 10 % · stop antes 46 % · ninguno 44 % · necesita 50 % y tiene 18 %
+2026-12-15 16:20:51 UTC  17:20 Madrid: Ethereum da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 10 % · stop antes 46 % · ninguno 44 % · necesita 50 % y tiene 18 %
+2026-12-15 16:21:12 UTC  17:21 Madrid: Ethereum da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 10 % · stop antes 46 % · ninguno 44 % · necesita 50 % y tiene 18 %
+2026-12-15 16:22:36 UTC  17:22 Madrid: sin señal (18 valores revisados en Sesión EE. UU., Cripto 16:00 UTC).
+2026-12-15 16:24:41 UTC  17:24 Madrid: Bitcoin da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 6 % · stop antes 45 % · ninguno 49 % · necesita 50 % y tiene 13 %
+2026-12-15 16:25:01 UTC  --- Fin de Cierre Europa. Operaciones: 0. Saldo 994.50€
+2026-12-15 16:25:01 UTC  --- Fin de Sesión Europa. Operaciones: 0. Saldo 994.50€
+2026-12-15 16:25:02 UTC  17:25 Madrid: Bitcoin da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 7 % · stop antes 43 % · ninguno 51 % · necesita 50 % y tiene 13 %
+2026-12-15 16:25:24 UTC  17:25 Madrid: Bitcoin da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 7 % · stop antes 43 % · ninguno 51 % · necesita 50 % y tiene 13 %
+2026-12-15 16:27:49 UTC  17:27 Madrid: sin señal (18 valores revisados en Sesión EE. UU., Cripto 16:00 UTC).
+2026-12-15 16:30:04 UTC  --- Fin de Apertura EE. UU.. Operaciones: 0. Saldo 994.50€
+2026-12-15 16:33:02 UTC  17:33 Madrid: sin señal (18 valores revisados en Sesión EE. UU., Cripto 16:00 UTC).
+2026-12-15 16:35:29 UTC  Escáner: descarto SLS: noticias negativas (nota -0.31)
+2026-12-15 16:35:32 UTC  Noticias: no pude consultar la SEC para QNT (<HTTPError 403: 'Forbidden'>).
+2026-12-15 16:35:33 UTC  Escáner EE. UU. [Sesión EE. UU.]: RYTM (-0.5 %, vol. x11.93, noticias +0.00), RLAY (+16.1 %, vol. x1.64, noticias +0.26), NET (+9.2 %, vol. x1.29, noticias +0.87), ORCL (+9.4 %, vol. x1.46, noticias +0.69), QNT (+12.5 %, vol. x0.7, noticias +0.00), ABVX (+12.1 %, vol. x0.93, noticias -0.11), HSAI (+8.9 %, vol. x0.99, noticias +0.00)
