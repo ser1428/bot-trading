@@ -618,3 +618,11 @@
 2026-12-15 16:35:29 UTC  Escáner: descarto SLS: noticias negativas (nota -0.31)
 2026-12-15 16:35:32 UTC  Noticias: no pude consultar la SEC para QNT (<HTTPError 403: 'Forbidden'>).
 2026-12-15 16:35:33 UTC  Escáner EE. UU. [Sesión EE. UU.]: RYTM (-0.5 %, vol. x11.93, noticias +0.00), RLAY (+16.1 %, vol. x1.64, noticias +0.26), NET (+9.2 %, vol. x1.29, noticias +0.87), ORCL (+9.4 %, vol. x1.46, noticias +0.69), QNT (+12.5 %, vol. x0.7, noticias +0.00), ABVX (+12.1 %, vol. x0.93, noticias -0.11), HSAI (+8.9 %, vol. x0.99, noticias +0.00)
+2026-12-15 16:38:23 UTC  17:38 Madrid: sin señal (18 valores revisados en Sesión EE. UU., Cripto 16:00 UTC).
+2026-12-15 16:43:34 UTC  17:43 Madrid: sin señal (18 valores revisados en Sesión EE. UU., Cripto 16:00 UTC).
+2026-12-15 16:48:46 UTC  17:48 Madrid: sin señal (18 valores revisados en Sesión EE. UU., Cripto 16:00 UTC).
+2026-12-15 16:53:59 UTC  17:53 Madrid: sin señal (18 valores revisados en Sesión EE. UU., Cripto 16:00 UTC).
+2026-12-15 16:55:02 UTC  17:55 Madrid: AMD da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 6 % · stop antes 32 % · ninguno 61 % · necesita 38 % y tiene 16 %
+2026-12-15 16:55:02 UTC  17:55 Madrid: Oracle Corporation da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 0 % · stop antes 11 % · ninguno 89 % · necesita 37 % y tiene 1 %
+2026-12-15 16:59:12 UTC  17:59 Madrid: sin señal (18 valores revisados en Sesión EE. UU., Cripto 16:00 UTC).
+2026-12-15 17:04:25 UTC  18:04 Madrid: sin señal (18 valores revisados en Sesión EE. UU., Cripto 16:00 UTC).
