@@ -80,22 +80,38 @@ def salida(d,sig,k,R,maxv,reg):
         libre=t+1; out.append((D[j],M[j],q/p-1,ds/p))
     return out
 def main():
-    t0=time.time(); X={s:prep(d,REG[s]) for s,d in datos().items()}
-    print("datos",len(X),{s:len(d) for s,d in X.items()},round(time.time()-t0)); dias=sorted({x for s,d in X.items() if REG[s]=="US" for x in d.dia.unique()})
-    corte=dias[int(len(dias)*.6)]; print("dias",dias[0],dias[-1],"corte",corte)
-    ent={s:entradas(d) for s,d in X.items()}; F=[]
-    for k,R,mv in itertools.product((3,6),(1,2,4),(24,78)):
-        for s,d in X.items():
-            for e,sig in ent[s].items():
-                for dia,mi,b,ds in salida(d,sig,k,R,mv,REG[s]): F.append((e,s,REG[s],k,R,mv,dia,mi,b,ds))
-    F=pd.DataFrame(F,columns="ent sim reg k R mv dia min bruto ds".split()); F["neto"]=F.bruto-F.reg.map({r:coste(r) for r in F.reg.unique()})
-    print("coste ida y vuelta %",{r:round(100*coste(r),3) for r in F.reg.unique()})
-    F["test"]=F.dia>=corte
-    G=F.groupby(["reg","ent","k","R","mv","test"]).agg(n=("neto","size"),bruto=("bruto","mean"),neto=("neto","mean"),sd=("neto","std"),ac=("neto",lambda x:(x>0).mean())).unstack("test")
-    pd.set_option("display.width",250,"display.max_rows",2000,"display.max_columns",30)
-    T=pd.DataFrame({f"{c}{'_T' if t else ''}":G[c][t] for c in("n","bruto","neto","ac") for t in(False,True)})
-    for c in T: T[c]=(T[c]*100).round(3) if c[:2] in("br","ne","ac") else T[c]
-    for r,g in T.groupby(level=0):
-        g=g.droplevel(0).sort_values("neto",ascending=False); print("\n#####",r); print(g.head(22)); print("azar:"); print(g.loc[["azar"]].head(12))
-    us=F[(F.k==6)&(F.R==2)&(F.mv==78)]; print(us.groupby(["reg","sim"]).bruto.mean().mul(100).round(2).to_string())
+    X={s:prep(d,REG[s]) for s,d in datos().items()}
+    usd=sorted(X["SPY"].dia.unique()); corte=usd[int(len(usd)*.6)]; F=[]
+    IDX={"US":"SPY","CRIPTO":"BTC/EUR"}
+    for s,d in X.items():
+        r=REG[s]
+        if r not in IDX: continue
+        m=X[IDX[r]].reindex(d.index).ffill()
+        d["m_vwap"]=m.close>m.vwap; d["m_dia"]=m.close/m.op-1; d["m_tend"]=m.close>m.emaD
+        d["fr"]=d.close/d.op-1-d.m_dia; d["sube"]=d.close/d.op-1
+        for e,sig in entradas(d).items():
+            if e in("azar","caida_dia","sobreventa20"): continue
+            for i in np.flatnonzero(sig.values):
+                pass
+            fila=d.loc[sig]
+            lut={(a,b):k for k,(a,b) in enumerate(zip(d.dia,d["min"]))}
+            for dia,mi,b,ds in salida(d,sig,4,2,36,r):
+                j=lut[(dia,mi)]-1; q=d.iloc[j]
+                F.append((e,s,r,dia,q["min"],b,ds,q.m_vwap,q.m_dia,q.m_tend,q.fr,q.sube,q.vr,q.atr/q.close,q.close>q.emaD))
+    F=pd.DataFrame(F,columns="ent sim reg dia min bruto ds m_vwap m_dia m_tend fr sube vr atrp tend".split())
+    F["neto"]=F.bruto-F.reg.map({"US":coste("US"),"CRIPTO":coste("CRIPTO")}); F["T"]=np.where(F.dia>=corte,"comprob","ajuste")
+    f=F.reg=="US"
+    C={"todo":f|True,"mercado>vwap":F.m_vwap,"mercado<vwap":~F.m_vwap.astype(bool),"mercado tend alza":F.m_tend,"fuerza rel>0":F.fr>0,"fuerza rel>1%":F.fr>.01,"fuerza rel<0":F.fr<0,
+       "vol alto":F.vr>2,"atr>0.3%":F.atrp>.003,"atr<0.15%":F.atrp<.0015,"primera hora":F["min"]<630,"mediodia":F["min"].between(630,839),"tarde":F["min"]>=840,
+       "merc+fuerza":F.m_vwap&(F.fr>0),"merc+fuerza+tend":F.m_vwap&(F.fr>0)&F.tend&F.m_tend,"merc+fuerza1+tend":F.m_vwap&(F.fr>.01)&F.tend}
+    for r in("US","CRIPTO"):
+        for e in F.ent.unique():
+            print("\n##",r,e)
+            for n,c in C.items():
+                g=F[(F.reg==r)&(F.ent==e)&c.astype(bool)]; o=[]
+                for t in("ajuste","comprob"):
+                    h=g[g["T"]==t]; 
+                    # error típico agrupando por día (las señales de un día van juntas)
+                    z=h.groupby("dia").neto.mean(); o.append(f"{t} n={len(h):4d} bruto {100*h.bruto.mean():+.3f} neto {100*h.neto.mean():+.3f} ±{100*z.std()/max(len(z),1)**.5:.3f} ac {100*(h.neto>0).mean():.0f}%")
+                print(f"{n:18}"," | ".join(o))
 main()
