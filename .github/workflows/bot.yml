@@ -2,8 +2,8 @@ name: Bot de trading
 
 on:
   schedule:
-    # Cada hora, todos los días: cada ejecución se encarga de las ventanas que empiezan pronto
-    # y, tras ~4 h, deja paso a la siguiente (la cripto se opera 24/7).
+    # Red de seguridad: cada ejecución pone en cola la siguiente al terminar (sin huecos),
+    # y este horario solo la relanza si la cadena se corta (GitHub lo ejecuta con retraso).
     - cron: "40 * * * *"
   workflow_dispatch: {}   # botón "Run workflow" para lanzarlo a mano
 
@@ -14,6 +14,7 @@ concurrency:
 permissions:
   contents: write
   issues: write
+  actions: write   # para poner en cola la siguiente ejecución
 
 jobs:
   sesion:
@@ -27,6 +28,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
 
       - name: Instalar dependencias
         run: pip install -r requirements.txt

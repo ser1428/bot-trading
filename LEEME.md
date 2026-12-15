@@ -116,3 +116,16 @@ Todo está en `filtros.py`, y los ajustes en `config.json`, en el apartado `filt
 
 Si una fuente de datos no responde, el filtro correspondiente se salta y lo anota en `bot.log`; el bot no se para.
 Las pruebas sin conexión se lanzan con `python -m unittest discover -s tests -v`.
+
+## En directo y sin huecos (15-12-2026)
+
+- **Sin huecos entre ejecuciones:** cada ejecución pone en cola la siguiente al terminar, y GitHub la arranca en cuanto acaba la anterior (normalmente en 1–2 minutos). El horario de GitHub queda solo como red de seguridad.
+- **Nunca se apaga por esperar:** pasa de una ventana a la siguiente, también de un día al siguiente. Si hay una posición abierta en el relevo, la retoma la siguiente ejecución.
+- **Más rápido:**
+  - Revisa el mercado cada 20 segundos y vigila la posición abierta cada 10.
+  - Entra en cuanto el precio cruza el nivel, sin esperar a que cierre la vela de 1 minuto.
+  - El rango de apertura y de cierre es ahora de 5 minutos.
+  - Antes de abrir cada ventana deja precargados el Time Machine y las noticias, para decidir al instante.
+- **Comisiones:** si el stop técnico queda muy pegado, lo aleja hasta un mínimo por mercado (EE. UU. 0,6 %, España y Alemania 1,2 %, Reino Unido 2 %, cripto 1 %) y reduce el tamaño de la posición. Así la comisión pesa menos frente al beneficio esperado. Exige un beneficio/riesgo neto de al menos 0,8; el Time Machine ya comprueba con las comisiones si las probabilidades compensan.
+- **Estado en directo:** sube estado.json, operaciones.csv y bot.log al repositorio cada 30 minutos y después de cada venta.
+- **Aviso de datos retrasados:** si un valor llega con más de 4 minutos de retraso (Yahoo Finance retrasa unos 15 minutos las bolsas europeas), lo anota en bot.log.

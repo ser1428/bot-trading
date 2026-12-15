@@ -160,8 +160,13 @@ def evaluar_entrada(df: pd.DataFrame, ts: pd.Timestamp, sesion: dict,
     # se coman el beneficio, por eso se usa la estructura y no un stop estrecho.
     stop = rmin - s["colchon_atr_stop"] * atr
     dist_stop = (precio - stop) / precio
-    if not (s["stop_minimo_pct"] / 100 <= dist_stop <= s["stop_maximo_pct"] / 100):
-        return None
+    if dist_stop > s["stop_maximo_pct"] / 100:
+        return None  # el nivel que invalida la operación queda demasiado lejos
+    if dist_stop < s["stop_minimo_pct"] / 100:
+        # Stop demasiado pegado: con las comisiones no compensaría. Se aleja hasta el mínimo
+        # (más margen al ruido) y el tamaño de la posición se reduce en proporción.
+        stop = precio * (1 - s["stop_minimo_pct"] / 100)
+        dist_stop = s["stop_minimo_pct"] / 100
     objetivo = precio + s["beneficio_riesgo"] * (precio - stop)
     mov_objetivo = (objetivo - precio) / precio
     if mov_objetivo < s["objetivo_minimo_pct"] / 100 or mov_objetivo <= 4 * comision:

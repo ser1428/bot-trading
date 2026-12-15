@@ -141,3 +141,15 @@ class TestSesionContinua(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestContinuidad(unittest.TestCase):
+    def test_siguiente_apertura_salta_fin_de_semana(self):
+        import bot
+        cfg = bot.cargar_config()
+        acc = [bot.Accion(d, cfg) for d in cfg["acciones"]]
+        vs = {v["id"]: bot.Ventana(v, cfg, acc) for v in cfg["ventanas"]}
+        ini, _, _ = bot.siguiente_apertura(vs["europa_apertura"], date(2026, 12, 18))   # viernes
+        self.assertEqual(ini.tz_convert("Europe/Madrid").date(), date(2026, 12, 21))
+        ini, _, _ = bot.siguiente_apertura(vs["cripto_00"], date(2026, 12, 18))
+        self.assertEqual(ini, pd.Timestamp("2026-12-19 00:00", tz="UTC"))

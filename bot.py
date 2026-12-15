@@ -31,9 +31,10 @@ AQUI = Path(__file__).parent
 ESTADO = AQUI / "estado.json"
 OPERACIONES = AQUI / "operaciones.csv"
 LOG = AQUI / "bot.log"
-CADA_SEGUNDOS = 15
-MAX_DURACION = pd.Timedelta(hours=5, minutes=40)   # GitHub corta los trabajos a las 6 h
-LIMITE_ENTRADAS = pd.Timedelta(hours=4, minutes=15)  # después, no abre nuevas y deja paso a otra ejecución
+CADA_SEGUNDOS = 10                                  # vigilancia de la posición abierta
+LIMITE_ENTRADAS = pd.Timedelta(hours=5, minutes=25)  # relevo antes del corte de GitHub (5 h 55 min)
+GUARDAR_CADA = pd.Timedelta(minutes=30)              # sube estado y operaciones al repositorio
+DURACION_MINIMA_RELEVO = pd.Timedelta(minutes=10)    # evita lanzar ejecuciones en bucle si algo falla
 MADRID = "Europe/Madrid"
 
 
@@ -164,7 +165,7 @@ class Ventana:
         self.id, self.nombre = v["id"], v["nombre"]
         self.todos_los_dias = v.get("todos_los_dias", False)   # cripto: también fines de semana
         self.avisos = v.get("avisos", True)                     # anunciar inicio y fin en la issue
-        self.hor = st.Horario.desde_ventana(v, cfg["minutos_rango"])
+        self.hor = st.Horario.desde_ventana(v, v.get("minutos_rango", cfg["minutos_rango"]))
         self.base = [a for a in acciones if a.region in v["regiones"]]
         self.acciones = list(self.base)
         # "apertura_cierre": rango de apertura (técnica original). "continua": toda la sesión,
@@ -186,8 +187,24 @@ class Ventana:
 
 
 # ---------------------------------------------------------------- datos (Yahoo Finance)
+VELA_EN_CURSO = {"activa": True}
+
+
 def _cortar_vela_abierta(df: pd.DataFrame) -> pd.DataFrame:
-    return df[df.index + pd.Timedelta(minutes=1) <= ahora_utc()]
+    """Con VELA_EN_CURSO activa se conserva la vela que se está formando (para entrar en
+    cuanto el precio cruza el nivel, sin esperar al cierre del minuto). Su volumen se
+    extrapola al minuto completo para poder compararlo con la media."""
+    ahora = ahora_utc()
+    cerradas = df[df.index + pd.Timedelta(minutes=1) <= ahora]
+    if not VELA_EN_CURSO["activa"] or len(cerradas) == len(df):
+        return cerradas
+    df = df.copy()
+    t = df.index[-1]
+    if t > ahora or ahora - t >= pd.Timedelta(minutes=1):
+        return cerradas
+    frac = max(0.25, (ahora - t) / pd.Timedelta(minutes=1))
+    df.iloc[-1, df.columns.get_loc("volume")] = df["volume"].iloc[-1] / frac
+    return df
 
 
 _EX = {"ex": None}
@@ -253,7 +270,7 @@ def saldo_actual(estado: dict) -> float:
 
 def comprar(estado: dict, a: Accion, v: Ventana, senal, importe: float, rp: float, otras: list[str],
             notas: list[str] | None = None) -> None:
-    p = precio(a.simbolo) * (1 + a.desl)
+    p = senal.precio * (1 + a.desl)   # último precio visto: comprar sin otra descarga
     riesgo_unit = (senal.precio - senal.stop) / senal.precio * p
     estado["posicion"] = {
         "simbolo": a.simbolo, "nombre": a.nombre, "region": a.region, "ventana": v.id,
@@ -275,10 +292,11 @@ def comprar(estado: dict, a: Accion, v: Ventana, senal, importe: float, rp: floa
            f"nota de la señal {senal.puntuacion:.2f} · riesgo {rp:.1f}%{extra}")
 
 
-def cerrar(estado: dict, acciones: dict[str, Accion], cfg: dict, motivo: str) -> None:
+def cerrar(estado: dict, acciones: dict[str, Accion], cfg: dict, motivo: str,
+           precio_actual: float | None = None) -> None:
     pos = estado["posicion"]
     a = acciones.get(pos["simbolo"]) or Accion({"simbolo": pos["simbolo"], "region": pos["region"]}, cfg)
-    p = precio(pos["simbolo"]) * (1 - a.desl)
+    p = (precio_actual if precio_actual else precio(pos["simbolo"])) * (1 - a.desl)
     valor = pos["importe_eur"] * p / pos["precio_entrada"]
     com = pos["comision_entrada"] + a.comision(valor, False)
     resultado = valor - pos["importe_eur"] - com
@@ -301,6 +319,67 @@ def cerrar(estado: dict, acciones: dict[str, Accion], cfg: dict, motivo: str) ->
            f" · comisiones {com:.2f} €\n\n**Resultado: {resultado:+.2f} €** · saldo: {saldo:.2f} €")
     estado["posicion"] = None
     guardar_estado(estado)
+
+
+# ---------------------------------------------------------------- continuidad y rapidez
+def siguiente_apertura(v: "Ventana", dia) -> tuple:
+    """(inicio, cierre, ventana) de la próxima sesión de la ventana a partir del día siguiente."""
+    from datetime import timedelta
+    d = dia + timedelta(days=1)
+    while d.weekday() >= 5 and not v.todos_los_dias:
+        d += timedelta(days=1)
+    ini, _, _, cierre = v.tiempos(d)
+    return ini, cierre, v
+
+
+def precargar(v: "Ventana", filtros: Filtros, ahora: pd.Timestamp) -> None:
+    """Antes de que abra la ventana descarga los 60 días de velas del Time Machine y evalúa las
+    noticias de todos sus valores, para que al llegar la señal la decisión sea inmediata."""
+    t0 = _time.time()
+    for a in v.acciones:
+        try:
+            filtros._velas_5m(a.simbolo, ahora.tz_convert(v.hor.tz).date())
+            if not a.es_cripto:
+                filtros.noticias(a.simbolo, a.region, ahora)
+        except Exception as e:
+            log(f"Precarga de {a.nombre}: {e!r}")
+    log(f"Precarga de {v.nombre}: {len(v.acciones)} valores listos en {_time.time() - t0:.0f} s.")
+
+
+def guardar_en_repo() -> None:
+    """Sube estado.json, operaciones.csv y bot.log a GitHub sin esperar al final de la ejecución."""
+    import subprocess
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    try:
+        def git(*args):
+            return subprocess.run(["git", *args], cwd=AQUI, capture_output=True, text=True, timeout=60)
+        for f in ("estado.json", "operaciones.csv", "bot.log"):
+            if (AQUI / f).exists():
+                git("add", f)
+        if git("diff", "--cached", "--quiet").returncode == 0:
+            return
+        git("-c", "user.name=bot-trading", "-c", "user.email=bot-trading@users.noreply.github.com",
+            "commit", "-q", "-m", f"Estado {ahora_utc():%Y-%m-%d %H:%M} UTC")
+        for _ in range(3):
+            git("pull", "--rebase", "-q", "-X", "theirs")
+            if git("push", "-q").returncode == 0:
+                return
+            _time.sleep(5)
+        log("No pude subir el estado al repositorio (lo intentaré más tarde).")
+    except Exception as e:
+        log(f"No pude subir el estado al repositorio: {e!r}")
+
+
+def lanzar_siguiente() -> None:
+    """Pone en cola la siguiente ejecución del bot para que no haya huecos: GitHub la arranca en
+    cuanto termina esta (el horario programado de GitHub llega con mucho retraso)."""
+    try:
+        wf = os.environ.get("WORKFLOW_FILE", "bot.yml")
+        _gh("POST", f"/actions/workflows/{wf}/dispatches", {"ref": "main"})
+        log("Siguiente ejecución en cola.")
+    except Exception as e:
+        log(f"No pude poner en cola la siguiente ejecución: {e!r}")
 
 
 # ---------------------------------------------------------------- bucle principal
@@ -328,7 +407,11 @@ def ejecutar(cfg: dict) -> None:
         return
 
     vistas_en_esta_ejecucion: set[str] = set()
-    ultimo_min = None
+    ultimo_aviso_espera = None
+    ultima_busqueda = None
+    ultimo_sin_senal = None
+    ultimo_guardado = ahora_utc()
+    cada_busqueda = pd.Timedelta(seconds=cfg.get("segundos_entre_busquedas", 20))
     while True:
         ahora = ahora_utc()
         hoy_madrid = ahora.tz_convert(MADRID).date().isoformat()
@@ -336,27 +419,28 @@ def ejecutar(cfg: dict) -> None:
             estado["dia"] = {"fecha": hoy_madrid, "saldo_inicio": saldo_actual(estado)}
             guardar_estado(estado)
 
-        # --- estado de cada ventana hoy
+        # --- estado de cada ventana hoy (y la siguiente apertura de cada una)
         activas, proximas = [], []
         for v in ventanas:
             dia = v.dia(ahora)
             if dia.weekday() >= 5 and not v.todos_los_dias:
+                proximas.append(siguiente_apertura(v, dia))
                 continue
             ini, fin_rango, fin_ent, cierre = v.tiempos(dia)
             reg = estado["ventanas"].get(v.id, {})
             if reg.get("dia") != dia.isoformat():
                 reg = {"dia": dia.isoformat(), "ops": 0, "anunciada": False, "terminada": False}
                 estado["ventanas"][v.id] = reg
-            if reg["terminada"]:
-                continue
-            if ahora >= cierre:
-                if v.id in vistas_en_esta_ejecucion:
+            if reg["terminada"] or ahora >= cierre:
+                if not reg["terminada"] and ahora >= cierre:
                     reg["terminada"] = True
-                    saldo = saldo_actual(estado)
-                    log(f"--- Fin de {v.nombre}. Operaciones: {reg['ops']}. Saldo {saldo:.2f}€")
-                    if v.avisos: avisar(f"⏹️ **Fin de {v.nombre}** · operaciones: {reg['ops']} · saldo: {saldo:.2f} € "
-                           f"({(saldo / cfg['saldo_inicial_simulacion'] - 1) * 100:+.2f} % acumulado)")
+                    if v.id in vistas_en_esta_ejecucion:
+                        saldo = saldo_actual(estado)
+                        log(f"--- Fin de {v.nombre}. Operaciones: {reg['ops']}. Saldo {saldo:.2f}€")
+                        if v.avisos: avisar(f"⏹️ **Fin de {v.nombre}** · operaciones: {reg['ops']} · saldo: {saldo:.2f} € "
+                               f"({(saldo / cfg['saldo_inicial_simulacion'] - 1) * 100:+.2f} % acumulado)")
                     guardar_estado(estado)
+                proximas.append(siguiente_apertura(v, dia))   # mañana (o el próximo día hábil)
                 continue
             if ahora >= ini - pd.Timedelta(minutes=20):
                 activas.append((v, reg, fin_rango, fin_ent, cierre))
@@ -369,32 +453,34 @@ def ejecutar(cfg: dict) -> None:
                     if v.avisos: avisar(f"▶️ **{v.nombre}** · saldo {saldo_actual(estado):.2f} €\n\n"
                            f"Vigilo: {', '.join(a.nombre for a in v.acciones)}\n\n"
                            f"Entradas hasta las {hora_madrid(fin_ent)} · cierro todo a las {hora_madrid(cierre)}")
+                if getattr(v, "precargada", None) != reg["dia"]:
+                    v.precargada = reg["dia"]
+                    precargar(v, filtros, ahora)     # deja listos Time Machine y noticias antes de abrir
                 vistas_en_esta_ejecucion.add(v.id)
                 if v.escaner and fin_rango <= ahora < fin_ent:
                     escanear(v, cfg, filtros, por_simbolo, ahora)
             else:
                 proximas.append((ini, cierre, v))
 
-        # --- relevo: tras ~4 h esta ejecución deja de abrir operaciones y se apaga al quedar sin posición
-        relevo = ahora - inicio_ejecucion >= LIMITE_ENTRADAS
-        if relevo and not estado.get("posicion"):
-            log("Relevo: me apago para que siga la siguiente ejecución.")
+        # --- guardar en el repositorio cada cierto tiempo (para los informes en directo)
+        if ahora - ultimo_guardado >= GUARDAR_CADA:
+            ultimo_guardado = ahora
+            guardar_en_repo()
+
+        # --- relevo: GitHub corta a las 6 h; antes de eso esta ejecución deja paso a la siguiente,
+        # que ya está en cola. Si hay una posición abierta la retoma la siguiente ejecución.
+        if ahora - inicio_ejecucion >= LIMITE_ENTRADAS:
+            log("Relevo: me apago para que siga la siguiente ejecución"
+                + (" (retomará la posición abierta)." if estado.get("posicion") else "."))
             break
 
-        # --- ¿seguir o salir?
+        # --- sin ventanas activas: esperar a la siguiente (nunca apagarse por esperar)
         if not activas and not estado.get("posicion"):
             proximas.sort(key=lambda x: x[0])
-            if not proximas:
-                log("No quedan ventanas hoy. Me apago.")
-                break
             ini, cierre, v = proximas[0]
-            cabe = cierre - inicio_ejecucion <= MAX_DURACION
-            if ini - ahora > pd.Timedelta(minutes=60) and not cabe:
-                log(f"Próxima ventana: {v.nombre} a las {hora_madrid(ini)}. La lanzará otra ejecución. Me apago.")
-                break
-            if ultimo_min is None or ahora.floor("30min") != ultimo_min:
-                ultimo_min = ahora.floor("30min")
-                log(f"Esperando a {v.nombre} ({hora_madrid(ini)} Madrid).")
+            if ultimo_aviso_espera is None or ahora.floor("30min") != ultimo_aviso_espera:
+                ultimo_aviso_espera = ahora.floor("30min")
+                log(f"Esperando a {v.nombre} ({ini.tz_convert(MADRID):%d-%m %H:%M} Madrid).")
             _time.sleep(30)
             continue
 
@@ -404,12 +490,15 @@ def ejecutar(cfg: dict) -> None:
             if pos:
                 v = por_id.get(pos["ventana"])
                 p = precio(pos["simbolo"])
-                salida = st.motivo_salida(p, p, ahora, pos, v.hor, cfg)
+                salida = st.motivo_salida(p, p, ahora, pos, v.hor, por_simbolo.get(pos["simbolo"], Accion(
+                    {"simbolo": pos["simbolo"], "region": pos["region"]}, cfg)).cfg)
                 if salida:
-                    cerrar(estado, por_simbolo, cfg, salida[0])
+                    cerrar(estado, por_simbolo, cfg, salida[0], p)
+                    guardar_en_repo()
+                    ultimo_guardado = ahora_utc()
 
             # --- buscar entradas (una posición cada vez)
-            if not estado.get("posicion") and not relevo:
+            if not estado.get("posicion"):
                 saldo = saldo_actual(estado)
                 if saldo < cfg["riesgo"]["saldo_minimo_para_parar"]:
                     estado["parado"] = True
@@ -418,15 +507,16 @@ def ejecutar(cfg: dict) -> None:
                     break
                 ini_dia = estado["dia"]["saldo_inicio"]
                 perdida_dia = (ini_dia - saldo) / ini_dia * 100 if ini_dia else 0
-                minuto = ahora.floor("1min")
-                if (perdida_dia < cfg["riesgo"]["perdida_max_dia_pct"] and minuto != ultimo_min
-                        and ahora - minuto >= pd.Timedelta(seconds=10)):
-                    ultimo_min = minuto
+                if (perdida_dia < cfg["riesgo"]["perdida_max_dia_pct"]
+                        and (ultima_busqueda is None or ahora - ultima_busqueda >= cada_busqueda)):
+                    ultima_busqueda = ahora
                     candidatas = [(v, reg) for v, reg, fr, fe, ci in activas
                                   if fr <= ahora < fe and (v.max_ops is None or reg["ops"] < v.max_ops)]
                     hallazgos, revisadas = buscar(candidatas, saldo, filtros, ahora)
-                    if candidatas and not hallazgos:
-                        log(f"{hora_madrid()} Madrid: sin señal ({revisadas} acciones revisadas en "
+                    if candidatas and not hallazgos and (
+                            ultimo_sin_senal is None or ahora - ultimo_sin_senal >= pd.Timedelta(minutes=5)):
+                        ultimo_sin_senal = ahora
+                        log(f"{hora_madrid()} Madrid: sin señal ({revisadas} valores revisados en "
                             f"{', '.join(v.nombre for v, _ in candidatas)}).")
                     ops_hoy = sum(r.get("ops", 0) for r in estado["ventanas"].values()
                                   if r.get("dia") == hoy_madrid)
@@ -441,6 +531,9 @@ def ejecutar(cfg: dict) -> None:
                             continue
                         importe, info = aprobada
                         senal.detalle.update(info)
+                        # riesgo real: lo que se perdería si salta el stop, con comisiones, sobre el saldo
+                        rp = importe * ((senal.precio - senal.stop) / senal.precio
+                                        + 2 * a.comision_frac(importe)) / saldo * 100
                         otras = [x[1].nombre for x in hallazgos if x[1] is not a]
                         comprar(estado, a, v, senal, importe, rp, otras, notas)
                         reg["ops"] += 1
@@ -539,6 +632,9 @@ def escanear(v: Ventana, cfg: dict, filtros: Filtros, por_simbolo: dict, ahora: 
                    + ", ".join(anadidas))
 
 
+_RETRASOS: set = set()
+
+
 def buscar(candidatas, saldo: float, filtros: Filtros | None = None, ahora: pd.Timestamp | None = None):
     """Evalúa la última vela cerrada de las acciones de las ventanas activas.
     Las noticias forman parte de la evaluación: la nota técnica de la señal se corrige con
@@ -549,13 +645,22 @@ def buscar(candidatas, saldo: float, filtros: Filtros | None = None, ahora: pd.T
         datos = velas(simbolos)
     except Exception as e:
         log(f"Error descargando datos: {e!r}")
+        if "rate" in repr(e).lower() or "429" in repr(e):
+            _time.sleep(60)   # Yahoo pide bajar el ritmo
         return [], 0
+    ahora_b = ahora or ahora_utc()
     for v, reg in candidatas:
         dia = v.dia()
         for a in v.acciones:
             df = datos.get(a.simbolo)
             if df is None or len(df) < 30:
                 continue
+            retraso = ahora_b - df.index[-1]
+            clave = (a.simbolo, dia.isoformat())
+            if retraso > pd.Timedelta(minutes=4) and clave not in _RETRASOS:
+                _RETRASOS.add(clave)
+                log(f"Aviso: los precios de {a.nombre} llegan con {retraso.total_seconds() / 60:.0f} min de "
+                    f"retraso (Yahoo Finance). Las señales de este valor no son en directo.")
             try:
                 dfp = st.preparar(df, a.span)
                 if v.tipo == "continua":
@@ -579,6 +684,8 @@ def buscar(candidatas, saldo: float, filtros: Filtros | None = None, ahora: pd.T
 
 def main() -> None:
     cfg = cargar_config()
+    VELA_EN_CURSO["activa"] = cfg.get("entrada_vela_en_curso", True)
+    inicio = ahora_utc()
     try:
         ejecutar(cfg)
     except Exception:
@@ -593,6 +700,8 @@ def main() -> None:
         sys.exit(1)
     finally:
         recortar_log()
+        if ahora_utc() - inicio >= DURACION_MINIMA_RELEVO:
+            lanzar_siguiente()
 
 
 if __name__ == "__main__":

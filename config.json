@@ -15,7 +15,8 @@
         "UK",
         "DE",
         "CRIPTO"
-      ]
+      ],
+      "minutos_rango": 5
     },
     {
       "id": "eeuu_apertura",
@@ -28,7 +29,8 @@
         "US",
         "CRIPTO"
       ],
-      "escaner": true
+      "escaner": true,
+      "minutos_rango": 5
     },
     {
       "id": "europa_cierre",
@@ -42,7 +44,8 @@
         "UK",
         "DE",
         "CRIPTO"
-      ]
+      ],
+      "minutos_rango": 5
     },
     {
       "id": "eeuu_cierre",
@@ -55,7 +58,8 @@
         "US",
         "CRIPTO"
       ],
-      "escaner": true
+      "escaner": true,
+      "minutos_rango": 5
     },
     {
       "id": "europa_sesion",
@@ -304,25 +308,31 @@
     "minutos_maximos_operacion": 90
   },
   "ajustes_senal": {
+    "_nota": "Stops mínimos pensados para que las comisiones no se coman el beneficio (1.000 € de saldo). Si el nivel técnico queda más cerca, el stop se aleja hasta este mínimo y la posición se reduce.",
     "US": {
-      "stop_minimo_pct": 0.25,
-      "objetivo_minimo_pct": 0.5
+      "stop_minimo_pct": 0.6,
+      "objetivo_minimo_pct": 0.5,
+      "minutos_maximos_operacion": 120
     },
     "ES": {
-      "stop_minimo_pct": 0.25,
-      "objetivo_minimo_pct": 0.5
-    },
-    "UK": {
-      "stop_minimo_pct": 0.25,
-      "objetivo_minimo_pct": 0.5
+      "stop_minimo_pct": 1.2,
+      "objetivo_minimo_pct": 0.5,
+      "minutos_maximos_operacion": 180
     },
     "DE": {
-      "stop_minimo_pct": 0.25,
-      "objetivo_minimo_pct": 0.5
+      "stop_minimo_pct": 1.2,
+      "objetivo_minimo_pct": 0.5,
+      "minutos_maximos_operacion": 180
+    },
+    "UK": {
+      "stop_minimo_pct": 2.0,
+      "objetivo_minimo_pct": 0.5,
+      "minutos_maximos_operacion": 180
     },
     "CRIPTO": {
-      "stop_minimo_pct": 0.5,
-      "objetivo_minimo_pct": 1.0
+      "stop_minimo_pct": 1.0,
+      "objetivo_minimo_pct": 1.0,
+      "minutos_maximos_operacion": 240
     }
   },
   "riesgo": {
@@ -335,7 +345,7 @@
     "orden_minima_eur": 5.0,
     "max_operaciones_dia": null,
     "max_perdida_operacion_pct": 3.0,
-    "beneficio_riesgo_neto_minimo": 1.0,
+    "beneficio_riesgo_neto_minimo": 0.8,
     "_nota_operaciones": "Sin límite de operaciones (null). Siguen los frenos de pérdida: por operación, diaria y saldo mínimo."
   },
   "costes": {
@@ -403,5 +413,7 @@
       "refrescar_minutos": 60,
       "peso_noticias": 2.0
     }
-  }
+  },
+  "segundos_entre_busquedas": 20,
+  "entrada_vela_en_curso": true
 }
