@@ -548,3 +548,53 @@
 2026-12-15 15:29:59 UTC  16:29 Madrid: sin señal (50 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
 2026-12-15 15:34:44 UTC  Relevo: me apago para que siga la siguiente ejecución.
 2026-12-15 15:34:45 UTC  No pude poner en cola la siguiente ejecución: <HTTPError 403: 'Forbidden'>
+2026-12-15 15:35:24 UTC  Noticias: no pude consultar la SEC para SPY (<HTTPError 403: 'Forbidden'>).
+2026-12-15 15:35:25 UTC  Noticias: no pude consultar la SEC para QQQ (<HTTPError 403: 'Forbidden'>).
+2026-12-15 15:35:26 UTC  Noticias: no pude consultar la SEC para AAPL (<HTTPError 403: 'Forbidden'>).
+2026-12-15 15:35:27 UTC  Noticias: no pude consultar la SEC para NVDA (<HTTPError 403: 'Forbidden'>).
+2026-12-15 15:35:28 UTC  Noticias: no pude consultar la SEC para TSLA (<HTTPError 403: 'Forbidden'>).
+2026-12-15 15:35:28 UTC  Noticias: no pude consultar la SEC para MSFT (<HTTPError 403: 'Forbidden'>).
+2026-12-15 15:35:29 UTC  Noticias: no pude consultar la SEC para AMZN (<HTTPError 403: 'Forbidden'>).
+2026-12-15 15:35:30 UTC  Noticias: no pude consultar la SEC para META (<HTTPError 403: 'Forbidden'>).
+2026-12-15 15:35:31 UTC  Noticias: no pude consultar la SEC para AMD (<HTTPError 403: 'Forbidden'>).
+2026-12-15 15:35:32 UTC  Precarga de Apertura EE. UU.: 11 valores listos en 10 s.
+2026-12-15 15:35:47 UTC  Precarga de Cierre Europa: 16 valores listos en 15 s.
+2026-12-15 15:35:47 UTC  Precarga de Sesión Europa: 14 valores listos en 0 s.
+2026-12-15 15:35:47 UTC  Precarga de Sesión EE. UU.: 9 valores listos en 0 s.
+2026-12-15 15:35:48 UTC  Noticias: no pude consultar la SEC para RYTM (<HTTPError 403: 'Forbidden'>).
+2026-12-15 15:35:49 UTC  Noticias: no pude consultar la SEC para RLAY (<HTTPError 403: 'Forbidden'>).
+2026-12-15 15:35:50 UTC  Noticias: no pude consultar la SEC para SLS (<HTTPError 403: 'Forbidden'>).
+2026-12-15 15:35:50 UTC  Escáner: descarto SLS: noticias negativas (nota -0.33)
+2026-12-15 15:35:50 UTC  Noticias: no pude consultar la SEC para ORCL (<HTTPError 403: 'Forbidden'>).
+2026-12-15 15:35:52 UTC  Noticias: no pude consultar la SEC para NET (<HTTPError 403: 'Forbidden'>).
+2026-12-15 15:35:53 UTC  Noticias: no pude consultar la SEC para HSAI (<HTTPError 403: 'Forbidden'>).
+2026-12-15 15:35:54 UTC  Noticias: no pude consultar la SEC para ABVX (<HTTPError 403: 'Forbidden'>).
+2026-12-15 15:35:55 UTC  Noticias: no pude consultar la SEC para KOD (<HTTPError 403: 'Forbidden'>).
+2026-12-15 15:35:55 UTC  Escáner EE. UU. [Sesión EE. UU.]: RYTM (-0.3 %, vol. x8.64, noticias +0.00), RLAY (+17.3 %, vol. x1.19, noticias +0.27), ORCL (+9.3 %, vol. x1.18, noticias +0.70), NET (+7.2 %, vol. x1.01, noticias +0.91), KOD (+6.4 %, vol. x0.75, noticias +0.45), HSAI (+8.7 %, vol. x0.69, noticias +0.00), ABVX (+8.1 %, vol. x0.52, noticias -0.11)
+2026-12-15 15:35:56 UTC  Precarga de Cripto 12:00 UTC: 2 valores listos en 0 s.
+2026-12-15 15:35:58 UTC  Aviso: los precios de Banco Santander llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-15 15:35:58 UTC  Aviso: los precios de BBVA llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-15 15:35:58 UTC  Aviso: los precios de Inditex llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-15 15:35:58 UTC  Aviso: los precios de Iberdrola llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-15 15:35:58 UTC  Aviso: los precios de Telefónica llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-15 15:35:58 UTC  Aviso: los precios de Repsol llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-15 15:35:58 UTC  Aviso: los precios de Shell llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-15 15:35:58 UTC  Aviso: los precios de AstraZeneca llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-15 15:35:58 UTC  Aviso: los precios de HSBC llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-15 15:35:58 UTC  Aviso: los precios de BP llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-15 15:35:58 UTC  Aviso: los precios de Unilever llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-15 15:35:58 UTC  Aviso: los precios de SAP llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-15 15:35:58 UTC  Aviso: los precios de Siemens llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-15 15:35:58 UTC  Aviso: los precios de Allianz llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-15 15:35:58 UTC  16:35 Madrid: sin señal (32 valores revisados en Cierre Europa, Sesión Europa, Sesión EE. UU.).
+2026-12-15 15:39:19 UTC  16:39 Madrid: Hesai Group da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 0 % · stop antes 3 % · ninguno 97 % · necesita 36 % y tiene 0 %
+2026-12-15 15:40:01 UTC  --- Cripto 16:00 UTC: rango 17:00-17:15, entradas hasta 19:00, cierre 20:50 (Madrid)
+2026-12-15 15:40:01 UTC  Precarga de Cripto 16:00 UTC: 2 valores listos en 0 s.
+2026-12-15 15:40:23 UTC  16:40 Madrid: sin señal (32 valores revisados en Cierre Europa, Sesión Europa, Sesión EE. UU.).
+2026-12-15 15:44:37 UTC  16:44 Madrid: Bitcoin da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 0 % · stop antes 14 % · ninguno 86 % · necesita 50 % y tiene 4 %
+2026-12-15 15:45:40 UTC  16:45 Madrid: sin señal (32 valores revisados en Cierre Europa, Sesión Europa, Sesión EE. UU.).
+2026-12-15 15:50:03 UTC  --- Fin de Cripto 12:00 UTC. Operaciones: 0. Saldo 994.50€
+2026-12-15 15:50:56 UTC  16:50 Madrid: sin señal (46 valores revisados en Cierre Europa, Sesión Europa, Sesión EE. UU.).
+2026-12-15 15:56:13 UTC  16:56 Madrid: sin señal (46 valores revisados en Cierre Europa, Sesión Europa, Sesión EE. UU.).
+2026-12-15 16:01:30 UTC  17:01 Madrid: sin señal (32 valores revisados en Cierre Europa, Sesión EE. UU.).
+2026-12-15 16:03:37 UTC  17:03 Madrid: Ethereum da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 0 % · stop antes 8 % · ninguno 92 % · necesita 50 % y tiene 2 %
