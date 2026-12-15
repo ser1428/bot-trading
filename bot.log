@@ -542,3 +542,9 @@
 2026-12-15 15:09:37 UTC  16:09 Madrid: sin señal (50 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
 2026-12-15 15:10:08 UTC  --- Cierre Europa: rango 16:30-16:35, entradas hasta 17:05, cierre 17:25 (Madrid)
 2026-12-15 15:10:14 UTC  Precarga de Cierre Europa: 16 valores listos en 6 s.
+2026-12-15 15:14:48 UTC  16:14 Madrid: sin señal (50 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-15 15:19:53 UTC  16:19 Madrid: sin señal (50 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-15 15:24:56 UTC  16:24 Madrid: sin señal (50 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-15 15:29:59 UTC  16:29 Madrid: sin señal (50 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-15 15:34:44 UTC  Relevo: me apago para que siga la siguiente ejecución.
+2026-12-15 15:34:45 UTC  No pude poner en cola la siguiente ejecución: <HTTPError 403: 'Forbidden'>
