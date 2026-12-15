@@ -681,3 +681,9 @@
 2026-12-15 20:05:12 UTC  Escáner: descarto PFE: noticias negativas (nota -0.95)
 2026-12-15 20:05:12 UTC  Escáner EE. UU. [Cierre EE. UU.]: RYTM (-0.2 %, vol. x15.96, noticias +0.26), RLAY (+16.5 %, vol. x3.15, noticias +0.91), NET (+11.7 %, vol. x2.28, noticias +0.89), ORCL (+11.2 %, vol. x2.26, noticias +0.70), KOD (+7.6 %, vol. x1.62, noticias +0.81), ABVX (+11.9 %, vol. x1.43, noticias +0.27), HSAI (+8.4 %, vol. x1.49, noticias +0.00)
 2026-12-15 20:05:33 UTC  Sin datos de BTC/EUR: RequestTimeout('bitvavo GET https://api.bitvavo.com/v2/BTC-EUR/candles?interval=1m&limit=1000')
+2026-12-15 20:06:28 UTC  21:06 Madrid: sin señal (34 valores revisados en Cierre EE. UU., Sesión EE. UU.).
+2026-12-15 20:11:40 UTC  21:11 Madrid: sin señal (34 valores revisados en Cierre EE. UU., Sesión EE. UU.).
+2026-12-15 20:16:54 UTC  21:16 Madrid: sin señal (36 valores revisados en Cierre EE. UU., Sesión EE. UU., Cripto 20:00 UTC).
+2026-12-15 20:22:06 UTC  21:22 Madrid: sin señal (36 valores revisados en Cierre EE. UU., Sesión EE. UU., Cripto 20:00 UTC).
+2026-12-15 20:27:18 UTC  21:27 Madrid: sin señal (36 valores revisados en Cierre EE. UU., Sesión EE. UU., Cripto 20:00 UTC).
+2026-12-15 20:32:31 UTC  21:32 Madrid: sin señal (20 valores revisados en Cierre EE. UU., Cripto 20:00 UTC).
