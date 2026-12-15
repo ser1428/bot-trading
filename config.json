@@ -294,6 +294,86 @@
       "simbolo": "ETH/EUR",
       "nombre": "Ethereum",
       "region": "CRIPTO"
+    },
+    {
+      "simbolo": "GOOGL",
+      "nombre": "Alphabet",
+      "region": "US"
+    },
+    {
+      "simbolo": "AVGO",
+      "nombre": "Broadcom",
+      "region": "US"
+    },
+    {
+      "simbolo": "NFLX",
+      "nombre": "Netflix",
+      "region": "US"
+    },
+    {
+      "simbolo": "PLTR",
+      "nombre": "Palantir",
+      "region": "US"
+    },
+    {
+      "simbolo": "MU",
+      "nombre": "Micron",
+      "region": "US"
+    },
+    {
+      "simbolo": "INTC",
+      "nombre": "Intel",
+      "region": "US"
+    },
+    {
+      "simbolo": "ORCL",
+      "nombre": "Oracle",
+      "region": "US"
+    },
+    {
+      "simbolo": "UBER",
+      "nombre": "Uber",
+      "region": "US"
+    },
+    {
+      "simbolo": "JPM",
+      "nombre": "JPMorgan",
+      "region": "US"
+    },
+    {
+      "simbolo": "XOM",
+      "nombre": "Exxon Mobil",
+      "region": "US"
+    },
+    {
+      "simbolo": "LLY",
+      "nombre": "Eli Lilly",
+      "region": "US"
+    },
+    {
+      "simbolo": "SHOP",
+      "nombre": "Shopify",
+      "region": "US"
+    },
+    {
+      "simbolo": "GLD",
+      "nombre": "Oro (GLD)",
+      "region": "US"
+    },
+    {
+      "simbolo": "SMH",
+      "nombre": "Semiconductores (SMH)",
+      "region": "US"
+    },
+    {
+      "simbolo": "SOL/EUR",
+      "nombre": "Solana",
+      "region": "CRIPTO"
+    },
+    {
+      "simbolo": "XRP/EUR",
+      "nombre": "XRP",
+      "region": "CRIPTO"
     }
   ],
   "senal": {
@@ -415,5 +495,53 @@
     }
   },
   "segundos_entre_busquedas": 20,
-  "entrada_vela_en_curso": true
+  "entrada_vela_en_curso": true,
+  "ritmo": {
+    "_nota": "Ritmo de operaciones y nota de las señales. objetivo = operaciones previstas al día por mercado (no es un tope ni una garantía). El historial de cada tipo de entrada sale de 60 días de datos (investigacion.py).",
+    "grupos": {
+      "US": {
+        "objetivo": 3,
+        "desde": "09:30",
+        "hasta": "15:00",
+        "nota_base": 0.62,
+        "nota_minima": 0.5,
+        "nota_maxima": 0.85
+      },
+      "CRIPTO": {
+        "objetivo": 1,
+        "objetivo_finde": 2,
+        "desde": "06:00",
+        "hasta": "21:00",
+        "nota_base": 0.58,
+        "nota_minima": 0.5,
+        "nota_maxima": 0.85
+      },
+      "EUROPA": {
+        "objetivo": 0,
+        "desde": "09:00",
+        "hasta": "17:00",
+        "nota_base": 0.6,
+        "nota_minima": 0.6,
+        "nota_maxima": 0.85
+      }
+    },
+    "paso_nota": 0.08,
+    "stop_atr_5m": 5,
+    "caida_mercado_bloqueo_pct": 1.5,
+    "historial_tipo": {
+      "rebote_vwap": 0.7,
+      "maximo_dia": 0.7,
+      "ruptura_30m": 0.3,
+      "ruptura_apertura": 0.3
+    },
+    "indice": {
+      "US": "SPY",
+      "CRIPTO": "BTC/EUR"
+    }
+  },
+  "ajustes_riesgo": {
+    "CRIPTO": {
+      "max_posicion_pct_saldo": 50.0
+    }
+  }
 }

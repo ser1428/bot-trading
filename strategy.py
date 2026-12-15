@@ -280,3 +280,116 @@ def motivo_salida(precio_min: float, precio_max: float, ahora: pd.Timestamp,
     if ahora >= hor.momento(dia, hor.cierre_forzoso):
         return "cierre_sesion", None
     return None
+
+
+# ---------------------------------------------------------------- situaciones en velas de 5 min
+# Las usan igual el bot y backtest.py. Solo miran velas ya cerradas.
+ZONA_SITUACIONES = {"US": ZoneInfo("America/New_York"), "CRIPTO": ZoneInfo("UTC")}
+
+
+def zona_region(region: str) -> ZoneInfo:
+    return ZONA_SITUACIONES.get(region, ZoneInfo("Europe/Madrid"))
+
+
+def a_5m(velas_1m: pd.DataFrame) -> pd.DataFrame:
+    return velas_1m.resample("5min").agg({"open": "first", "high": "max", "low": "min",
+                                          "close": "last", "volume": "sum"}).dropna(subset=["close"])
+
+
+def preparar_5m(velas: pd.DataFrame, region: str) -> pd.DataFrame:
+    d = velas[["open", "high", "low", "close", "volume"]].copy()
+    loc = d.index.tz_convert(zona_region(region))
+    d["dia"], d["minuto"] = loc.date, loc.hour * 60 + loc.minute
+    pc = d["close"].shift()
+    tr = pd.concat([d["high"] - d["low"], (d["high"] - pc).abs(), (d["low"] - pc).abs()], axis=1).max(axis=1)
+    d["atr"] = tr.ewm(span=40, adjust=False).mean()
+    g = d.groupby("dia")
+    tipico = (d["high"] + d["low"] + d["close"]) / 3
+    d["vwap"] = ((tipico * d["volume"]).groupby(d["dia"]).cumsum()
+                 / d["volume"].groupby(d["dia"]).cumsum().replace(0, np.nan))
+    d["n"] = g.cumcount()
+    d["apertura_dia"] = g["open"].transform("first")
+    d["max_dia"] = g["high"].cummax().groupby(d["dia"]).shift()
+    d["ema_larga"] = d["close"].ewm(span=1440 if region == "CRIPTO" else 390, adjust=False).mean()
+    d["vol_ratio"] = d["volume"] / d["volume"].shift().rolling(20, min_periods=5).mean()
+    return d
+
+
+def situaciones(d: pd.DataFrame) -> pd.DataFrame:
+    """Tipos de entrada: rebote en la VWAP con tendencia alcista, nuevo máximo del día con
+    volumen y ruptura de los últimos 30 minutos."""
+    c, verde = d["close"], d["close"] > d["open"]
+    return pd.DataFrame({
+        "rebote_vwap": (c > d["ema_larga"]) & (d["low"].rolling(3).min() <= d["vwap"] * 1.0005)
+                       & (c > d["vwap"]) & (c > d["high"].shift()) & verde & (d["n"] >= 12),
+        "maximo_dia": (c > d["max_dia"]) & (c > d["vwap"]) & (d["vol_ratio"] > 1.2) & (d["n"] >= 6),
+        "ruptura_30m": (c > d["high"].shift().rolling(6).max()) & (c > d["vwap"])
+                       & (d["vol_ratio"] > 1.2) & (d["n"] >= 6),
+    }, index=d.index)
+
+
+def estado_mercado(indice: pd.Series | None) -> float:
+    """De 0 (índice de referencia débil) a 1 (fuerte). Sin datos: neutro."""
+    if indice is None or pd.isna(indice["vwap"]):
+        return 0.5
+    return 0.5 * float(indice["close"] > indice["vwap"]) + 0.5 * float(indice["close"] > indice["ema_larga"])
+
+
+def mercado_en_caida(indice: pd.Series | None, cfg: dict) -> bool:
+    if indice is None or pd.isna(indice["vwap"]):
+        return False
+    cambio = (indice["close"] / indice["apertura_dia"] - 1) * 100
+    return bool(cambio <= -cfg["ritmo"]["caida_mercado_bloqueo_pct"] and indice["close"] < indice["vwap"])
+
+
+def nota_global(tecnica: float, mercado: float, coste_total: float, objetivo_frac: float,
+                tipo: str, cfg: dict) -> float:
+    """Nota 0-1: calidad técnica, mercado, peso de los costes e historial del tipo de entrada."""
+    coste = float(np.clip(1 - 2 * coste_total / max(objetivo_frac, 1e-9), 0, 1))
+    hist = cfg["ritmo"]["historial_tipo"].get(tipo, 0.3)
+    return 0.35 * tecnica + 0.2 * mercado + 0.3 * coste + 0.15 * hist
+
+
+def senal_5m(fila: pd.Series, tipos: list[str], indice: pd.Series | None, cfg: dict,
+             comision: float, deslizamiento: float, precio: float | None = None) -> Senal | None:
+    """Convierte la última vela cerrada en una señal con stop según la volatilidad."""
+    if not tipos or not fila["atr"] > 0 or pd.isna(fila["vwap"]):
+        return None
+    s, r = cfg["senal"], cfg["ritmo"]
+    p = float(precio if precio else fila["close"])
+    if abs(p - fila["close"]) > 0.75 * fila["atr"]:
+        return None                                   # el precio ya se ha ido
+    dist = max(r["stop_atr_5m"] * fila["atr"] / p, s["stop_minimo_pct"] / 100)
+    if dist > s["stop_maximo_pct"] / 100:
+        return None
+    rango = fila["high"] - fila["low"]
+    tecnica = float(np.mean([
+        np.clip((fila["vol_ratio"] - 0.5) / 2, 0, 1) if not pd.isna(fila["vol_ratio"]) else 0,
+        1.0 if fila["close"] > fila["ema_larga"] else 0.0,
+        (fila["close"] - fila["low"]) / rango if rango > 0 else 0.5,
+        np.clip((fila["close"] - fila["vwap"]) / fila["atr"] / 3, 0, 1)]))
+    tipo = max(tipos, key=lambda t: r["historial_tipo"].get(t, 0.3))
+    m = estado_mercado(indice)
+    obj = s["beneficio_riesgo"] * dist
+    nota = nota_global(tecnica, m, 2 * (comision + deslizamiento), obj, tipo, cfg)
+    return Senal(p, p * (1 - dist), p * (1 + obj), nota,
+                 {"tipo": tipo, "tecnica": round(tecnica, 2), "mercado": m})
+
+
+def grupo(region: str) -> str:
+    return region if region in ("US", "CRIPTO") else "EUROPA"
+
+
+def nota_exigida(region: str, ahora: pd.Timestamp, ops_grupo: int, cfg: dict) -> float:
+    """Ritmo: si el bot va por detrás de las operaciones previstas a esta hora baja la nota
+    exigida; si va por delante, la sube. Nunca sale de [nota_minima, nota_maxima]."""
+    r = cfg["ritmo"]
+    g = r["grupos"][grupo(region)]
+    loc = pd.Timestamp(ahora).tz_convert(zona_region(region))
+    ini, fin = _hora(g["desde"]), _hora(g["hasta"])
+    a, b = ini.hour * 60 + ini.minute, fin.hour * 60 + fin.minute
+    avance = float(np.clip((loc.hour * 60 + loc.minute - a) / (b - a), 0, 1))
+    objetivo = g.get("objetivo_finde", g["objetivo"]) if loc.weekday() >= 5 else g["objetivo"]
+    prevista = 1 + avance * (objetivo - 1) if objetivo >= 1 else 0.0
+    nota = g["nota_base"] + r["paso_nota"] * (ops_grupo + 1 - prevista)
+    return float(np.clip(nota, g["nota_minima"], g["nota_maxima"]))

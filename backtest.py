@@ -1,183 +1,154 @@
-"""
-Prueba la estrategia con datos históricos, con comisiones y deslizamiento incluidos.
-
-Uso:
-    python backtest.py --dias 180              # descarga velas de 5 min del exchange
-    python backtest.py --csv velas.csv         # o usa un CSV propio
-         (columnas: timestamp en ms o fecha UTC, open, high, low, close, volume)
-"""
+"""Repite los últimos 60 días (velas de 5 min) con las mismas reglas, costes y gestor de riesgo
+que el bot: un solo saldo, una posición a la vez. No incluye noticias, escáner ni la
+ruptura del rango de apertura en velas de 1 minuto."""
 from __future__ import annotations
 
-import argparse
-import json
-import time as _time
-from pathlib import Path
-
+import sys
+import numpy as np
 import pandas as pd
 
+import bot
 import strategy as st
 
-AQUI = Path(__file__).parent
+FIN = {"US": 15 * 60 + 50, "EUROPA": 17 * 60 + 20, "CRIPTO": 10 ** 6}
+ULTIMA = {"US": 15 * 60 + 25, "EUROPA": 16 * 60 + 55, "CRIPTO": 10 ** 6}
 
 
-def cargar_config() -> dict:
-    return json.loads((AQUI / "config.json").read_text(encoding="utf-8"))
+def descargar(cfg: dict, dias: int = 60) -> dict[str, pd.DataFrame]:
+    import yfinance as yf
+    r, acc = {}, [a["simbolo"] for a in cfg["acciones"]]
+    bolsa = [s for s in acc if "/" not in s]
+    crudo = yf.download(" ".join(bolsa), period=f"{dias}d", interval="5m", group_by="ticker",
+                        progress=False, auto_adjust=False, prepost=False)
+    for s in bolsa:
+        d = crudo[s].rename(columns=str.lower)[["open", "high", "low", "close", "volume"]].dropna()
+        d.index = d.index.tz_convert("UTC")
+        r[s] = d.astype(float)
+    ex = bot.exchange()
+    for s in [x for x in acc if "/" in x]:
+        t, filas = ex.milliseconds() - dias * 86_400_000, []
+        while t < ex.milliseconds() - 300_000:
+            filas += ex.fetch_ohlcv(s, "5m", since=t, limit=1000, params={"end": t + 300_000_000})
+            t += 300_000_000
+        d = pd.DataFrame(filas, columns=["ts", "open", "high", "low", "close", "volume"])
+        d["ts"] = pd.to_datetime(d["ts"], unit="ms", utc=True)
+        r[s] = d.drop_duplicates("ts").set_index("ts").sort_index().astype(float)
+    return r
 
 
-def cripto(cfg: dict) -> dict:
-    return next((m for m in cfg.get("mercados", []) if m["tipo"] == "cripto"), {"simbolo": "BTC/EUR"})
+def preparar(datos: dict, cfg: dict) -> list:
+    """Lista de (hora de decisión, símbolo, posición de la vela, tipos) de todas las situaciones."""
+    reg = {a["simbolo"]: a["region"] for a in cfg["acciones"]}
+    prep = {s: st.preparar_5m(d, reg[s]) for s, d in datos.items()}
+    ev = []
+    for s, d in prep.items():
+        m = st.situaciones(d)
+        g = st.grupo(reg[s])
+        for i in np.flatnonzero(m.any(axis=1).values):
+            if d["minuto"].iloc[i] + 5 <= ULTIMA[g]:
+                ev.append((d.index[i] + pd.Timedelta(minutes=5), s, i, [t for t in m if m[t].iloc[i]]))
+    ev.sort(key=lambda x: (x[0], x[1]))
+    return prep, ev
 
 
-def descargar_velas(cfg: dict, dias: int) -> pd.DataFrame:
-    import ccxt
-    ex = getattr(ccxt, cfg.get("exchange", "bitvavo"))({"enableRateLimit": True})
-    desde = ex.milliseconds() - dias * 86_400_000
-    filas = []
-    while True:
-        lote = ex.fetch_ohlcv(cripto(cfg)["simbolo"], f"{cfg.get('vela_minutos', 1)}m", since=desde, limit=1000)
-        if not lote:
-            break
-        filas += lote
-        nuevo = lote[-1][0] + 1
-        if nuevo <= desde or len(lote) < 2:
-            break
-        desde = nuevo
-        print(f"  descargadas {len(filas)} velas...", end="\r")
-        _time.sleep(ex.rateLimit / 1000)
-    print()
-    return a_dataframe(filas)
-
-
-def a_dataframe(filas) -> pd.DataFrame:
-    df = pd.DataFrame(filas, columns=["ts", "open", "high", "low", "close", "volume"])
-    df["ts"] = pd.to_datetime(df["ts"], unit="ms", utc=True)
-    return df.drop_duplicates("ts").set_index("ts").sort_index().astype(float)
-
-
-def leer_csv(ruta: str) -> pd.DataFrame:
-    df = pd.read_csv(ruta)
-    col = df.columns[0]
-    if pd.api.types.is_numeric_dtype(df[col]):
-        df[col] = pd.to_datetime(df[col], unit="ms", utc=True)
-    else:
-        df[col] = pd.to_datetime(df[col], utc=True)
-    df = df.rename(columns={col: "ts"}).set_index("ts").sort_index()
-    return df[["open", "high", "low", "close", "volume"]].astype(float)
-
-
-def simular(velas: pd.DataFrame, cfg: dict, verbose: bool = True) -> dict:
-    hor = st.Horario.desde_config(cfg)
-    vmin = cfg.get("vela_minutos", 1)
-    com = cfg["costes"]["cripto"]["comision_pct"] / 100
-    desl = cfg["costes"]["cripto"]["deslizamiento_pct"] / 100
-    df = st.preparar(velas, 1440 // vmin)
-
-    saldo = cfg["saldo_inicial_simulacion"]
-    racha = 0
-    operaciones = []
-    curva = [(df.index[0], saldo)]
-    parado = False
-
-    dias = sorted({ts.tz_convert(st.NY).date() for ts in df.index})
-    for dia in dias:
-        if parado or not st.es_dia_operable(dia, cfg):
+def simular(prep: dict, ev: list, cfg: dict) -> pd.DataFrame:
+    acc = {a["simbolo"]: bot.Accion(a, cfg) for a in cfg["acciones"]}
+    saldo, racha, libre, ops = cfg["saldo_inicial_simulacion"], 0, pd.Timestamp(0, tz="UTC"), []
+    cuenta, inicio_dia = {}, {}
+    i = 0
+    while i < len(ev):
+        j = i
+        while j < len(ev) and ev[j][0] == ev[i][0]:
+            j += 1
+        ts, lote, i = ev[i][0], ev[i:j], j
+        if ts < libre:
             continue
-        sesion = st.datos_sesion(df, dia, hor, vmin)
-        if sesion is None:
-            continue
-        ini = hor.momento(dia, hor.fin_rango)
-        fin = hor.momento(dia, hor.cierre_forzoso)
-        velas_dia = df[(df.index >= ini) & (df.index < fin)]
-        saldo_inicio, ops_hoy, pos = saldo, 0, None
-
-        for ts, v in velas_dia.iterrows():
-            cierre_vela = ts + pd.Timedelta(minutes=vmin)
-            if pos is not None:
-                salida = st.motivo_salida(v["low"], v["high"], cierre_vela, pos, hor, cfg)
-                if salida:
-                    motivo, precio = salida
-                    if precio is None:
-                        precio = v["close"]
-                    if motivo == "stop":
-                        precio = min(precio, v["open"])  # hueco por debajo del stop
-                    precio_ej = precio * (1 - desl)
-                    bruto = pos["cantidad"] * precio_ej
-                    neto = bruto * (1 - com)
-                    resultado = neto - pos["coste"]
-                    saldo += resultado
-                    racha = racha + 1 if resultado < 0 else 0
-                    operaciones.append({**pos, "hora_salida": str(cierre_vela), "motivo": motivo,
-                                        "precio_salida": round(precio_ej, 2),
-                                        "resultado_eur": round(resultado, 2),
-                                        "saldo": round(saldo, 2)})
-                    curva.append((cierre_vela, saldo))
-                    if verbose:
-                        print(f"{dia}  {motivo:<13} {resultado:+7.2f}€  saldo {saldo:8.2f}€")
-                    pos = None
+        dia = ts.tz_convert("Europe/Madrid").date()
+        s0 = inicio_dia.setdefault(dia, saldo)
+        cand = []
+        for _, s, k, tipos in lote:
+            a, d = acc[s], prep[s]
+            if k + 1 >= len(d) or d.index[k + 1] != ts:
                 continue
-
-            ok, _ = st.puede_operar_hoy(saldo, saldo_inicio, ops_hoy, cfg)
-            if not ok:
-                if saldo < cfg["riesgo"]["saldo_minimo_para_parar"]:
-                    parado = True
-                break
-            senal = st.evaluar_entrada(df, ts, sesion, hor, cfg, com)
-            if senal is None:
+            idx = cfg["ritmo"]["indice"].get(a.region)
+            m = prep[idx].iloc[prep[idx].index.searchsorted(ts) - 1] if idx else None
+            if st.mercado_en_caida(m, cfg):
                 continue
-            importe, rp = st.tamano_posicion(saldo, senal, racha, cfg, com)
-            if importe <= 0:
+            x = st.senal_5m(d.iloc[k], tipos, m, a.cfg, a.comision_frac(saldo), a.desl, float(d["open"].iloc[k + 1]))
+            if x and x.puntuacion >= st.nota_exigida(a.region, ts, cuenta.get((dia, st.grupo(a.region)), 0), cfg):
+                cand.append((x.puntuacion, s, k, x))
+        for _, s, k, x in sorted(cand, key=lambda c: -c[0]):
+            a, d = acc[s], prep[s]
+            imp, _ = st.tamano_posicion(saldo, x, racha, a.cfg, a.comision_frac(saldo))
+            imp, bloq, _ = st.revisar_orden(x, imp, saldo, s0, 0, a.cfg, a.comision_frac(imp))
+            if bloq or imp <= 0:
                 continue
-            precio_ej = senal.precio * (1 + desl)
-            pos = {"dia": str(dia), "hora_entrada": str(cierre_vela),
-                   "precio_entrada": round(precio_ej, 2), "stop": senal.stop,
-                   "objetivo": senal.objetivo, "puntuacion": round(senal.puntuacion, 2),
-                   "riesgo_pct": round(rp, 2), "importe_eur": importe,
-                   "cantidad": importe * (1 - com) / precio_ej, "coste": importe}
-            ops_hoy += 1
-
-    return resumen(operaciones, curva, cfg)
-
-
-def resumen(ops: list, curva: list, cfg: dict) -> dict:
-    inicial = cfg["saldo_inicial_simulacion"]
-    final = curva[-1][1]
-    serie = pd.Series([c[1] for c in curva])
-    max_dd = float(((serie.cummax() - serie) / serie.cummax()).max() * 100) if len(serie) else 0.0
-    ganadoras = [o for o in ops if o["resultado_eur"] > 0]
-    perdedoras = [o for o in ops if o["resultado_eur"] <= 0]
-    g = sum(o["resultado_eur"] for o in ganadoras)
-    p = -sum(o["resultado_eur"] for o in perdedoras)
-    return {
-        "saldo_inicial": inicial,
-        "saldo_final": round(final, 2),
-        "rentabilidad_pct": round((final / inicial - 1) * 100, 2),
-        "operaciones": len(ops),
-        "acierto_pct": round(len(ganadoras) / len(ops) * 100, 1) if ops else 0,
-        "factor_beneficio": round(g / p, 2) if p > 0 else None,
-        "caida_maxima_pct": round(max_dd, 1),
-        "comisiones_aprox_eur": round(sum(o["importe_eur"] for o in ops)
-                                      * 2 * cfg["costes"]["cripto"]["comision_pct"] / 100, 2),
-        "detalle": ops,
-    }
+            g, n = st.grupo(a.region), int(a.cfg["senal"]["minutos_maximos_operacion"] // 5)
+            q, motivo = None, "tiempo"
+            for t in range(k + 1, min(k + 1 + n, len(d))):
+                v = d.iloc[t]
+                if g != "CRIPTO" and v["dia"] != d["dia"].iloc[k]:
+                    t -= 1
+                    break
+                if v["low"] <= x.stop:
+                    q, motivo = min(x.stop, v["open"]), "stop"
+                    break
+                if v["high"] >= x.objetivo:
+                    q, motivo = x.objetivo, "objetivo"
+                    break
+                if v["minuto"] >= FIN[g]:
+                    motivo = "cierre_sesion"
+                    break
+            q = d["close"].iloc[t] if q is None else q
+            bruto = imp * (q / x.precio - 1)
+            valor = imp * q * (1 - a.desl) / (x.precio * (1 + a.desl))
+            res = valor - imp - a.comision(imp, True) - a.comision(valor, False)
+            saldo += res
+            racha = racha + 1 if res < 0 else 0
+            libre = d.index[t] + pd.Timedelta(minutes=5)
+            cuenta[(dia, g)] = cuenta.get((dia, g), 0) + 1
+            ops.append((dia, ts, g, s, x.detalle["tipo"], round(x.puntuacion, 3), imp, motivo, bruto, res, saldo))
+            break
+    return pd.DataFrame(ops, columns="dia hora grupo simbolo tipo nota importe motivo bruto neto saldo".split())
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--dias", type=int, default=180)
-    ap.add_argument("--csv")
-    ap.add_argument("--silencio", action="store_true")
-    a = ap.parse_args()
-    cfg = cargar_config()
-    velas = leer_csv(a.csv) if a.csv else descargar_velas(cfg, a.dias)
-    print(f"Velas: {len(velas)}  ({velas.index[0]} -> {velas.index[-1]})")
-    r = simular(velas, cfg, verbose=not a.silencio)
-    pd.DataFrame(r.pop("detalle")).to_csv(AQUI / "backtest_operaciones.csv", index=False)
-    print("\n===== RESULTADO =====")
-    for k, v in r.items():
-        print(f"{k:>22}: {v}")
-    print("\nDetalle guardado en backtest_operaciones.csv")
-    if r["operaciones"] < 30:
-        print("Aviso: menos de 30 operaciones, el resultado no es fiable. Prueba con más días.")
+def resumen(o: pd.DataFrame, dias: list, nombre: str) -> None:
+    lab = [d for d in dias if d.weekday() < 5]
+    fin = [d for d in dias if d.weekday() >= 5]
+    por = o.groupby("dia").size()
+    n = pd.Series({d: por.get(d, 0) for d in dias})
+    curva = pd.concat([pd.Series([1000.0]), o["saldo"]])
+    print(f"{nombre:32} ops {len(o):4d} | laborable {n[lab].mean():.1f}/día (días sin operar {(n[lab] == 0).sum()}/{len(lab)}) "
+          f"finde {n[fin].mean():.1f} | neto {o.neto.sum():+.1f} € bruto {o.bruto.sum():+.1f} | "
+          f"€/op {o.neto.mean():+.2f} | acierto {100 * (o.neto > 0).mean():.0f}% | "
+          f"caída máx {100 * (1 - curva / curva.cummax()).max():.1f}% | saldo {curva.iloc[-1]:.0f}")
+
+
+def main() -> None:
+    cfg = bot.cargar_config()
+    prep, ev = preparar(descargar(cfg), cfg)
+    dias = sorted({d for s in prep if "/" in s for d in prep[s]["dia"].unique()})[1:]
+    corte = dias[int(len(dias) * 0.6)]
+    print("Días", dias[0], dias[-1], "corte", corte, "situaciones", len(ev))
+    o = simular(prep, ev, cfg)
+    resumen(o, dias, "configuración actual")
+    for r, g in o.groupby("grupo"):
+        print("  ", r, len(g), f"neto {g.neto.sum():+.1f} bruto {g.bruto.sum():+.1f} acierto {100 * (g.neto > 0).mean():.0f}%")
+    print(o.groupby(["grupo", "tipo"]).agg(n=("neto", "size"), neto=("neto", "sum"), bruto=("bruto", "sum")).round(1))
+    print(o.groupby(["grupo", "motivo"]).agg(n=("neto", "size"), neto=("neto", "sum")).round(1))
+    print("notas", o.groupby("grupo").nota.describe().round(2).to_string())
+    if "--variantes" in sys.argv:
+        import copy
+        import itertools
+        for us, k, rr, mm in itertools.product((2, 3, 5), (3, 5), (1.5, 2, 3), (120, 240)):
+            c = copy.deepcopy(cfg)
+            c["ritmo"]["grupos"]["US"]["objetivo"], c["ritmo"]["stop_atr_5m"] = us, k
+            c["senal"]["beneficio_riesgo"] = rr
+            c["ajustes_senal"]["US"]["minutos_maximos_operacion"] = mm
+            x = simular(prep, ev, c)
+            a, b = x[x.dia < corte], x[x.dia >= corte]
+            resumen(x, dias, f"US {us}/día stop {k} ATR R {rr} {mm}min")
+            print(f"{'':32} 1.ª parte {a.neto.sum():+.1f} ({len(a)}) · 2.ª parte {b.neto.sum():+.1f} ({len(b)})")
 
 
 if __name__ == "__main__":

@@ -149,6 +149,7 @@ class Accion:
         self.span = 1440 if self.es_cripto else (390 if self.region == "US" else 510)  # ~1 día/sesión
         self.cfg = copy.deepcopy(cfg)
         self.cfg["senal"].update(cfg.get("ajustes_senal", {}).get(self.region, {}))
+        self.cfg["riesgo"].update(cfg.get("ajustes_riesgo", {}).get(self.region, {}))
 
     def comision(self, importe: float, compra: bool) -> float:
         return max(self.com_min, importe * self.com_pct) + (importe * self.impuesto if compra else 0.0)
