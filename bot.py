@@ -161,6 +161,18 @@ class Accion:
         return (self.comision(importe, True) + self.comision(importe, False)) / 2 / importe
 
 
+def ajustar_ops(estado: dict, region: str, suma: int = 0) -> int:
+    """Operaciones de hoy en ese mercado (EE. UU., Europa o cripto)."""
+    ops = estado["dia"].setdefault("ops_grupo", {})
+    g = st.grupo(region)
+    ops[g] = ops.get(g, 0) + suma
+    return ops[g]
+
+
+def importe_tope(a: "Accion", saldo: float) -> float:
+    return saldo * a.cfg["riesgo"]["max_posicion_pct_saldo"] / 100
+
+
 class Ventana:
     def __init__(self, v: dict, cfg: dict, acciones: list[Accion]):
         self.id, self.nombre = v["id"], v["nombre"]
@@ -172,6 +184,8 @@ class Ventana:
         # "apertura_cierre": rango de apertura (técnica original). "continua": toda la sesión,
         # con el rango de los últimos minutos (consolidaciones) y el escáner de EE. UU.
         self.tipo = v.get("tipo", "apertura_cierre")
+        # situaciones en velas de 5 min (strategy.situaciones): sesiones continuas y cripto 24/7
+        self.usa_situaciones = self.tipo == "continua" or self.todos_los_dias
         self.minutos_movil = v.get("minutos_rango_movil", 30)
         self.escaner = v.get("escaner", False)
         # None = sin límite de operaciones en la ventana
@@ -290,7 +304,9 @@ def comprar(estado: dict, a: Accion, v: Ventana, senal, importe: float, rp: floa
     avisar(f"🔵 **COMPRA {a.nombre}** ({v.nombre}) {hora_madrid()}\n\n"
            f"Invertido {importe:.2f} € a {p:.2f}\n\n"
            f"Stop {pos['stop']:.2f} · objetivo {pos['objetivo']:.2f} · "
-           f"nota de la señal {senal.puntuacion:.2f} · riesgo {rp:.1f}%{extra}")
+           f"nota de la señal {senal.puntuacion:.2f} · riesgo {rp:.1f}%\n\n"
+           f"Tipo: {str(senal.detalle.get('tipo', '')).replace('_', ' ')} · "
+           f"mercado {senal.detalle.get('mercado', 0.5):.1f}/1{extra}")
 
 
 def cerrar(estado: dict, acciones: dict[str, Accion], cfg: dict, motivo: str,
@@ -513,7 +529,9 @@ def ejecutar(cfg: dict) -> None:
                     ultima_busqueda = ahora
                     candidatas = [(v, reg) for v, reg, fr, fe, ci in activas
                                   if fr <= ahora < fe and (v.max_ops is None or reg["ops"] < v.max_ops)]
-                    hallazgos, revisadas = buscar(candidatas, saldo, filtros, ahora)
+                    ops_grupo = {g: ajustar_ops(estado, g) for g in ("US", "CRIPTO", "ES")}
+                    ops_grupo["EUROPA"] = ops_grupo.pop("ES")
+                    hallazgos, revisadas = buscar(candidatas, saldo, filtros, ahora, ops_grupo)
                     if candidatas and not hallazgos and (
                             ultimo_sin_senal is None or ahora - ultimo_sin_senal >= pd.Timedelta(minutes=5)):
                         ultimo_sin_senal = ahora
@@ -523,7 +541,7 @@ def ejecutar(cfg: dict) -> None:
                                   if r.get("dia") == hoy_madrid)
                     for senal, a, v, reg in hallazgos:
                         importe, rp = st.tamano_posicion(saldo, senal, estado["racha_perdidas"], a.cfg,
-                                                         a.comision_frac(saldo))
+                                                         a.comision_frac(importe_tope(a, saldo)))
                         if importe <= 0:
                             continue
                         aprobada, notas = revisar(senal, a, v, importe, saldo, ini_dia, ops_hoy,
@@ -538,6 +556,7 @@ def ejecutar(cfg: dict) -> None:
                         otras = [x[1].nombre for x in hallazgos if x[1] is not a]
                         comprar(estado, a, v, senal, importe, rp, otras, notas)
                         reg["ops"] += 1
+                        ajustar_ops(estado, a.region, 1)
                         guardar_estado(estado)
                         break
         except Exception as e:  # un fallo de red no debe tumbar el bot
@@ -548,7 +567,7 @@ def ejecutar(cfg: dict) -> None:
     guardar_estado(estado)
 
 
-def valorar_noticias(senal, a: Accion, filtros: Filtros, ahora: pd.Timestamp):
+def valorar_noticias(senal, a: Accion, filtros: Filtros, ahora: pd.Timestamp, minimo: float):
     """Corrige la nota técnica de la señal con las noticias. Devuelve None si no se compra."""
     c = a.cfg.get("filtros", {}).get("noticias", {})
     tecnica = senal.puntuacion
@@ -557,7 +576,6 @@ def valorar_noticias(senal, a: Accion, filtros: Filtros, ahora: pd.Timestamp):
         log(f"{hora_madrid()} Madrid: {a.nombre} da señal técnica ({tecnica:.2f}) pero no compro: {ev['texto']}")
         return None
     nota = max(0.0, min(1.0, tecnica + float(c.get("peso_en_nota", 0.3)) * ev["nota"]))
-    minimo = a.cfg["senal"]["puntuacion_minima"]
     if nota < minimo:
         if ev["nota"] != 0 and tecnica >= minimo:
             log(f"{hora_madrid()} Madrid: {a.nombre} da señal ({tecnica:.2f}) pero las noticias la bajan a "
@@ -634,9 +652,71 @@ def escanear(v: Ventana, cfg: dict, filtros: Filtros, por_simbolo: dict, ahora: 
 
 
 _RETRASOS: set = set()
+_CAIDAS: set = set()
+_BAJAS: set = set()
+_CRIPTO_5M: dict = {}
 
 
-def buscar(candidatas, saldo: float, filtros: Filtros | None = None, ahora: pd.Timestamp | None = None):
+def velas_5m_cripto(simbolo: str) -> pd.DataFrame | None:
+    """Bitvavo limita a 1000 velas: con las de 5 min hay historia para la tendencia larga."""
+    ahora = ahora_utc()
+    ts, d = _CRIPTO_5M.get(simbolo, (None, None))
+    if ts == ahora.floor("5min"):
+        return d
+    filas = exchange().fetch_ohlcv(simbolo, "5m", limit=1000)
+    d = pd.DataFrame(filas, columns=["ts", "open", "high", "low", "close", "volume"])
+    d["ts"] = pd.to_datetime(d["ts"], unit="ms", utc=True)
+    d = d.set_index("ts").sort_index().astype(float)
+    d = d[d.index + pd.Timedelta(minutes=5) <= ahora]
+    _CRIPTO_5M[simbolo] = (ahora.floor("5min"), d)
+    return d
+
+
+def preparar_velas_5m(candidatas, datos: dict) -> dict[str, pd.DataFrame]:
+    """Velas de 5 min cerradas, con indicadores, de los valores que usan situaciones y de los índices."""
+    res = {}
+    valores = {a.simbolo: a for v, _ in candidatas for a in v.acciones
+               if v.usa_situaciones or a.simbolo in a.cfg["ritmo"]["indice"].values()}
+    for s, a in valores.items():
+        try:
+            if a.es_cripto:
+                d = velas_5m_cripto(s)
+            else:
+                d = datos.get(s)
+                if d is None or len(d) < 30:
+                    continue
+                ultima = d.index[-1]
+                d = st.a_5m(d)
+                d = d[d.index + pd.Timedelta(minutes=5) <= ultima]   # solo velas ya cerradas
+            if d is not None and len(d) >= 50:
+                res[s] = st.preparar_5m(d, a.region)
+        except Exception as e:
+            log(f"Velas de 5 min de {a.nombre}: {e!r}")
+    return res
+
+
+def fila_indice(a: Accion, cinco: dict, ahora: pd.Timestamp):
+    d = cinco.get(a.cfg["ritmo"]["indice"].get(a.region))
+    if d is None or ahora - d.index[-1] > pd.Timedelta(minutes=30):
+        return None
+    return d.iloc[-1]
+
+
+def senal_situacion(a: Accion, v: Ventana, df: pd.DataFrame, d: pd.DataFrame | None, indice, com: float):
+    """Señal de la última vela de 5 min cerrada, al precio actual. Solo si la vela es reciente."""
+    if d is None:
+        return None
+    cierre_vela = d.index[-1] + pd.Timedelta(minutes=5)
+    if df.index[-1] - cierre_vela >= pd.Timedelta(minutes=5) or d["dia"].iloc[-1] != \
+            df.index[-1].tz_convert(st.zona_region(a.region)).date():
+        return None
+    ult = st.situaciones(d.iloc[-60:]).iloc[-1]
+    return st.senal_5m(d.iloc[-1], [t for t in ult.index if ult[t]], indice, a.cfg, com, a.desl,
+                       float(df["close"].iloc[-1]))
+
+
+def buscar(candidatas, saldo: float, filtros: Filtros | None = None, ahora: pd.Timestamp | None = None,
+           ops_grupo: dict | None = None):
     """Evalúa la última vela cerrada de las acciones de las ventanas activas.
     Las noticias forman parte de la evaluación: la nota técnica de la señal se corrige con
     la nota de las noticias (buenas la suben, malas la bajan) antes de compararla con el mínimo."""
@@ -650,6 +730,7 @@ def buscar(candidatas, saldo: float, filtros: Filtros | None = None, ahora: pd.T
             _time.sleep(60)   # Yahoo pide bajar el ritmo
         return [], 0
     ahora_b = ahora or ahora_utc()
+    cinco = preparar_velas_5m(candidatas, datos)
     for v, reg in candidatas:
         dia = v.dia()
         for a in v.acciones:
@@ -663,18 +744,40 @@ def buscar(candidatas, saldo: float, filtros: Filtros | None = None, ahora: pd.T
                 log(f"Aviso: los precios de {a.nombre} llegan con {retraso.total_seconds() / 60:.0f} min de "
                     f"retraso (Yahoo Finance). Las señales de este valor no son en directo.")
             try:
-                dfp = st.preparar(df, a.span)
-                if v.tipo == "continua":
-                    ses = st.datos_sesion_movil(dfp, dia, v.hor, v.minutos_movil, 1)
-                else:
-                    ses = st.datos_sesion(dfp, dia, v.hor, 1)
-                if ses is None:
+                com = a.comision_frac(importe_tope(a, saldo))
+                indice = fila_indice(a, cinco, ahora_b)
+                if st.mercado_en_caida(indice, a.cfg):
+                    if (a.region, dia) not in _CAIDAS:
+                        _CAIDAS.add((a.region, dia))
+                        log(f"{hora_madrid()} Madrid: mercado en caída fuerte ({st.grupo(a.region)}). "
+                            "No compro en este mercado hasta que se recupere.")
                     continue
+                if v.usa_situaciones:
+                    senal = senal_situacion(a, v, df, cinco.get(a.simbolo), indice, com)
+                else:
+                    dfp = st.preparar(df, a.span)
+                    ses = st.datos_sesion(dfp, dia, v.hor, 1)
+                    if ses is None:
+                        continue
+                    senal = st.evaluar_entrada(dfp, dfp.index[-1], ses, v.hor, a.cfg, com, puntuacion_minima=0.0)
+                    if senal:
+                        m = st.estado_mercado(indice)
+                        senal.detalle.update(tipo="ruptura_apertura", tecnica=round(senal.puntuacion, 2), mercado=m)
+                        senal.puntuacion = st.nota_global(senal.puntuacion, m, 2 * (com + a.desl),
+                                                          senal.objetivo / senal.precio - 1, "ruptura_apertura", a.cfg)
                 revisadas += 1
-                senal = st.evaluar_entrada(dfp, dfp.index[-1], ses, v.hor, a.cfg, a.comision_frac(saldo),
-                                           puntuacion_minima=0.0 if filtros else None)
-                if senal and filtros:
-                    senal = valorar_noticias(senal, a, filtros, ahora or ahora_utc())
+                if not senal:
+                    continue
+                minimo = st.nota_exigida(a.region, ahora_b, (ops_grupo or {}).get(st.grupo(a.region), 0), a.cfg)
+                clave = (a.simbolo, senal.detalle["tipo"], ahora_b.floor("5min"))
+                if senal.puntuacion < minimo and clave not in _BAJAS:
+                    _BAJAS.add(clave)
+                    log(f"{hora_madrid()} Madrid: {a.nombre} ({senal.detalle['tipo']}) tiene nota "
+                        f"{senal.puntuacion:.2f} y ahora se exige {minimo:.2f}.")
+                if filtros:
+                    senal = valorar_noticias(senal, a, filtros, ahora_b, minimo)
+                elif senal.puntuacion < minimo:
+                    senal = None
                 if senal:
                     hallazgos.append((senal, a, v, reg))
             except Exception as e:

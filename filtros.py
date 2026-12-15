@@ -153,12 +153,12 @@ def simular(pool: dict, entrada: float, stop: float, objetivo: float, franja_ini
     Si en la misma vela se tocan stop y objetivo, cuenta como stop (lo prudente)."""
     franjas = sorted(pool)
     if not franjas or n_velas <= 0:
-        return {"p_objetivo": 0.0, "p_stop": 0.0, "p_ninguno": 1.0, "repeticiones": 0}
+        return {"p_objetivo": 0.0, "p_stop": 0.0, "p_ninguno": 1.0, "media": 0.0, "repeticiones": 0}
     # posición de la franja de inicio dentro de las franjas con datos
     pos0 = min(range(len(franjas)), key=lambda i: abs(franjas[i] - franja_inicio))
     rng = random.Random(semilla)
     cuenta = {"objetivo": 0, "stop": 0, "ninguno": 0}
-    ultimo = len(franjas) - 1
+    ultimo, suma = len(franjas) - 1, 0.0
     for _ in range(repeticiones):
         p, res = entrada, "ninguno"
         for i in range(1, n_velas + 1):
@@ -172,21 +172,11 @@ def simular(pool: dict, entrada: float, stop: float, objetivo: float, franja_ini
                 break
             p *= c
         cuenta[res] += 1
+        # resultado de esta simulación: si no toca ningún lado se sale al precio final
+        suma += {"stop": stop, "objetivo": objetivo, "ninguno": p}[res] / entrada - 1
     n = float(repeticiones)
     return {"p_objetivo": cuenta["objetivo"] / n, "p_stop": cuenta["stop"] / n,
-            "p_ninguno": cuenta["ninguno"] / n, "repeticiones": repeticiones}
-
-
-def ventaja(mc: dict, r_neto: float) -> tuple[float | None, float, float]:
-    """(ventaja, cuota, cuota_necesaria). La cuota es la parte de las simulaciones que tocan
-    un lado en las que el objetivo llega primero; para no perder dinero tiene que superar
-    1 / (1 + R). La ventaja es la diferencia (como lean() en la skill)."""
-    pt, ps = mc["p_objetivo"], mc["p_stop"]
-    necesaria = 1.0 / (1.0 + max(r_neto, 1e-6))
-    if pt + ps <= 0:
-        return None, 0.0, necesaria
-    cuota = pt / (pt + ps)
-    return cuota - necesaria, cuota, necesaria
+            "p_ninguno": cuenta["ninguno"] / n, "media": suma / n, "repeticiones": repeticiones}
 
 
 # ---------------------------------------------------------------- clase principal
@@ -243,19 +233,13 @@ class Filtros:
         n_velas = max(1, int((fin - ahora) / pd.Timedelta(minutes=5)))
         p, stop, obj = senal.precio, senal.stop, senal.objetivo
         mc = simular(pool, p, stop, obj, franja, n_velas, int(c.get("simulaciones", 5000)))
-        # beneficio/riesgo después de comisiones (entrada y salida)
-        r_neto = (obj - p - 2 * comision * p) / (p - stop + 2 * comision * p)
-        v, cuota, necesaria = ventaja(mc, r_neto)
+        media = 100 * mc["media"]
         info = {"tm_objetivo_pct": round(100 * mc["p_objetivo"], 1), "tm_stop_pct": round(100 * mc["p_stop"], 1),
-                "tm_ninguno_pct": round(100 * mc["p_ninguno"], 1),
-                "tm_ventaja": None if v is None else round(v, 3), "tm_dias": n_dias}
+                "tm_ninguno_pct": round(100 * mc["p_ninguno"], 1), "tm_media_pct": round(media, 3), "tm_dias": n_dias}
         texto = (f"Time Machine ({n_dias} días, {mc['repeticiones']} simulaciones): objetivo antes "
                  f"{100 * mc['p_objetivo']:.0f} % · stop antes {100 * mc['p_stop']:.0f} % · "
-                 f"ninguno {100 * mc['p_ninguno']:.0f} %")
-        if v is None:
-            return True, texto + " (ningún lado alcanzado: no filtra)", info
-        texto += f" · necesita {100 * necesaria:.0f} % y tiene {100 * cuota:.0f} %"
-        return v >= float(c.get("ventaja_minima", 0.0)), texto, info
+                 f"ninguno {100 * mc['p_ninguno']:.0f} % · media {media:+.2f} % antes de costes")
+        return media >= float(c.get("media_minima_pct", -0.25)), texto, info
 
     # ---------------- Noticias: evaluar si son buenas o malas para comprar
     def noticias(self, simbolo: str, region: str, ahora: pd.Timestamp) -> dict:

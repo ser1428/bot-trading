@@ -36,11 +36,17 @@ class TestTimeMachine(unittest.TestCase):
         self.assertGreater(b["p_stop"], a["p_stop"])
         self.assertAlmostEqual(a["p_objetivo"] + a["p_stop"] + a["p_ninguno"], 1.0)
 
-    def test_ventaja(self):
-        v, cuota, nec = fl.ventaja({"p_objetivo": 0.4, "p_stop": 0.4}, 2.0)
-        self.assertAlmostEqual(nec, 1 / 3)
-        self.assertAlmostEqual(cuota, 0.5)
-        self.assertGreater(v, 0)
+    def test_no_bloquea_un_mercado_sin_tendencia(self):
+        # con la regla anterior un precio sin deriva nunca podía pasar el filtro
+        hoy = date(2026, 12, 14)
+        for deriva, pasa in ((0.0, True), (-0.001, False)):
+            f = fl.Filtros({"filtros": {"time_machine": {"media_minima_pct": -0.25, "simulaciones": 1500}}},
+                           lambda m: None)
+            f._velas_5m = lambda s, h, d=deriva: velas_5m(dias=40, deriva=d)
+            ahora = pd.Timestamp("2026-12-14 11:00", tz=NY)
+            ok, texto, _ = f.time_machine("X", st.Senal(100, 99, 102, .6, {}), ahora,
+                                          ahora + pd.Timedelta(hours=2), NY, 0.001)
+            self.assertEqual(ok, pasa, texto)
 
     def test_dias_en_pool(self):
         self.assertEqual(fl.dias_en_pool(velas_5m(dias=20), NY, date(2026, 12, 14)), 20)
@@ -139,10 +145,6 @@ class TestSesionContinua(unittest.TestCase):
         self.assertAlmostEqual(ses["rango_min"], 100.95)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestContinuidad(unittest.TestCase):
     def test_siguiente_apertura_salta_fin_de_semana(self):
         import bot
@@ -153,3 +155,65 @@ class TestContinuidad(unittest.TestCase):
         self.assertEqual(ini.tz_convert("Europe/Madrid").date(), date(2026, 12, 21))
         ini, _, _ = bot.siguiente_apertura(vs["cripto_00"], date(2026, 12, 18))
         self.assertEqual(ini, pd.Timestamp("2026-12-19 00:00", tz="UTC"))
+
+
+class TestSituaciones(unittest.TestCase):
+    def setUp(self):
+        import bot
+        self.bot, self.cfg = bot, bot.cargar_config()
+
+    def test_nota_exigida_sigue_el_ritmo(self):
+        pronto = pd.Timestamp("2026-12-16 09:35", tz=NY)
+        tarde = pd.Timestamp("2026-12-16 14:55", tz=NY)
+        for reg in ("US", "CRIPTO"):
+            self.assertGreater(st.nota_exigida(reg, tarde, 4, self.cfg), st.nota_exigida(reg, tarde, 0, self.cfg))
+            g = self.cfg["ritmo"]["grupos"][reg]
+            for n in range(10):
+                self.assertTrue(g["nota_minima"] <= st.nota_exigida(reg, pronto, n, self.cfg) <= g["nota_maxima"])
+
+    def test_costes_bajan_la_nota(self):
+        barata = st.nota_global(.6, 1, .002, .016, "maximo_dia", self.cfg)
+        cara = st.nota_global(.6, 1, .012, .016, "maximo_dia", self.cfg)
+        self.assertGreater(barata, cara)
+
+    def test_bloqueo_por_caida(self):
+        f = pd.Series({"close": 98.0, "apertura_dia": 100.0, "vwap": 99.0})
+        self.assertTrue(st.mercado_en_caida(f, self.cfg))
+        self.assertFalse(st.mercado_en_caida(None, self.cfg))
+
+    def test_buscar_completo_sin_red(self):
+        """Recorre el camino real del bot con datos inventados: máximo del día con volumen."""
+        bot = self.bot
+        idx = pd.DatetimeIndex([])
+        for d in ("2026-12-11", "2026-12-14", "2026-12-15"):
+            idx = idx.append(pd.date_range(d + " 14:30", periods=390, freq="1min", tz="UTC"))
+        idx = idx.append(pd.date_range("2026-12-16 14:30", periods=121, freq="1min", tz="UTC"))
+        rng = np.random.default_rng(3)
+        c = 100 * np.exp(np.cumsum(rng.normal(0.00001, 0.0008, len(idx))))
+        c[-6:] = c[-121:].max() * np.linspace(1.001, 1.004, 6)
+        vol = np.full(len(idx), 1000.0)
+        vol[-6:] = 6000
+        df = pd.DataFrame({"open": np.r_[c[0], c[:-1]], "high": np.maximum(c, np.r_[c[0], c[:-1]]) * 1.0002,
+                           "low": np.minimum(c, np.r_[c[0], c[:-1]]) * 0.9998, "close": c, "volume": vol}, index=idx)
+        acc = [bot.Accion({"simbolo": s, "nombre": s, "region": "US"}, self.cfg) for s in ("SPY", "AAPL")]
+        v = next(x for x in (bot.Ventana(w, self.cfg, acc) for w in self.cfg["ventanas"]) if x.id == "eeuu_sesion")
+        viejo = bot.velas, bot.log, v.dia
+        logs = []
+        try:
+            bot.velas, bot.log = (lambda s: {x: df for x in s}), logs.append
+            v.dia = lambda ts=None: date(2026, 12, 16)
+            h, n = bot.buscar([(v, {"ops": 0})], 994.5, None, idx[-1], {"US": 0})
+        finally:
+            bot.velas, bot.log, v.dia = viejo
+        self.assertFalse([x for x in logs if "Error" in x or "Velas" in x], logs)
+        self.assertEqual(n, 2)
+        self.assertTrue(h, logs)
+        s, a = h[0][0], h[0][1]
+        imp, _ = st.tamano_posicion(994.5, s, 1, a.cfg, a.comision_frac(497))
+        imp, bloq, _ = st.revisar_orden(s, imp, 994.5, 994.5, 0, a.cfg, a.comision_frac(imp))
+        self.assertFalse(bloq)
+        self.assertLessEqual(imp, 994.5 * 0.5 + 0.01)
+
+
+if __name__ == "__main__":
+    unittest.main()

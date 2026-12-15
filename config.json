@@ -390,9 +390,9 @@
   "ajustes_senal": {
     "_nota": "Stops mínimos pensados para que las comisiones no se coman el beneficio (1.000 € de saldo). Si el nivel técnico queda más cerca, el stop se aleja hasta este mínimo y la posición se reduce.",
     "US": {
-      "stop_minimo_pct": 0.6,
+      "stop_minimo_pct": 0.8,
       "objetivo_minimo_pct": 0.5,
-      "minutos_maximos_operacion": 120
+      "minutos_maximos_operacion": 240
     },
     "ES": {
       "stop_minimo_pct": 1.2,
@@ -463,7 +463,8 @@
       "dias": 60,
       "dias_minimos": 15,
       "simulaciones": 5000,
-      "ventaja_minima": 0.0
+      "_nota": "Ya no exige una cuota de aciertos imposible: calcula el resultado medio esperado antes de costes (incluidas las salidas por tiempo) y solo bloquea si es claramente negativo.",
+      "media_minima_pct": -0.25
     },
     "noticias": {
       "activo": true,
@@ -500,7 +501,7 @@
     "_nota": "Ritmo de operaciones y nota de las señales. objetivo = operaciones previstas al día por mercado (no es un tope ni una garantía). El historial de cada tipo de entrada sale de 60 días de datos (investigacion.py).",
     "grupos": {
       "US": {
-        "objetivo": 3,
+        "objetivo": 1,
         "desde": "09:30",
         "hasta": "15:00",
         "nota_base": 0.62,
@@ -508,8 +509,8 @@
         "nota_maxima": 0.85
       },
       "CRIPTO": {
-        "objetivo": 1,
-        "objetivo_finde": 2,
+        "objetivo": 2,
+        "objetivo_finde": 3,
         "desde": "06:00",
         "hasta": "21:00",
         "nota_base": 0.58,
@@ -526,7 +527,7 @@
       }
     },
     "paso_nota": 0.08,
-    "stop_atr_5m": 5,
+    "stop_atr_5m": 3,
     "caida_mercado_bloqueo_pct": 1.5,
     "historial_tipo": {
       "rebote_vwap": 0.7,
@@ -540,8 +541,12 @@
     }
   },
   "ajustes_riesgo": {
-    "CRIPTO": {
+    "_nota": "Posiciones pequeñas mientras la estrategia no demuestre ventaja tras comisiones.",
+    "US": {
       "max_posicion_pct_saldo": 50.0
+    },
+    "CRIPTO": {
+      "max_posicion_pct_saldo": 15.0
     }
   }
 }
