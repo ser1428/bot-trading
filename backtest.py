@@ -45,10 +45,17 @@ def preparar(datos: dict, cfg: dict) -> list:
         m = st.situaciones(d)
         g = st.grupo(reg[s])
         for i in np.flatnonzero(m.any(axis=1).values):
-            if d["minuto"].iloc[i] + 5 <= ULTIMA[g]:
+            mi = d["minuto"].iloc[i] + 5
+            if g == "CRIPTO" and not 15 <= mi % 240 < 120:
+                continue                              # mismas horas de entrada que las ventanas cripto
+            if mi <= ULTIMA[g]:
                 ev.append((d.index[i] + pd.Timedelta(minutes=5), s, i, [t for t in m if m[t].iloc[i]]))
     ev.sort(key=lambda x: (x[0], x[1]))
     return prep, ev
+
+
+def tope(a, saldo: float) -> float:
+    return saldo * a.cfg["riesgo"]["max_posicion_pct_saldo"] / 100
 
 
 def simular(prep: dict, ev: list, cfg: dict) -> pd.DataFrame:
@@ -74,12 +81,12 @@ def simular(prep: dict, ev: list, cfg: dict) -> pd.DataFrame:
             m = prep[idx].iloc[prep[idx].index.searchsorted(ts) - 1] if idx else None
             if st.mercado_en_caida(m, cfg):
                 continue
-            x = st.senal_5m(d.iloc[k], tipos, m, a.cfg, a.comision_frac(saldo), a.desl, float(d["open"].iloc[k + 1]))
+            x = st.senal_5m(d.iloc[k], tipos, m, a.cfg, a.comision_frac(tope(a, saldo)), a.desl, float(d["open"].iloc[k + 1]))
             if x and x.puntuacion >= st.nota_exigida(a.region, ts, cuenta.get((dia, st.grupo(a.region)), 0), cfg):
                 cand.append((x.puntuacion, s, k, x))
         for _, s, k, x in sorted(cand, key=lambda c: -c[0]):
             a, d = acc[s], prep[s]
-            imp, _ = st.tamano_posicion(saldo, x, racha, a.cfg, a.comision_frac(saldo))
+            imp, _ = st.tamano_posicion(saldo, x, racha, a.cfg, a.comision_frac(tope(a, saldo)))
             imp, bloq, _ = st.revisar_orden(x, imp, saldo, s0, 0, a.cfg, a.comision_frac(imp))
             if bloq or imp <= 0:
                 continue
@@ -96,7 +103,7 @@ def simular(prep: dict, ev: list, cfg: dict) -> pd.DataFrame:
                 if v["high"] >= x.objetivo:
                     q, motivo = x.objetivo, "objetivo"
                     break
-                if v["minuto"] >= FIN[g]:
+                if v["minuto"] >= FIN[g] or (g == "CRIPTO" and v["minuto"] % 240 >= 225):
                     motivo = "cierre_sesion"
                     break
             q = d["close"].iloc[t] if q is None else q
@@ -140,15 +147,19 @@ def main() -> None:
     if "--variantes" in sys.argv:
         import copy
         import itertools
-        for us, k, rr, mm in itertools.product((2, 3, 5), (3, 5), (1.5, 2, 3), (120, 240)):
+        for pu, pc, us, cr, (k, mm, smin) in itertools.product(
+                (98, 50, 25), (25, 15), (1, 2), (1, 2), ((3, 240, .8), (5, 240, .8))):
             c = copy.deepcopy(cfg)
-            c["ritmo"]["grupos"]["US"]["objetivo"], c["ritmo"]["stop_atr_5m"] = us, k
-            c["senal"]["beneficio_riesgo"] = rr
-            c["ajustes_senal"]["US"]["minutos_maximos_operacion"] = mm
+            G = c["ritmo"]["grupos"]
+            G["US"]["objetivo"], G["CRIPTO"]["objetivo"], G["CRIPTO"]["objetivo_finde"] = us, cr, cr + 1
+            c["ajustes_riesgo"] = {"US": {"max_posicion_pct_saldo": pu}, "CRIPTO": {"max_posicion_pct_saldo": pc}}
+            c["ritmo"]["stop_atr_5m"] = k
+            c["ajustes_senal"]["US"].update(minutos_maximos_operacion=mm, stop_minimo_pct=smin)
             x = simular(prep, ev, c)
             a, b = x[x.dia < corte], x[x.dia >= corte]
-            resumen(x, dias, f"US {us}/día stop {k} ATR R {rr} {mm}min")
-            print(f"{'':32} 1.ª parte {a.neto.sum():+.1f} ({len(a)}) · 2.ª parte {b.neto.sum():+.1f} ({len(b)})")
+            resumen(x, dias, f"US {pu}% x{us} CR {pc}% x{cr} k{k}")
+            print(f"{'':10} partes {a.neto.sum():+.1f}/{b.neto.sum():+.1f} " + " ".join(
+                f"{g}: {len(z)} {z.neto.sum():+.0f}" for g, z in x.groupby("grupo")))
 
 
 if __name__ == "__main__":
