@@ -80,7 +80,6 @@ El bot opera **acciones y cripto (Bitcoin y Ethereum, en todas las ventanas)**, 
 - GitHub lo lanza cada hora; cada ejecución se encarga de las ventanas que empiezan pronto.
 - Cada compra y venta se publica en la issue **"Operaciones en directo"**.
 - **Cripto 24/7:** además, Bitcoin y Ethereum se operan todos los días (también fines de semana) en sesiones de 4 horas (00, 04, 08, 12, 16 y 20 h UTC): rango de los primeros 15 min, entradas durante 2 h y cierre a las 3 h 50 min.
-- `backtest.py` es de la versión anterior (Bitcoin) y no aplica a la versión de bolsa.
 
 ## Más autonomía (añadido el 14-12-2026, adaptado de day-trader-skill)
 
@@ -129,3 +128,17 @@ Las pruebas sin conexión se lanzan con `python -m unittest discover -s tests -v
 - **Comisiones:** si el stop técnico queda muy pegado, lo aleja hasta un mínimo por mercado (EE. UU. 0,6 %, España y Alemania 1,2 %, Reino Unido 2 %, cripto 1 %) y reduce el tamaño de la posición. Así la comisión pesa menos frente al beneficio esperado. Exige un beneficio/riesgo neto de al menos 0,8; el Time Machine ya comprueba con las comisiones si las probabilidades compensan.
 - **Estado en directo:** sube estado.json, operaciones.csv y bot.log al repositorio cada 30 minutos y después de cada venta.
 - **Aviso de datos retrasados:** si un valor llega con más de 4 minutos de retraso (Yahoo Finance retrasa unos 15 minutos las bolsas europeas), lo anota en bot.log.
+
+## Evaluación nueva y varias operaciones al día (16-12-2026)
+
+Lo de este apartado sustituye a lo anterior cuando no coincida.
+
+- **Time Machine corregido.** Antes exigía una cuota de aciertos que casi ningún precio podía alcanzar en unas horas. Ahora calcula el resultado medio esperado, incluidas las salidas por tiempo, y solo bloquea si es claramente negativo (−0,25 % o peor).
+- **Tres tipos de entrada en velas de 5 minutos** (sesiones continuas y cripto): rebote en la VWAP, máximo del día y ruptura de 30 minutos.
+- **Nota de la señal**: 35 % técnica, 30 % peso de los costes, 20 % estado del mercado (SPY o Bitcoin) y 15 % historial del tipo de entrada. Las noticias se suman después.
+- **Ritmo diario**: si el bot va retrasado, baja la nota exigida; si ya ha operado, la sube. No es un tope ni una garantía.
+- **Freno de mercado**: no compra si SPY o Bitcoin caen un 1,5 % o más en el día y están bajo su VWAP.
+- **Posiciones más pequeñas**: hasta el 50 % del saldo en EE. UU. y el 15 % en cripto.
+- **Más valores**: 14 de EE. UU., Solana y XRP.
+
+`backtest.py` repite 60 días con estas reglas (sin noticias, escáner ni ruptura de apertura). Resultado del 17-10 al 15-12-2026: 158 operaciones, +42 € antes de costes y **−179 € netos** (−18 %). La estrategia no tiene ventaja demostrada: no usar con dinero real.
