@@ -1,12 +1,8 @@
 name: Prueba con datos históricos
-
 on:
-  workflow_dispatch:
-    inputs:
-      dias:
-        description: "Días de historia a probar"
-        default: "180"
-
+  workflow_dispatch: {}
+permissions:
+  contents: read
 jobs:
   backtest:
     runs-on: ubuntu-latest
@@ -16,19 +12,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - name: Backtest
-        run: python backtest.py --dias ${{ github.event.inputs.dias }} --silencio | tee resultado.txt
-      - name: Resumen
-        if: always()
-        run: |
-          echo '```' >> $GITHUB_STEP_SUMMARY
-          tail -n 15 resultado.txt >> $GITHUB_STEP_SUMMARY || true
-          echo '```' >> $GITHUB_STEP_SUMMARY
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: resultado-backtest
-          path: |
-            resultado.txt
-            backtest_operaciones.csv
+      - run: pip install -q -r requirements.txt
+      - run: python investigacion.py
