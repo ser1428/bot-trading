@@ -668,3 +668,16 @@
 2026-12-15 19:35:54 UTC  Noticias: no pude consultar la SEC para PFE (<HTTPError 403: 'Forbidden'>).
 2026-12-15 19:35:54 UTC  Escáner: descarto PFE: noticias negativas (nota -0.96)
 2026-12-15 19:35:54 UTC  Escáner EE. UU. [Sesión EE. UU.]: RYTM (-0.1 %, vol. x15.7, noticias +0.27), RLAY (+16.2 %, vol. x2.98, noticias +0.75), NET (+11.8 %, vol. x2.17, noticias +0.85), ORCL (+10.8 %, vol. x2.17, noticias +0.70), ABVX (+11.3 %, vol. x1.37, noticias +0.17), KOD (+7.3 %, vol. x1.5, noticias +0.36), HSAI (+8.2 %, vol. x1.42, noticias +0.00)
+2026-12-15 19:40:01 UTC  --- Cierre EE. UU.: rango 21:00-21:05, entradas hasta 21:35, cierre 21:55 (Madrid)
+2026-12-15 19:40:04 UTC  Precarga de Cierre EE. UU.: 11 valores listos en 2 s.
+2026-12-15 19:40:04 UTC  --- Cripto 20:00 UTC: rango 21:00-21:15, entradas hasta 23:00, cierre 00:50 (Madrid)
+2026-12-15 19:40:04 UTC  Precarga de Cripto 20:00 UTC: 2 valores listos en 0 s.
+2026-12-15 19:40:45 UTC  20:40 Madrid: sin señal (16 valores revisados en Sesión EE. UU.).
+2026-12-15 19:45:53 UTC  20:45 Madrid: sin señal (16 valores revisados en Sesión EE. UU.).
+2026-12-15 19:50:08 UTC  --- Fin de Cripto 16:00 UTC. Operaciones: 0. Saldo 994.50€
+2026-12-15 19:51:00 UTC  20:51 Madrid: sin señal (16 valores revisados en Sesión EE. UU.).
+2026-12-15 19:56:07 UTC  20:56 Madrid: sin señal (16 valores revisados en Sesión EE. UU.).
+2026-12-15 20:01:14 UTC  21:01 Madrid: sin señal (16 valores revisados en Sesión EE. UU.).
+2026-12-15 20:05:12 UTC  Escáner: descarto PFE: noticias negativas (nota -0.95)
+2026-12-15 20:05:12 UTC  Escáner EE. UU. [Cierre EE. UU.]: RYTM (-0.2 %, vol. x15.96, noticias +0.26), RLAY (+16.5 %, vol. x3.15, noticias +0.91), NET (+11.7 %, vol. x2.28, noticias +0.89), ORCL (+11.2 %, vol. x2.26, noticias +0.70), KOD (+7.6 %, vol. x1.62, noticias +0.81), ABVX (+11.9 %, vol. x1.43, noticias +0.27), HSAI (+8.4 %, vol. x1.49, noticias +0.00)
+2026-12-15 20:05:33 UTC  Sin datos de BTC/EUR: RequestTimeout('bitvavo GET https://api.bitvavo.com/v2/BTC-EUR/candles?interval=1m&limit=1000')
