@@ -496,3 +496,22 @@
 2026-12-15 13:26:34 UTC  14:26 Madrid: sin señal (14 valores revisados en Sesión Europa, Cripto 12:00 UTC).
 2026-12-15 13:31:49 UTC  14:31 Madrid: sin señal (14 valores revisados en Sesión Europa, Cripto 12:00 UTC).
 2026-12-15 13:37:03 UTC  14:37 Madrid: sin señal (14 valores revisados en Sesión Europa, Cripto 12:00 UTC).
+2026-12-15 13:42:18 UTC  14:42 Madrid: sin señal (14 valores revisados en Sesión Europa, Cripto 12:00 UTC).
+2026-12-15 13:47:31 UTC  14:47 Madrid: sin señal (14 valores revisados en Sesión Europa, Cripto 12:00 UTC).
+2026-12-15 13:52:45 UTC  14:52 Madrid: sin señal (14 valores revisados en Sesión Europa, Cripto 12:00 UTC).
+2026-12-15 13:57:59 UTC  14:57 Madrid: sin señal (14 valores revisados en Sesión Europa, Cripto 12:00 UTC).
+2026-12-15 14:03:09 UTC  15:03 Madrid: sin señal (13 valores revisados en Sesión Europa).
+2026-12-15 14:08:18 UTC  15:08 Madrid: sin señal (13 valores revisados en Sesión Europa).
+2026-12-15 14:10:00 UTC  --- Apertura EE. UU.: rango 15:30-15:35, entradas hasta 16:30, cierre 17:30 (Madrid)
+2026-12-15 14:10:03 UTC  Noticias: no pude consultar la SEC para SPY (<HTTPError 403: 'Forbidden'>).
+2026-12-15 14:10:04 UTC  Noticias: no pude consultar la SEC para QQQ (<HTTPError 403: 'Forbidden'>).
+2026-12-15 14:10:05 UTC  Noticias: no pude consultar la SEC para AAPL (<HTTPError 403: 'Forbidden'>).
+2026-12-15 14:10:05 UTC  Noticias: no pude consultar la SEC para NVDA (<HTTPError 403: 'Forbidden'>).
+2026-12-15 14:10:06 UTC  Noticias: no pude consultar la SEC para TSLA (<HTTPError 403: 'Forbidden'>).
+2026-12-15 14:10:08 UTC  Noticias: no pude consultar la SEC para MSFT (<HTTPError 403: 'Forbidden'>).
+2026-12-15 14:10:08 UTC  Noticias: no pude consultar la SEC para AMZN (<HTTPError 403: 'Forbidden'>).
+2026-12-15 14:10:10 UTC  Noticias: no pude consultar la SEC para META (<HTTPError 403: 'Forbidden'>).
+2026-12-15 14:10:11 UTC  Noticias: no pude consultar la SEC para AMD (<HTTPError 403: 'Forbidden'>).
+2026-12-15 14:10:11 UTC  Precarga de Apertura EE. UU.: 11 valores listos en 9 s.
+2026-12-15 14:10:11 UTC  --- Sesión EE. UU.: rango 15:30-15:45, entradas hasta 21:30, cierre 21:55 (Madrid)
+2026-12-15 14:10:11 UTC  Precarga de Sesión EE. UU.: 9 valores listos en 0 s.
