@@ -7,14 +7,14 @@
     "europa_apertura": {
       "dia": "2026-12-16",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "eeuu_apertura": {
-      "dia": "2026-12-15",
+      "dia": "2026-12-16",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "europa_cierre": {
       "dia": "2026-12-16",
@@ -23,10 +23,10 @@
       "terminada": false
     },
     "eeuu_cierre": {
-      "dia": "2026-12-15",
+      "dia": "2026-12-16",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_00": {
       "dia": "2026-12-16",
@@ -38,12 +38,12 @@
       "dia": "2026-12-16",
       "ops": 0,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "cripto_08": {
       "dia": "2026-12-16",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "cripto_12": {
@@ -67,14 +67,14 @@
     "europa_sesion": {
       "dia": "2026-12-16",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "eeuu_sesion": {
-      "dia": "2026-12-15",
+      "dia": "2026-12-16",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     }
   },
   "dia": {
