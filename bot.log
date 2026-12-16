@@ -935,3 +935,23 @@
 2026-12-16 14:10:49 UTC  15:10 Madrid: sin señal (14 valores revisados en Sesión Europa).
 2026-12-16 14:15:17 UTC  15:15 Madrid: Banco Santander (ruptura_30m) tiene nota 0.45 y ahora se exige 0.68.
 2026-12-16 14:15:58 UTC  15:15 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-16 14:21:09 UTC  15:21 Madrid: Repsol (ruptura_30m) tiene nota 0.51 y ahora se exige 0.68.
+2026-12-16 14:21:10 UTC  15:21 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-16 14:26:19 UTC  15:26 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-16 14:31:29 UTC  15:31 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-16 14:35:07 UTC  Noticias: no pude consultar la SEC para FRVO (<HTTPError 403: 'Forbidden'>).
+2026-12-16 14:35:08 UTC  Noticias: no pude consultar la SEC para ALKS (<HTTPError 403: 'Forbidden'>).
+2026-12-16 14:35:09 UTC  Noticias: no pude consultar la SEC para JBL (<HTTPError 403: 'Forbidden'>).
+2026-12-16 14:35:10 UTC  Noticias: no pude consultar la SEC para CBRS (<HTTPError 403: 'Forbidden'>).
+2026-12-16 14:35:11 UTC  Noticias: no pude consultar la SEC para FLEX (<HTTPError 403: 'Forbidden'>).
+2026-12-16 14:35:12 UTC  Noticias: no pude consultar la SEC para CLS (<HTTPError 403: 'Forbidden'>).
+2026-12-16 14:35:12 UTC  Noticias: no pude consultar la SEC para STM (<HTTPError 403: 'Forbidden'>).
+2026-12-16 14:35:14 UTC  Noticias: no pude consultar la SEC para STX (<HTTPError 403: 'Forbidden'>).
+2026-12-16 14:35:14 UTC  Escáner EE. UU. [Apertura EE. UU.]: JBL (+15.2 %, vol. x0.56, noticias +0.83), FRVO (+17.6 %, vol. x0.18, noticias +0.00), ALKS (+16.0 %, vol. x0.43, noticias +0.00), CBRS (+12.1 %, vol. x0.15, noticias +0.17), FLEX (+10.5 %, vol. x0.1, noticias +0.00), STX (+9.7 %, vol. x0.04, noticias +0.11), CLS (+9.4 %, vol. x0.12, noticias +0.03), STM (+9.2 %, vol. x0.14, noticias +0.00)
+2026-12-16 14:35:49 UTC  15:35 Madrid: Repsol (maximo_dia) tiene nota 0.59 y ahora se exige 0.68.
+2026-12-16 14:36:34 UTC  15:36 Madrid: sin señal (49 valores revisados en Apertura EE. UU., Sesión Europa).
+2026-12-16 14:41:46 UTC  15:41 Madrid: sin señal (49 valores revisados en Apertura EE. UU., Sesión Europa).
+2026-12-16 14:45:09 UTC  Noticias: no pude consultar la SEC para AG (<HTTPError 403: 'Forbidden'>).
+2026-12-16 14:45:09 UTC  Noticias: no pude consultar la SEC para SNDK (<HTTPError 403: 'Forbidden'>).
+2026-12-16 14:45:09 UTC  Escáner EE. UU. [Sesión EE. UU.]: JBL (+13.5 %, vol. x0.77, noticias +0.83), ALKS (+19.4 %, vol. x0.63, noticias +0.00), FRVO (+17.8 %, vol. x0.31, noticias +0.00), AG (-12.3 %, vol. x0.69, noticias +0.00), SNDK (+8.4 %, vol. x0.22, noticias +0.57), CBRS (+10.8 %, vol. x0.21, noticias +0.17), STX (+8.8 %, vol. x0.08, noticias +0.11), STM (+8.5 %, vol. x0.22, noticias +0.00)
+2026-12-16 14:47:08 UTC  15:47 Madrid: sin señal (80 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
