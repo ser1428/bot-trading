@@ -78,12 +78,7 @@
     }
   },
   "dia": {
-    "fecha": "2026-12-16",
-    "saldo_inicio": 994.4999,
-    "ops_grupo": {
-      "US": 2,
-      "CRIPTO": 1,
-      "EUROPA": 0
-    }
+    "fecha": "2026-12-17",
+    "saldo_inicio": 990.9117
   }
 }
