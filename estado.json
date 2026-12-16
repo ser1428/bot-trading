@@ -32,36 +32,36 @@
       "dia": "2026-12-16",
       "ops": 0,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "cripto_04": {
-      "dia": "2026-12-15",
+      "dia": "2026-12-16",
       "ops": 0,
       "anunciada": true,
-      "terminada": true
+      "terminada": false
     },
     "cripto_08": {
-      "dia": "2026-12-15",
+      "dia": "2026-12-16",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_12": {
-      "dia": "2026-12-15",
+      "dia": "2026-12-16",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_16": {
-      "dia": "2026-12-15",
+      "dia": "2026-12-16",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_20": {
-      "dia": "2026-12-15",
+      "dia": "2026-12-16",
       "ops": 0,
-      "anunciada": true,
+      "anunciada": false,
       "terminada": false
     },
     "europa_sesion": {
@@ -79,6 +79,11 @@
   },
   "dia": {
     "fecha": "2026-12-16",
-    "saldo_inicio": 994.4999
+    "saldo_inicio": 994.4999,
+    "ops_grupo": {
+      "US": 0,
+      "CRIPTO": 0,
+      "EUROPA": 0
+    }
   }
 }
