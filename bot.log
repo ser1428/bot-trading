@@ -844,3 +844,10 @@
 2026-12-16 11:45:16 UTC  12:45 Madrid: Allianz da señal técnica (0.56) pero no compro: noticias negativas (nota -0.52)
 2026-12-16 11:45:36 UTC  12:45 Madrid: Allianz da señal técnica (0.56) pero no compro: noticias negativas (nota -0.52)
 2026-12-16 11:48:00 UTC  12:48 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-16 11:50:03 UTC  --- Fin de Cripto 08:00 UTC. Operaciones: 0. Saldo 992.12€
+2026-12-16 11:53:08 UTC  12:53 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-16 11:58:15 UTC  12:58 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-16 12:03:22 UTC  13:03 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-16 12:08:29 UTC  13:08 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-16 12:13:37 UTC  13:13 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-16 12:15:28 UTC  Sin datos de BTC/EUR: RequestTimeout('bitvavo GET https://api.bitvavo.com/v2/BTC-EUR/candles?interval=1m&limit=1000')
