@@ -1082,3 +1082,6 @@
 2026-12-16 19:50:02 UTC  --- Fin de Cripto 16:00 UTC. Operaciones: 0. Saldo 1002.26€
 2026-12-16 20:05:09 UTC  Noticias: no pude consultar la SEC para CRWV (<HTTPError 403: 'Forbidden'>).
 2026-12-16 20:05:09 UTC  Escáner EE. UU. [Cierre EE. UU.]: JBL (+19.7 %, vol. x2.44, noticias +1.00), FRVO (+23.3 %, vol. x1.82, noticias +0.39), ORKA (+17.1 %, vol. x3.37, noticias -0.06), CRWV (+13.1 %, vol. x0.87, noticias +0.83), CBRS (+15.8 %, vol. x0.92, noticias +0.50), AG (-10.4 %, vol. x3.14, noticias -0.13), TXG (+17.1 %, vol. x0.55, noticias +0.25), LSCC (+9.8 %, vol. x1.49, noticias +0.31)
+2026-12-16 20:55:08 UTC  --- Fin de Cierre EE. UU.. Operaciones: 0. Saldo 991.28€
+2026-12-16 20:55:09 UTC  --- Fin de Sesión EE. UU.. Operaciones: 2. Saldo 993.06€
+2026-12-16 20:55:10 UTC  VENTA Fervo Energy Company (cierre_sesion) a 16.5650  resultado -11.50€  saldo 990.91€

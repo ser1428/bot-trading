@@ -2,3 +2,4 @@ modo,ventana,region,simbolo,nombre,entrada,salida,precio_entrada,precio_salida,i
 simulacion,eeuu_cierre,US,META,Meta,2026-12-14T20:28:23.618526+00:00,2026-12-14T20:40:59+00:00,662.6988,660.3319,980.0,3.23,0.41,stop,2.0,-5.5,994.5
 simulacion,europa_apertura,CRIPTO,XRP/EUR,XRP,2026-12-16T08:32:44.732657+00:00,2026-12-16T09:18:11+00:00,0.6942,0.6866,149.17,0.22,0.61,stop,0.74,-2.38,992.12
 simulacion,eeuu_sesion,US,AMD,AMD,2026-12-16T15:10:13.628583+00:00,2026-12-16T19:10:22+00:00,442.7028,453.6689,496.06,1.59,0.92,tiempo,2.0,10.29,1002.41
+simulacion,eeuu_sesion,US,FRVO,Fervo Energy Company,2026-12-16T19:25:07.255970+00:00,2026-12-16T20:55:10+00:00,16.885,16.565,501.2,1.66,0.9,cierre_sesion,2.0,-11.5,990.91

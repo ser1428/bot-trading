@@ -1,33 +1,7 @@
 {
-  "saldo_simulacion": 1002.4084,
-  "racha_perdidas": 0,
-  "posicion": {
-    "simbolo": "FRVO",
-    "nombre": "Fervo Energy Company",
-    "region": "US",
-    "ventana": "eeuu_sesion",
-    "hora_entrada": "2026-12-16T19:25:07.255970+00:00",
-    "precio_entrada": 16.884963948631285,
-    "importe_eur": 501.2,
-    "comision_entrada": 1.0,
-    "stop": 16.390234518141593,
-    "objetivo": 17.87442280961067,
-    "puntuacion": 0.9,
-    "riesgo_pct": 1.66,
-    "analisis": {
-      "tipo": "maximo_dia",
-      "tecnica": 0.93,
-      "mercado": 0.5,
-      "noticias": "Noticias +0.40: titulares +0.40 (2 con tono): «FRVO Stock Jumps To Near 3-Month High On Multibillion-Dollar DOE Funding Commitment For Fl» → nota de la señal 0.78 → 0.90",
-      "nota_tecnica": 0.782,
-      "nota_noticias": 0.404,
-      "tm_objetivo_pct": 0.2,
-      "tm_stop_pct": 9.8,
-      "tm_ninguno_pct": 90.0,
-      "tm_media_pct": 0.077,
-      "tm_dias": 59
-    }
-  },
+  "saldo_simulacion": 990.9117,
+  "racha_perdidas": 1,
+  "posicion": null,
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -52,7 +26,7 @@
       "dia": "2026-12-16",
       "ops": 0,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "cripto_00": {
       "dia": "2026-12-16",
@@ -100,7 +74,7 @@
       "dia": "2026-12-16",
       "ops": 2,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     }
   },
   "dia": {
