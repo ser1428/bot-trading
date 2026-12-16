@@ -991,3 +991,38 @@
 2026-12-16 17:45:26 UTC  Escáner EE. UU. [Sesión EE. UU.]: XENE (+23.6 %, vol. x2.6, noticias +0.44), ALKS (+23.3 %, vol. x2.71, noticias +0.22), JBL (+13.5 %, vol. x1.82, noticias +1.00), FRVO (+21.4 %, vol. x1.16, noticias +0.44), ORKA (+14.7 %, vol. x2.79, noticias -0.07), AG (-13.2 %, vol. x2.38, noticias -0.22), CBRS (+12.1 %, vol. x0.69, noticias +0.53), RKLB (-10.3 %, vol. x1.17, noticias +0.33)
 2026-12-16 18:42:54 UTC  Relevo: me apago para que siga la siguiente ejecución (retomará la posición abierta).
 2026-12-16 18:42:55 UTC  Siguiente ejecución en cola.
+2026-12-16 18:43:24 UTC  Noticias: no pude consultar la SEC para SPY (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:26 UTC  Noticias: no pude consultar la SEC para QQQ (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:27 UTC  Noticias: no pude consultar la SEC para AAPL (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:29 UTC  Noticias: no pude consultar la SEC para NVDA (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:30 UTC  Noticias: no pude consultar la SEC para TSLA (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:32 UTC  Noticias: no pude consultar la SEC para MSFT (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:33 UTC  Noticias: no pude consultar la SEC para AMZN (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:34 UTC  Noticias: no pude consultar la SEC para META (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:36 UTC  Noticias: no pude consultar la SEC para AMD (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:37 UTC  Noticias: no pude consultar la SEC para GOOGL (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:39 UTC  Noticias: no pude consultar la SEC para AVGO (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:40 UTC  Noticias: no pude consultar la SEC para NFLX (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:42 UTC  Noticias: no pude consultar la SEC para PLTR (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:44 UTC  Noticias: no pude consultar la SEC para MU (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:45 UTC  Noticias: no pude consultar la SEC para INTC (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:46 UTC  Noticias: no pude consultar la SEC para ORCL (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:48 UTC  Noticias: no pude consultar la SEC para UBER (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:49 UTC  Noticias: no pude consultar la SEC para JPM (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:50 UTC  Noticias: no pude consultar la SEC para XOM (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:52 UTC  Noticias: no pude consultar la SEC para LLY (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:53 UTC  Noticias: no pude consultar la SEC para SHOP (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:55 UTC  Noticias: no pude consultar la SEC para GLD (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:56 UTC  Noticias: no pude consultar la SEC para SMH (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:56 UTC  Precarga de Sesión EE. UU.: 23 valores listos en 35 s.
+2026-12-16 18:43:57 UTC  Noticias: no pude consultar la SEC para ALKS (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:58 UTC  Noticias: no pude consultar la SEC para XENE (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:43:59 UTC  Noticias: no pude consultar la SEC para FRVO (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:44:00 UTC  Noticias: no pude consultar la SEC para ORKA (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:44:01 UTC  Noticias: no pude consultar la SEC para AG (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:44:02 UTC  Noticias: no pude consultar la SEC para JBL (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:44:03 UTC  Noticias: no pude consultar la SEC para TRMB (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:44:04 UTC  Noticias: no pude consultar la SEC para RKLB (<HTTPError 403: 'Forbidden'>).
+2026-12-16 18:44:04 UTC  Escáner EE. UU. [Sesión EE. UU.]: ALKS (+24.5 %, vol. x3.18, noticias +0.21), XENE (+21.7 %, vol. x2.89, noticias +0.41), FRVO (+23.9 %, vol. x1.44, noticias +0.42), JBL (+14.7 %, vol. x1.98, noticias +1.00), ORKA (+13.7 %, vol. x3.02, noticias -0.07), AG (-12.4 %, vol. x2.69, noticias -0.21), TRMB (+9.5 %, vol. x1.3, noticias +0.19), RKLB (-9.2 %, vol. x1.34, noticias +0.08)
+2026-12-16 18:44:07 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 1 s.
+2026-12-16 19:10:22 UTC  VENTA AMD (tiempo) a 453.6689  resultado +10.29€  saldo 1002.41€
