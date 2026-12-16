@@ -1,7 +1,33 @@
 {
   "saldo_simulacion": 992.1206,
   "racha_perdidas": 2,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "AMD",
+    "nombre": "AMD",
+    "region": "US",
+    "ventana": "eeuu_sesion",
+    "hora_entrada": "2026-12-16T15:10:13.628583+00:00",
+    "precio_entrada": 442.702778326416,
+    "importe_eur": 496.06,
+    "comision_entrada": 1.0,
+    "stop": 430.37979374237614,
+    "objetivo": 467.34874749449574,
+    "puntuacion": 0.92,
+    "riesgo_pct": 1.59,
+    "analisis": {
+      "tipo": "ruptura_30m",
+      "tecnica": 0.68,
+      "mercado": 0.5,
+      "noticias": "Noticias +0.97: titulares +0.97 (11 con tono): «AMD Rises 4% as China Says Trump Is “Willing to Export More Chips to China”. Key Takeaways» → nota de la señal 0.63 → 0.92",
+      "nota_tecnica": 0.632,
+      "nota_noticias": 0.972,
+      "tm_objetivo_pct": 2.9,
+      "tm_stop_pct": 27.5,
+      "tm_ninguno_pct": 69.6,
+      "tm_media_pct": -0.075,
+      "tm_dias": 60
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -19,7 +45,7 @@
     "europa_cierre": {
       "dia": "2026-12-16",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "eeuu_cierre": {
@@ -72,7 +98,7 @@
     },
     "eeuu_sesion": {
       "dia": "2026-12-16",
-      "ops": 0,
+      "ops": 1,
       "anunciada": true,
       "terminada": false
     }
@@ -81,7 +107,7 @@
     "fecha": "2026-12-16",
     "saldo_inicio": 994.4999,
     "ops_grupo": {
-      "US": 0,
+      "US": 1,
       "CRIPTO": 1,
       "EUROPA": 0
     }
