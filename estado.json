@@ -7,7 +7,7 @@
     "europa_apertura": {
       "dia": "2026-12-17",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "eeuu_apertura": {
@@ -38,12 +38,12 @@
       "dia": "2026-12-17",
       "ops": 0,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "cripto_08": {
       "dia": "2026-12-17",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "cripto_12": {
@@ -67,7 +67,7 @@
     "europa_sesion": {
       "dia": "2026-12-17",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "eeuu_sesion": {
