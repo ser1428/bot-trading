@@ -1370,3 +1370,15 @@
 2026-12-17 14:35:12 UTC  Escáner EE. UU. [Apertura EE. UU.]: IRDM (+0.8 %, vol. x10.79, noticias -0.16), MRNA (+13.6 %, vol. x0.62, noticias +0.94), CRWV (+9.3 %, vol. x0.13, noticias +0.42), APLD (+9.5 %, vol. x0.14, noticias +0.25), ARM (+9.8 %, vol. x0.17, noticias +0.17), ASTS (+11.7 %, vol. x0.11, noticias -0.23), NBIS (+10.7 %, vol. x0.16, noticias -0.22)
 2026-12-17 14:35:26 UTC  Aviso: los precios de Iridium Communications Inc llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
 2026-12-17 14:35:27 UTC  15:35 Madrid: Repsol (rebote_vwap) tiene nota 0.53 y ahora se exige 0.68.
+2026-12-17 14:37:01 UTC  15:37 Madrid: sin señal (47 valores revisados en Apertura EE. UU., Sesión Europa).
+2026-12-17 14:37:47 UTC  15:37 Madrid: XRP (ruptura_apertura) tiene nota 0.56 y ahora se exige 0.69.
+2026-12-17 14:40:26 UTC  15:40 Madrid: Siemens (rebote_vwap) tiene nota 0.54 y ahora se exige 0.68.
+2026-12-17 14:42:20 UTC  15:42 Madrid: sin señal (47 valores revisados en Apertura EE. UU., Sesión Europa).
+2026-12-17 14:45:14 UTC  Escáner: descarto IREN: noticias negativas (nota -0.40)
+2026-12-17 14:45:15 UTC  Noticias: no pude consultar la SEC para BMNR (<HTTPError 403: 'Forbidden'>).
+2026-12-17 14:45:15 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x10.79, noticias -0.16), MRNA (+13.1 %, vol. x0.73, noticias +0.94), ARM (+10.8 %, vol. x0.27, noticias +0.17), APLD (+9.3 %, vol. x0.21, noticias +0.25), BMNR (+9.2 %, vol. x0.19, noticias -0.05), NBIS (+10.6 %, vol. x0.24, noticias -0.22), ASTS (+10.8 %, vol. x0.17, noticias -0.23)
+2026-12-17 14:45:30 UTC  15:45 Madrid: Ethereum (ruptura_apertura) tiene nota 0.53 y ahora se exige 0.69.
+2026-12-17 14:45:30 UTC  15:45 Madrid: Solana (ruptura_apertura) tiene nota 0.51 y ahora se exige 0.69.
+2026-12-17 14:47:05 UTC    Palantir: Noticias -0.18: titulares -0.18 (4 con tono): «Why Palantir Technologies (PLTR) Is Back In The Spotlight. Interest in Palantir Technologi» → nota de la señal 0.73 → 0.67
+2026-12-17 14:47:05 UTC    Palantir: Time Machine (60 días, 5000 simulaciones): objetivo antes 3 % · stop antes 30 % · ninguno 67 % · media -0.06 % antes de costes
+2026-12-17 14:47:05 UTC  COMPRA Palantir [Apertura EE. UU.] 493.71€ a 189.9870 | stop 186.6403 | objetivo 196.6802 | nota 0.67 | riesgo 1.1%

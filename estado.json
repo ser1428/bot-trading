@@ -1,7 +1,42 @@
 {
   "saldo_simulacion": 987.4154,
   "racha_perdidas": 3,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "PLTR",
+    "nombre": "Palantir",
+    "region": "US",
+    "ventana": "eeuu_apertura",
+    "hora_entrada": "2026-12-17T14:47:05.148937+00:00",
+    "precio_entrada": 189.98697167358398,
+    "importe_eur": 493.71,
+    "comision_entrada": 1.0,
+    "stop": 186.64033406791685,
+    "objetivo": 196.6802468849182,
+    "puntuacion": 0.67,
+    "riesgo_pct": 1.08,
+    "analisis": {
+      "volumen": 0.16471000087290288,
+      "fuerza_sobre_vwap": 1.0,
+      "tendencia_diaria": 1.0,
+      "cierre_en_maximos": 0.8152054930838889,
+      "vol_ratio": 1.33,
+      "extension_atr": 0.42,
+      "rango_max": 189.64999389648438,
+      "rango_min": 186.75,
+      "vwap": 188.57,
+      "tipo": "ruptura_apertura",
+      "tecnica": 0.74,
+      "mercado": 1.0,
+      "noticias": "Noticias -0.18: titulares -0.18 (4 con tono): «Why Palantir Technologies (PLTR) Is Back In The Spotlight. Interest in Palantir Technologi» → nota de la señal 0.73 → 0.67",
+      "nota_tecnica": 0.727,
+      "nota_noticias": -0.179,
+      "tm_objetivo_pct": 2.8,
+      "tm_stop_pct": 30.5,
+      "tm_ninguno_pct": 66.7,
+      "tm_media_pct": -0.063,
+      "tm_dias": 60
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -12,7 +47,7 @@
     },
     "eeuu_apertura": {
       "dia": "2026-12-17",
-      "ops": 0,
+      "ops": 1,
       "anunciada": true,
       "terminada": false
     },
@@ -81,7 +116,7 @@
     "fecha": "2026-12-17",
     "saldo_inicio": 990.9117,
     "ops_grupo": {
-      "US": 0,
+      "US": 1,
       "CRIPTO": 2,
       "EUROPA": 0
     }
