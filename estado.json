@@ -1,7 +1,33 @@
 {
   "saldo_simulacion": 988.0809,
   "racha_perdidas": 0,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "QQQ",
+    "nombre": "Nasdaq 100 (QQQ)",
+    "region": "US",
+    "ventana": "eeuu_sesion",
+    "hora_entrada": "2026-12-17T16:35:12.878026+00:00",
+    "precio_entrada": 662.9963245971679,
+    "importe_eur": 494.04,
+    "comision_entrada": 1.0,
+    "stop": 657.6923540003907,
+    "objetivo": 673.6042657907226,
+    "puntuacion": 0.94,
+    "riesgo_pct": 0.6,
+    "analisis": {
+      "tipo": "maximo_dia",
+      "tecnica": 0.91,
+      "mercado": 1.0,
+      "noticias": "Noticias +0.63: titulares +0.63 (3 con tono): «Stock Market Today: Dow Jumps 750 Points As Lutnick Testifies; Chips, AI Stocks Lead (Live» → nota de la señal 0.75 → 0.94",
+      "nota_tecnica": 0.749,
+      "nota_noticias": 0.633,
+      "tm_objetivo_pct": 4.4,
+      "tm_stop_pct": 33.5,
+      "tm_ninguno_pct": 62.1,
+      "tm_media_pct": -0.069,
+      "tm_dias": 59
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -72,7 +98,7 @@
     },
     "eeuu_sesion": {
       "dia": "2026-12-17",
-      "ops": 0,
+      "ops": 1,
       "anunciada": true,
       "terminada": false
     }
@@ -81,7 +107,7 @@
     "fecha": "2026-12-17",
     "saldo_inicio": 990.9117,
     "ops_grupo": {
-      "US": 1,
+      "US": 2,
       "CRIPTO": 2,
       "EUROPA": 0
     }

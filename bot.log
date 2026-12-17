@@ -1432,3 +1432,11 @@
 2026-12-17 16:26:33 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 0 s.
 2026-12-17 16:30:09 UTC  --- Fin de Apertura EE. UU.. Operaciones: 1. Saldo 990.23€
 2026-12-17 16:30:10 UTC  VENTA Palantir (cierre_sesion) a 191.0127  resultado +0.67€  saldo 988.08€
+2026-12-17 16:30:17 UTC  17:30 Madrid: Netflix (rebote_vwap) tiene nota 0.62 y ahora se exige 0.70.
+2026-12-17 16:30:18 UTC  Aviso: los precios de Iridium Communications Inc llegan con 1171 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-17 16:30:18 UTC  17:30 Madrid: sin señal (35 valores revisados en Sesión EE. UU., Cripto 16:00 UTC).
+2026-12-17 16:35:12 UTC  17:35 Madrid: Netflix (rebote_vwap) tiene nota 0.65 y ahora se exige 0.70.
+2026-12-17 16:35:12 UTC  17:35 Madrid: Uber (rebote_vwap) tiene nota 0.68 y ahora se exige 0.70.
+2026-12-17 16:35:12 UTC    Nasdaq 100 (QQQ): Noticias +0.63: titulares +0.63 (3 con tono): «Stock Market Today: Dow Jumps 750 Points As Lutnick Testifies; Chips, AI Stocks Lead (Live» → nota de la señal 0.75 → 0.94
+2026-12-17 16:35:12 UTC    Nasdaq 100 (QQQ): Time Machine (59 días, 5000 simulaciones): objetivo antes 4 % · stop antes 33 % · ninguno 62 % · media -0.07 % antes de costes
+2026-12-17 16:35:12 UTC  COMPRA Nasdaq 100 (QQQ) [Sesión EE. UU.] 494.04€ a 662.9963 | stop 657.6924 | objetivo 673.6043 | nota 0.94 | riesgo 0.6%
