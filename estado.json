@@ -29,40 +29,40 @@
       "terminada": true
     },
     "cripto_00": {
-      "dia": "2026-12-16",
+      "dia": "2026-12-17",
       "ops": 0,
       "anunciada": true,
-      "terminada": true
+      "terminada": false
     },
     "cripto_04": {
-      "dia": "2026-12-16",
+      "dia": "2026-12-17",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_08": {
-      "dia": "2026-12-16",
+      "dia": "2026-12-17",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_12": {
-      "dia": "2026-12-16",
+      "dia": "2026-12-17",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_16": {
-      "dia": "2026-12-16",
+      "dia": "2026-12-17",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_20": {
-      "dia": "2026-12-16",
+      "dia": "2026-12-17",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "europa_sesion": {
       "dia": "2026-12-17",
