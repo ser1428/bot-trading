@@ -44,12 +44,12 @@
       "dia": "2026-12-17",
       "ops": 0,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "cripto_12": {
       "dia": "2026-12-17",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "cripto_16": {
