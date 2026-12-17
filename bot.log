@@ -1453,3 +1453,6 @@
 2026-12-17 19:40:17 UTC  --- Cripto 20:00 UTC: rango 21:00-21:15, entradas hasta 23:00, cierre 00:50 (Madrid)
 2026-12-17 19:40:17 UTC  Precarga de Cripto 20:00 UTC: 4 valores listos en 0 s.
 2026-12-17 19:50:08 UTC  --- Fin de Cripto 16:00 UTC. Operaciones: 0. Saldo 989.46€
+2026-12-17 20:05:11 UTC  Noticias: no pude consultar la SEC para FRVO (<HTTPError 403: 'Forbidden'>).
+2026-12-17 20:05:12 UTC  Escáner EE. UU. [Cierre EE. UU.]: MRNA (+14.2 %, vol. x2.2, noticias +0.99), KMX (+13.9 %, vol. x1.78, noticias +0.88), AGLT (+21.8 %, vol. x1.91, noticias +0.00), GLXY (+14.8 %, vol. x1.31, noticias +0.62), FRVO (+11.5 %, vol. x1.56, noticias +0.62), BMNR (+15.7 %, vol. x0.86, noticias +0.31), CRDO (+14.6 %, vol. x0.88, noticias +0.34), SITM (+14.8 %, vol. x0.76, noticias +0.00)
+2026-12-17 20:26:09 UTC  Escáner EE. UU. [Sesión EE. UU.]: MRNA (+12.6 %, vol. x2.28, noticias +0.99), KMX (+14.7 %, vol. x1.85, noticias +0.88), AGLT (+21.9 %, vol. x2.03, noticias +0.00), GLXY (+15.5 %, vol. x1.39, noticias +0.62), ALAB (+14.7 %, vol. x0.76, noticias +0.85), BMNR (+16.8 %, vol. x0.89, noticias +0.31), CRDO (+16.0 %, vol. x0.96, noticias +0.34), SITM (+14.6 %, vol. x0.8, noticias +0.00)
