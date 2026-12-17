@@ -1384,3 +1384,10 @@
 2026-12-17 14:47:05 UTC  COMPRA Palantir [Apertura EE. UU.] 493.71€ a 189.9870 | stop 186.6403 | objetivo 196.6802 | nota 0.67 | riesgo 1.1%
 2026-12-17 15:10:09 UTC  --- Cierre Europa: rango 16:30-16:35, entradas hasta 17:05, cierre 17:25 (Madrid)
 2026-12-17 15:10:16 UTC  Precarga de Cierre Europa: 18 valores listos en 6 s.
+2026-12-17 15:40:07 UTC  --- Cripto 16:00 UTC: rango 17:00-17:15, entradas hasta 19:00, cierre 20:50 (Madrid)
+2026-12-17 15:40:07 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 0 s.
+2026-12-17 15:45:24 UTC  Noticias: no pude consultar la SEC para KMX (<HTTPError 403: 'Forbidden'>).
+2026-12-17 15:45:25 UTC  Noticias: no pude consultar la SEC para GLXY (<HTTPError 403: 'Forbidden'>).
+2026-12-17 15:45:26 UTC  Noticias: no pude consultar la SEC para AGLT (<HTTPError 403: 'Forbidden'>).
+2026-12-17 15:45:27 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x10.79, noticias -0.15), MRNA (+25.0 %, vol. x1.27, noticias +0.98), KMX (+15.0 %, vol. x0.72, noticias +0.61), GLXY (+14.0 %, vol. x0.46, noticias +0.73), BMNR (+11.5 %, vol. x0.43, noticias +0.39), IREN (+11.8 %, vol. x0.63, noticias +0.25), AGLT (+13.1 %, vol. x0.63, noticias +0.00), ASTS (+11.8 %, vol. x0.39, noticias -0.21)
+2026-12-17 15:50:03 UTC  --- Fin de Cripto 12:00 UTC. Operaciones: 1. Saldo 986.81€
