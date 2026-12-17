@@ -1391,3 +1391,7 @@
 2026-12-17 15:45:26 UTC  Noticias: no pude consultar la SEC para AGLT (<HTTPError 403: 'Forbidden'>).
 2026-12-17 15:45:27 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x10.79, noticias -0.15), MRNA (+25.0 %, vol. x1.27, noticias +0.98), KMX (+15.0 %, vol. x0.72, noticias +0.61), GLXY (+14.0 %, vol. x0.46, noticias +0.73), BMNR (+11.5 %, vol. x0.43, noticias +0.39), IREN (+11.8 %, vol. x0.63, noticias +0.25), AGLT (+13.1 %, vol. x0.63, noticias +0.00), ASTS (+11.8 %, vol. x0.39, noticias -0.21)
 2026-12-17 15:50:03 UTC  --- Fin de Cripto 12:00 UTC. Operaciones: 1. Saldo 986.81€
+2026-12-17 16:25:05 UTC  --- Fin de Cierre Europa. Operaciones: 0. Saldo 990.01€
+2026-12-17 16:25:06 UTC  --- Fin de Sesión Europa. Operaciones: 0. Saldo 990.05€
+2026-12-17 16:25:17 UTC  Relevo: me apago para que siga la siguiente ejecución (retomará la posición abierta).
+2026-12-17 16:25:18 UTC  Siguiente ejecución en cola.
