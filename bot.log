@@ -1395,3 +1395,40 @@
 2026-12-17 16:25:06 UTC  --- Fin de Sesión Europa. Operaciones: 0. Saldo 990.05€
 2026-12-17 16:25:17 UTC  Relevo: me apago para que siga la siguiente ejecución (retomará la posición abierta).
 2026-12-17 16:25:18 UTC  Siguiente ejecución en cola.
+2026-12-17 16:25:45 UTC  Noticias: no pude consultar la SEC para SPY (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:25:47 UTC  Noticias: no pude consultar la SEC para QQQ (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:25:48 UTC  Noticias: no pude consultar la SEC para AAPL (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:25:50 UTC  Noticias: no pude consultar la SEC para NVDA (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:25:51 UTC  Noticias: no pude consultar la SEC para TSLA (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:25:53 UTC  Noticias: no pude consultar la SEC para MSFT (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:25:54 UTC  Noticias: no pude consultar la SEC para AMZN (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:25:56 UTC  Noticias: no pude consultar la SEC para META (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:25:58 UTC  Noticias: no pude consultar la SEC para AMD (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:00 UTC  Noticias: no pude consultar la SEC para GOOGL (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:02 UTC  Noticias: no pude consultar la SEC para AVGO (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:04 UTC  Noticias: no pude consultar la SEC para NFLX (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:06 UTC  Noticias: no pude consultar la SEC para PLTR (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:08 UTC  Noticias: no pude consultar la SEC para MU (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:10 UTC  Noticias: no pude consultar la SEC para INTC (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:11 UTC  Noticias: no pude consultar la SEC para ORCL (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:13 UTC  Noticias: no pude consultar la SEC para UBER (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:15 UTC  Noticias: no pude consultar la SEC para JPM (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:16 UTC  Noticias: no pude consultar la SEC para XOM (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:18 UTC  Noticias: no pude consultar la SEC para LLY (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:20 UTC  Noticias: no pude consultar la SEC para SHOP (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:21 UTC  Noticias: no pude consultar la SEC para GLD (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:23 UTC  Noticias: no pude consultar la SEC para SMH (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:24 UTC  Precarga de Apertura EE. UU.: 27 valores listos en 42 s.
+2026-12-17 16:26:24 UTC  Precarga de Sesión EE. UU.: 23 valores listos en 0 s.
+2026-12-17 16:26:26 UTC  Noticias: no pude consultar la SEC para IRDM (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:27 UTC  Noticias: no pude consultar la SEC para MRNA (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:28 UTC  Noticias: no pude consultar la SEC para KMX (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:28 UTC  Noticias: no pude consultar la SEC para AGLT (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:29 UTC  Noticias: no pude consultar la SEC para GLXY (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:30 UTC  Noticias: no pude consultar la SEC para IREN (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:31 UTC  Noticias: no pude consultar la SEC para BMNR (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:32 UTC  Noticias: no pude consultar la SEC para INIO (<HTTPError 403: 'Forbidden'>).
+2026-12-17 16:26:32 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x10.79, noticias -0.15), MRNA (+24.1 %, vol. x1.51, noticias +0.98), KMX (+17.0 %, vol. x0.93, noticias +0.61), GLXY (+14.2 %, vol. x0.63, noticias +0.72), AGLT (+16.7 %, vol. x0.9, noticias +0.00), BMNR (+12.9 %, vol. x0.52, noticias +0.38), IREN (+12.3 %, vol. x0.74, noticias +0.24), INIO (+14.1 %, vol. x0.23, noticias +0.00)
+2026-12-17 16:26:33 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 0 s.
+2026-12-17 16:30:09 UTC  --- Fin de Apertura EE. UU.. Operaciones: 1. Saldo 990.23€
+2026-12-17 16:30:10 UTC  VENTA Palantir (cierre_sesion) a 191.0127  resultado +0.67€  saldo 988.08€
