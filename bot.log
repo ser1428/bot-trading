@@ -1254,3 +1254,30 @@
 2026-12-17 10:58:33 UTC  11:58 Madrid: sin señal (14 valores revisados en Sesión Europa).
 2026-12-17 10:59:45 UTC  Relevo: me apago para que siga la siguiente ejecución.
 2026-12-17 10:59:46 UTC  Siguiente ejecución en cola.
+2026-12-17 11:00:40 UTC  Precarga de Sesión Europa: 14 valores listos en 23 s.
+2026-12-17 11:00:42 UTC  Precarga de Cripto 08:00 UTC: 4 valores listos en 2 s.
+2026-12-17 11:00:43 UTC  Aviso: los precios de Banco Santander llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-17 11:00:43 UTC  Aviso: los precios de BBVA llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-17 11:00:43 UTC  Aviso: los precios de Inditex llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-17 11:00:43 UTC  Aviso: los precios de Iberdrola llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-17 11:00:43 UTC  Aviso: los precios de Telefónica llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-17 11:00:43 UTC  Aviso: los precios de Repsol llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-17 11:00:43 UTC  Aviso: los precios de Shell llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-17 11:00:43 UTC  Aviso: los precios de AstraZeneca llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-17 11:00:43 UTC  Aviso: los precios de HSBC llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-17 11:00:43 UTC  Aviso: los precios de BP llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-17 11:00:43 UTC  Aviso: los precios de Unilever llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-17 11:00:43 UTC  Aviso: los precios de SAP llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-17 11:00:43 UTC  Aviso: los precios de Siemens llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-17 11:00:43 UTC  Aviso: los precios de Allianz llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-17 11:00:43 UTC  12:00 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-17 11:05:24 UTC  12:05 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-17 11:10:37 UTC  12:10 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-17 11:15:49 UTC  12:15 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-17 11:16:10 UTC  12:16 Madrid: BBVA (ruptura_30m) tiene nota 0.44 y ahora se exige 0.68.
+2026-12-17 11:16:10 UTC  12:16 Madrid: Repsol (rebote_vwap) tiene nota 0.61 y ahora se exige 0.68.
+2026-12-17 11:20:19 UTC  12:20 Madrid: Repsol (rebote_vwap) tiene nota 0.56 y ahora se exige 0.68.
+2026-12-17 11:21:01 UTC  12:21 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-17 11:25:11 UTC  12:25 Madrid: Repsol (rebote_vwap) tiene nota 0.56 y ahora se exige 0.68.
+2026-12-17 11:25:53 UTC  12:25 Madrid: Iberdrola (rebote_vwap) tiene nota 0.56 y ahora se exige 0.68.
+2026-12-17 11:26:14 UTC  12:26 Madrid: sin señal (14 valores revisados en Sesión Europa).
