@@ -1444,3 +1444,6 @@
 2026-12-17 17:25:49 UTC  Noticias: no pude consultar la SEC para CRDO (<HTTPError 403: 'Forbidden'>).
 2026-12-17 17:25:50 UTC  Noticias: no pude consultar la SEC para ONTO (<HTTPError 403: 'Forbidden'>).
 2026-12-17 17:25:50 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x10.79, noticias -0.14), MRNA (+22.4 %, vol. x1.73, noticias +0.98), AGLT (+20.3 %, vol. x1.22, noticias +0.00), KMX (+14.2 %, vol. x1.15, noticias +0.60), BMNR (+14.6 %, vol. x0.64, noticias +0.36), CRDO (+12.7 %, vol. x0.59, noticias +0.39), ARM (+11.5 %, vol. x0.95, noticias +0.15), ONTO (+10.2 %, vol. x0.97, noticias +0.00)
+2026-12-17 18:25:57 UTC  Noticias: no pude consultar la SEC para SITM (<HTTPError 403: 'Forbidden'>).
+2026-12-17 18:25:58 UTC  Noticias: no pude consultar la SEC para ALAB (<HTTPError 403: 'Forbidden'>).
+2026-12-17 18:25:59 UTC  Escáner EE. UU. [Sesión EE. UU.]: MRNA (+20.0 %, vol. x1.89, noticias +0.98), AGLT (+22.7 %, vol. x1.57, noticias +0.00), KMX (+14.7 %, vol. x1.36, noticias +0.83), ALAB (+14.3 %, vol. x0.56, noticias +0.89), ARM (+11.2 %, vol. x1.11, noticias +0.72), BMNR (+14.8 %, vol. x0.72, noticias +0.34), CRDO (+13.7 %, vol. x0.69, noticias +0.37), SITM (+14.2 %, vol. x0.58, noticias +0.00)
