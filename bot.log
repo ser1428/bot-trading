@@ -1440,3 +1440,7 @@
 2026-12-17 16:35:12 UTC    Nasdaq 100 (QQQ): Noticias +0.63: titulares +0.63 (3 con tono): «Stock Market Today: Dow Jumps 750 Points As Lutnick Testifies; Chips, AI Stocks Lead (Live» → nota de la señal 0.75 → 0.94
 2026-12-17 16:35:12 UTC    Nasdaq 100 (QQQ): Time Machine (59 días, 5000 simulaciones): objetivo antes 4 % · stop antes 33 % · ninguno 62 % · media -0.07 % antes de costes
 2026-12-17 16:35:12 UTC  COMPRA Nasdaq 100 (QQQ) [Sesión EE. UU.] 494.04€ a 662.9963 | stop 657.6924 | objetivo 673.6043 | nota 0.94 | riesgo 0.6%
+2026-12-17 17:25:48 UTC  Noticias: no pude consultar la SEC para ARM (<HTTPError 403: 'Forbidden'>).
+2026-12-17 17:25:49 UTC  Noticias: no pude consultar la SEC para CRDO (<HTTPError 403: 'Forbidden'>).
+2026-12-17 17:25:50 UTC  Noticias: no pude consultar la SEC para ONTO (<HTTPError 403: 'Forbidden'>).
+2026-12-17 17:25:50 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x10.79, noticias -0.14), MRNA (+22.4 %, vol. x1.73, noticias +0.98), AGLT (+20.3 %, vol. x1.22, noticias +0.00), KMX (+14.2 %, vol. x1.15, noticias +0.60), BMNR (+14.6 %, vol. x0.64, noticias +0.36), CRDO (+12.7 %, vol. x0.59, noticias +0.39), ARM (+11.5 %, vol. x0.95, noticias +0.15), ONTO (+10.2 %, vol. x0.97, noticias +0.00)
