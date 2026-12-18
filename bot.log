@@ -1928,3 +1928,5 @@
 2026-12-18 18:45:21 UTC  Noticias: no pude consultar la SEC para IONQ (<HTTPError 403: 'Forbidden'>).
 2026-12-18 18:45:21 UTC  Escáner: descarto IONQ: noticias negativas (nota -0.35)
 2026-12-18 18:45:21 UTC  Escáner EE. UU. [Sesión EE. UU.]: BB (+5.4 %, vol. x2.92, noticias +1.00), LEGN (+13.0 %, vol. x2.14, noticias +0.00), QNT (+13.7 %, vol. x1.21, noticias +0.00), RGTI (+13.2 %, vol. x0.97, noticias -0.06), ATEN (+8.8 %, vol. x1.39, noticias +0.00), NTSK (+8.9 %, vol. x1.22, noticias +0.00)
+2026-12-18 19:33:31 UTC  Relevo: me apago para que siga la siguiente ejecución (retomará la posición abierta).
+2026-12-18 19:33:32 UTC  Siguiente ejecución en cola.
