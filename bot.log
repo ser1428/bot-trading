@@ -1795,3 +1795,72 @@
 2026-12-18 14:05:37 UTC  15:05 Madrid: BP (maximo_dia) tiene nota 0.64 y ahora se exige 0.68.
 2026-12-18 14:07:55 UTC  Relevo: me apago para que siga la siguiente ejecución.
 2026-12-18 14:07:56 UTC  Siguiente ejecución en cola.
+2026-12-18 14:08:48 UTC  Precarga de Sesión Europa: 14 valores listos en 19 s.
+2026-12-18 14:08:50 UTC  Precarga de Cripto 12:00 UTC: 4 valores listos en 1 s.
+2026-12-18 14:08:50 UTC  Aviso: los precios de Banco Santander llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-18 14:08:50 UTC  Aviso: los precios de BBVA llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-18 14:08:50 UTC  Aviso: los precios de Inditex llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-18 14:08:50 UTC  15:08 Madrid: Inditex (maximo_dia) tiene nota 0.67 y ahora se exige 0.68.
+2026-12-18 14:08:50 UTC  Aviso: los precios de Iberdrola llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-18 14:08:50 UTC  Aviso: los precios de Telefónica llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-18 14:08:50 UTC  Aviso: los precios de Repsol llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-18 14:08:50 UTC  Aviso: los precios de Shell llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-18 14:08:50 UTC  Aviso: los precios de AstraZeneca llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-18 14:08:50 UTC  Aviso: los precios de HSBC llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-18 14:08:50 UTC  Aviso: los precios de BP llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-18 14:08:50 UTC  15:08 Madrid: BP (maximo_dia) tiene nota 0.64 y ahora se exige 0.68.
+2026-12-18 14:08:50 UTC  Aviso: los precios de Unilever llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-18 14:08:50 UTC  Aviso: los precios de SAP llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-18 14:08:50 UTC  Aviso: los precios de Siemens llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-18 14:08:50 UTC  Aviso: los precios de Allianz llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-18 14:08:50 UTC  15:08 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-18 14:10:03 UTC  --- Apertura EE. UU.: rango 15:30-15:35, entradas hasta 16:30, cierre 17:30 (Madrid)
+2026-12-18 14:10:05 UTC  Noticias: no pude consultar la SEC para SPY (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:06 UTC  Noticias: no pude consultar la SEC para QQQ (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:07 UTC  Noticias: no pude consultar la SEC para AAPL (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:07 UTC  Noticias: no pude consultar la SEC para NVDA (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:08 UTC  Noticias: no pude consultar la SEC para TSLA (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:09 UTC  Noticias: no pude consultar la SEC para MSFT (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:10 UTC  Noticias: no pude consultar la SEC para AMZN (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:11 UTC  Noticias: no pude consultar la SEC para META (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:12 UTC  Noticias: no pude consultar la SEC para AMD (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:13 UTC  Noticias: no pude consultar la SEC para GOOGL (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:14 UTC  Noticias: no pude consultar la SEC para AVGO (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:15 UTC  Noticias: no pude consultar la SEC para NFLX (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:16 UTC  Noticias: no pude consultar la SEC para PLTR (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:17 UTC  Noticias: no pude consultar la SEC para MU (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:18 UTC  Noticias: no pude consultar la SEC para INTC (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:19 UTC  Noticias: no pude consultar la SEC para ORCL (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:19 UTC  Noticias: no pude consultar la SEC para UBER (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:21 UTC  Noticias: no pude consultar la SEC para JPM (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:22 UTC  Noticias: no pude consultar la SEC para XOM (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:23 UTC  Noticias: no pude consultar la SEC para LLY (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:24 UTC  Noticias: no pude consultar la SEC para SHOP (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:25 UTC  Noticias: no pude consultar la SEC para GLD (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:26 UTC  Noticias: no pude consultar la SEC para SMH (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:10:26 UTC  Precarga de Apertura EE. UU.: 27 valores listos en 23 s.
+2026-12-18 14:10:26 UTC  --- Sesión EE. UU.: rango 15:30-15:45, entradas hasta 21:30, cierre 21:55 (Madrid)
+2026-12-18 14:10:27 UTC  Precarga de Sesión EE. UU.: 23 valores listos en 0 s.
+2026-12-18 14:10:27 UTC  15:10 Madrid: Inditex (maximo_dia) tiene nota 0.67 y ahora se exige 0.68.
+2026-12-18 14:13:44 UTC  15:13 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-18 14:15:07 UTC  15:15 Madrid: BP (maximo_dia) tiene nota 0.63 y ahora se exige 0.68.
+2026-12-18 14:15:07 UTC  15:15 Madrid: Allianz (rebote_vwap) tiene nota 0.51 y ahora se exige 0.68.
+2026-12-18 14:18:54 UTC  15:18 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-18 14:24:04 UTC  15:24 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-18 14:25:48 UTC  15:25 Madrid: BBVA (rebote_vwap) tiene nota 0.51 y ahora se exige 0.68.
+2026-12-18 14:25:48 UTC  15:25 Madrid: Allianz (rebote_vwap) tiene nota 0.59 y ahora se exige 0.68.
+2026-12-18 14:29:14 UTC  15:29 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-18 14:30:16 UTC  15:30 Madrid: BBVA (rebote_vwap) tiene nota 0.51 y ahora se exige 0.68.
+2026-12-18 14:30:17 UTC  15:30 Madrid: Allianz (rebote_vwap) tiene nota 0.59 y ahora se exige 0.68.
+2026-12-18 14:34:25 UTC  15:34 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-18 14:35:07 UTC  Noticias: no pude consultar la SEC para IRDM (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:35:08 UTC  Noticias: no pude consultar la SEC para NTSK (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:35:08 UTC  Noticias: no pude consultar la SEC para RBRK (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:35:09 UTC  Noticias: no pude consultar la SEC para RDDT (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:35:10 UTC  Noticias: no pude consultar la SEC para DRI (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:35:11 UTC  Noticias: no pude consultar la SEC para QNT (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:35:12 UTC  Noticias: no pude consultar la SEC para PANW (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:35:12 UTC  Noticias: no pude consultar la SEC para SNDK (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:35:12 UTC  Escáner EE. UU. [Apertura EE. UU.]: IRDM (+0.0 %, vol. x11.59, noticias +0.00), SNDK (-5.8 %, vol. x0.15, noticias +1.00), RDDT (+6.6 %, vol. x0.19, noticias +0.48), PANW (+5.8 %, vol. x0.18, noticias +0.50), DRI (+5.4 %, vol. x0.38, noticias +0.35), RBRK (+8.1 %, vol. x0.09, noticias +0.18), NTSK (+8.3 %, vol. x0.22, noticias +0.00), QNT (+6.4 %, vol. x0.11, noticias +0.04)
+2026-12-18 14:35:17 UTC  Aviso: los precios de Iridium Communications Inc llegan con 2496 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-18 14:38:05 UTC  15:38 Madrid: Bitcoin (ruptura_apertura) tiene nota 0.31 y ahora se exige 0.53.
