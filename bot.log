@@ -1924,3 +1924,7 @@
 2026-12-18 16:45:19 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.59, noticias +0.00), BB (+13.4 %, vol. x2.19, noticias +1.00), LEGN (+13.1 %, vol. x1.11, noticias +0.00), DRI (+7.1 %, vol. x1.16, noticias +0.43), NTSK (+10.2 %, vol. x0.92, noticias +0.00), QNT (+10.5 %, vol. x0.86, noticias +0.00), ATEN (+8.9 %, vol. x1.04, noticias +0.00), RGTI (+10.5 %, vol. x0.71, noticias -0.06)
 2026-12-18 17:45:21 UTC  Escáner: descarto CCL: presenta resultados 18-12 y aún no se conocen
 2026-12-18 17:45:21 UTC  Escáner EE. UU. [Sesión EE. UU.]: BB (+10.0 %, vol. x2.53, noticias +1.00), LEGN (+13.2 %, vol. x1.85, noticias +0.00), QNT (+13.6 %, vol. x1.03, noticias +0.00), DRI (+6.7 %, vol. x1.37, noticias +0.43), RGTI (+12.8 %, vol. x0.85, noticias -0.06), ATEN (+8.9 %, vol. x1.24, noticias +0.00), NTSK (+8.5 %, vol. x1.1, noticias +0.00)
+2026-12-18 18:45:21 UTC  Escáner: descarto CCL: presenta resultados 18-12 y aún no se conocen
+2026-12-18 18:45:21 UTC  Noticias: no pude consultar la SEC para IONQ (<HTTPError 403: 'Forbidden'>).
+2026-12-18 18:45:21 UTC  Escáner: descarto IONQ: noticias negativas (nota -0.35)
+2026-12-18 18:45:21 UTC  Escáner EE. UU. [Sesión EE. UU.]: BB (+5.4 %, vol. x2.92, noticias +1.00), LEGN (+13.0 %, vol. x2.14, noticias +0.00), QNT (+13.7 %, vol. x1.21, noticias +0.00), RGTI (+13.2 %, vol. x0.97, noticias -0.06), ATEN (+8.8 %, vol. x1.39, noticias +0.00), NTSK (+8.9 %, vol. x1.22, noticias +0.00)
