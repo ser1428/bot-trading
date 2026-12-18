@@ -1971,3 +1971,9 @@
 2026-12-18 19:50:03 UTC  --- Fin de Cripto 16:00 UTC. Operaciones: 0. Saldo 985.00€
 2026-12-18 20:05:09 UTC  Escáner EE. UU. [Cierre EE. UU.]: BB (+8.3 %, vol. x3.34, noticias +1.00), CCL (+7.7 %, vol. x1.83, noticias +0.65), LEGN (+7.2 %, vol. x2.91, noticias +0.00), QNT (+14.1 %, vol. x1.35, noticias +0.00), RGTI (+13.5 %, vol. x1.13, noticias -0.05), SSNC (+6.6 %, vol. x2.38, noticias +0.00), ATEN (+9.1 %, vol. x1.67, noticias +0.00), NTSK (+8.8 %, vol. x1.36, noticias +0.00)
 2026-12-18 20:25:20 UTC  VENTA Apple (tiempo) a 337.0189  resultado -2.83€  saldo 981.25€
+2026-12-18 20:25:26 UTC    BlackBerry Limited: Noticias +1.00: titulares +0.99 (11 con tono): «Stock Market Today: Dow Jumps 600 Points As Cisco Hits All-Time High; Carnival Surges(Live»; resultados 17-12: sorpresa +92.8 % sobre lo esperado → nota de la señal 0.73 → 1.00
+2026-12-18 20:25:26 UTC    BlackBerry Limited: Time Machine (59 días, 5000 simulaciones): objetivo antes 0 % · stop antes 0 % · ninguno 100 % · media +0.04 % antes de costes
+2026-12-18 20:25:26 UTC  COMPRA BlackBerry Limited [Sesión EE. UU.] 490.62€ a 12.9489 | stop 12.6289 | objetivo 13.5888 | nota 1.00 | riesgo 1.4%
+2026-12-18 20:55:04 UTC  --- Fin de Cierre EE. UU.. Operaciones: 0. Saldo 974.85€
+2026-12-18 20:55:05 UTC  --- Fin de Sesión EE. UU.. Operaciones: 2. Saldo 974.85€
+2026-12-18 20:55:05 UTC  VENTA BlackBerry Limited (cierre_sesion) a 12.7561  resultado -9.31€  saldo 971.94€
