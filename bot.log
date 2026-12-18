@@ -1878,3 +1878,31 @@
 2026-12-18 14:45:09 UTC  Noticias: no pude consultar la SEC para KMX (<HTTPError 403: 'Forbidden'>).
 2026-12-18 14:45:09 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.59, noticias +0.00), BB (+13.8 %, vol. x0.62, noticias +0.80), KMX (+6.8 %, vol. x0.25, noticias +0.92), AXTI (+8.2 %, vol. x0.27, noticias +0.33), RBRK (+9.3 %, vol. x0.19, noticias +0.18), NTSK (+9.6 %, vol. x0.34, noticias +0.00), RGTI (+7.1 %, vol. x0.19, noticias +0.07), QNT (+7.1 %, vol. x0.19, noticias +0.04)
 2026-12-18 14:46:41 UTC  VENTA Ethereum (objetivo) a 1383.5379  resultado +2.46€  saldo 987.89€
+2026-12-18 14:46:46 UTC  15:46 Madrid: Iberdrola (ruptura_30m) tiene nota 0.56 y ahora se exige 0.68.
+2026-12-18 14:46:46 UTC  15:46 Madrid: sin señal (79 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-18 14:47:54 UTC  15:47 Madrid: Siemens (rebote_vwap) tiene nota 0.56 y ahora se exige 0.68.
+2026-12-18 14:50:14 UTC  15:50 Madrid: Banco Santander (rebote_vwap) tiene nota 0.64 y ahora se exige 0.68.
+2026-12-18 14:50:14 UTC  15:50 Madrid: BBVA (rebote_vwap) tiene nota 0.59 y ahora se exige 0.68.
+2026-12-18 14:50:14 UTC  15:50 Madrid: Iberdrola (ruptura_30m) tiene nota 0.56 y ahora se exige 0.68.
+2026-12-18 14:50:14 UTC  15:50 Madrid: BP (rebote_vwap) tiene nota 0.67 y ahora se exige 0.68.
+2026-12-18 14:50:14 UTC  15:50 Madrid: Siemens (rebote_vwap) tiene nota 0.56 y ahora se exige 0.68.
+2026-12-18 14:51:45 UTC  15:51 Madrid: sin señal (79 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-18 14:55:08 UTC  15:55 Madrid: BBVA (rebote_vwap) tiene nota 0.59 y ahora se exige 0.68.
+2026-12-18 14:55:08 UTC  15:55 Madrid: Telefónica (rebote_vwap) tiene nota 0.53 y ahora se exige 0.68.
+2026-12-18 14:55:09 UTC  15:55 Madrid: Siemens (rebote_vwap) tiene nota 0.56 y ahora se exige 0.68.
+2026-12-18 14:57:01 UTC  15:57 Madrid: sin señal (79 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-18 15:00:28 UTC  16:00 Madrid: Banco Santander (ruptura_30m) tiene nota 0.56 y ahora se exige 0.68.
+2026-12-18 15:00:28 UTC  16:00 Madrid: BBVA (rebote_vwap) tiene nota 0.59 y ahora se exige 0.68.
+2026-12-18 15:00:29 UTC  16:00 Madrid: Telefónica (rebote_vwap) tiene nota 0.55 y ahora se exige 0.68.
+2026-12-18 15:00:29 UTC  16:00 Madrid: Shell (rebote_vwap) tiene nota 0.57 y ahora se exige 0.68.
+2026-12-18 15:00:29 UTC  16:00 Madrid: HSBC (rebote_vwap) tiene nota 0.60 y ahora se exige 0.68.
+2026-12-18 15:00:30 UTC  16:00 Madrid: BP (rebote_vwap) tiene nota 0.57 y ahora se exige 0.68.
+2026-12-18 15:00:30 UTC  16:00 Madrid: SAP (rebote_vwap) tiene nota 0.68 y ahora se exige 0.68.
+2026-12-18 15:00:30 UTC  16:00 Madrid: Siemens (rebote_vwap) tiene nota 0.65 y ahora se exige 0.68.
+2026-12-18 15:00:31 UTC  16:00 Madrid: Allianz (rebote_vwap) tiene nota 0.67 y ahora se exige 0.68.
+2026-12-18 15:00:31 UTC  16:00 Madrid: Allianz: las buenas noticias suben la señal de 0.67 a 0.68. Noticias +0.05: titulares +0.05 (1 con tono): «Zurich's Partnership With Sixth Street Expands Reinsurance Capacity. ZURVY's Sixth Street »
+2026-12-18 15:00:31 UTC    Allianz: Noticias +0.05: titulares +0.05 (1 con tono): «Zurich's Partnership With Sixth Street Expands Reinsurance Capacity. ZURVY's Sixth Street » → nota de la señal 0.67 → 0.68
+2026-12-18 15:00:31 UTC    Allianz: Time Machine (59 días, 5000 simulaciones): objetivo antes 0 % · stop antes 0 % · ninguno 100 % · media -0.08 % antes de costes
+2026-12-18 15:00:31 UTC  COMPRA Allianz [Sesión Europa] 968.13€ a 459.8298 | stop 454.3118 | objetivo 470.8657 | nota 0.68 | riesgo 1.8%
+2026-12-18 15:10:07 UTC  --- Cierre Europa: rango 16:30-16:35, entradas hasta 17:05, cierre 17:25 (Madrid)
+2026-12-18 15:10:10 UTC  Precarga de Cierre Europa: 18 valores listos en 2 s.
