@@ -1906,3 +1906,9 @@
 2026-12-18 15:00:31 UTC  COMPRA Allianz [Sesión Europa] 968.13€ a 459.8298 | stop 454.3118 | objetivo 470.8657 | nota 0.68 | riesgo 1.8%
 2026-12-18 15:10:07 UTC  --- Cierre Europa: rango 16:30-16:35, entradas hasta 17:05, cierre 17:25 (Madrid)
 2026-12-18 15:10:10 UTC  Precarga de Cierre Europa: 18 valores listos en 2 s.
+2026-12-18 15:40:09 UTC  --- Cripto 16:00 UTC: rango 17:00-17:15, entradas hasta 19:00, cierre 20:50 (Madrid)
+2026-12-18 15:40:09 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 0 s.
+2026-12-18 15:45:16 UTC  Noticias: no pude consultar la SEC para CCL (<HTTPError 403: 'Forbidden'>).
+2026-12-18 15:45:16 UTC  Escáner: descarto CCL: presenta resultados 18-12 y aún no se conocen
+2026-12-18 15:45:17 UTC  Noticias: no pude consultar la SEC para ATEN (<HTTPError 403: 'Forbidden'>).
+2026-12-18 15:45:17 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.59, noticias +0.00), BB (+13.7 %, vol. x1.79, noticias +0.99), SNDK (-9.6 %, vol. x0.52, noticias +1.00), QNT (+11.6 %, vol. x0.7, noticias +0.00), RGTI (+10.5 %, vol. x0.56, noticias +0.07), NTSK (+9.2 %, vol. x0.67, noticias +0.00), ATEN (+8.9 %, vol. x0.58, noticias +0.00)
