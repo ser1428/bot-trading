@@ -1864,3 +1864,17 @@
 2026-12-18 14:35:12 UTC  Escáner EE. UU. [Apertura EE. UU.]: IRDM (+0.0 %, vol. x11.59, noticias +0.00), SNDK (-5.8 %, vol. x0.15, noticias +1.00), RDDT (+6.6 %, vol. x0.19, noticias +0.48), PANW (+5.8 %, vol. x0.18, noticias +0.50), DRI (+5.4 %, vol. x0.38, noticias +0.35), RBRK (+8.1 %, vol. x0.09, noticias +0.18), NTSK (+8.3 %, vol. x0.22, noticias +0.00), QNT (+6.4 %, vol. x0.11, noticias +0.04)
 2026-12-18 14:35:17 UTC  Aviso: los precios de Iridium Communications Inc llegan con 2496 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
 2026-12-18 14:38:05 UTC  15:38 Madrid: Bitcoin (ruptura_apertura) tiene nota 0.31 y ahora se exige 0.53.
+2026-12-18 14:39:36 UTC  15:39 Madrid: sin señal (48 valores revisados en Apertura EE. UU., Sesión Europa).
+2026-12-18 14:40:20 UTC  15:40 Madrid: Banco Santander (rebote_vwap) tiene nota 0.52 y ahora se exige 0.68.
+2026-12-18 14:40:22 UTC  15:40 Madrid: SAP (rebote_vwap) tiene nota 0.51 y ahora se exige 0.68.
+2026-12-18 14:41:29 UTC  15:41 Madrid: Bitcoin (ruptura_apertura) tiene nota 0.42 y ahora se exige 0.53.
+2026-12-18 14:44:05 UTC  15:44 Madrid: Solana (ruptura_apertura) tiene nota 0.44 y ahora se exige 0.53.
+2026-12-18 14:44:05 UTC  15:44 Madrid: XRP (ruptura_apertura) tiene nota 0.48 y ahora se exige 0.53.
+2026-12-18 14:44:05 UTC    Ethereum: Time Machine (60 días, 5000 simulaciones): objetivo antes 13 % · stop antes 54 % · ninguno 33 % · media -0.16 % antes de costes
+2026-12-18 14:44:05 UTC  COMPRA Ethereum [Apertura EE. UU.] 147.81€ a 1354.1367 | stop 1340.5954 | objetivo 1381.2195 | nota 0.58 | riesgo 0.2%
+2026-12-18 14:45:07 UTC  Noticias: no pude consultar la SEC para BB (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:45:08 UTC  Noticias: no pude consultar la SEC para AXTI (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:45:09 UTC  Noticias: no pude consultar la SEC para RGTI (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:45:09 UTC  Noticias: no pude consultar la SEC para KMX (<HTTPError 403: 'Forbidden'>).
+2026-12-18 14:45:09 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.59, noticias +0.00), BB (+13.8 %, vol. x0.62, noticias +0.80), KMX (+6.8 %, vol. x0.25, noticias +0.92), AXTI (+8.2 %, vol. x0.27, noticias +0.33), RBRK (+9.3 %, vol. x0.19, noticias +0.18), NTSK (+9.6 %, vol. x0.34, noticias +0.00), RGTI (+7.1 %, vol. x0.19, noticias +0.07), QNT (+7.1 %, vol. x0.19, noticias +0.04)
+2026-12-18 14:46:41 UTC  VENTA Ethereum (objetivo) a 1383.5379  resultado +2.46€  saldo 987.89€

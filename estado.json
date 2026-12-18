@@ -1,6 +1,6 @@
 {
-  "saldo_simulacion": 985.4306,
-  "racha_perdidas": 2,
+  "saldo_simulacion": 987.8928,
+  "racha_perdidas": 0,
   "posicion": null,
   "parado": false,
   "ventanas": {
@@ -12,7 +12,7 @@
     },
     "eeuu_apertura": {
       "dia": "2026-12-18",
-      "ops": 0,
+      "ops": 1,
       "anunciada": true,
       "terminada": false
     },
@@ -82,7 +82,7 @@
     "saldo_inicio": 985.4306,
     "ops_grupo": {
       "US": 0,
-      "CRIPTO": 0,
+      "CRIPTO": 1,
       "EUROPA": 0
     }
   }
