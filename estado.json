@@ -1,33 +1,7 @@
 {
-  "saldo_simulacion": 987.8928,
-  "racha_perdidas": 0,
-  "posicion": {
-    "simbolo": "ALV.DE",
-    "nombre": "Allianz",
-    "region": "DE",
-    "ventana": "europa_sesion",
-    "hora_entrada": "2026-12-18T15:00:31.363702+00:00",
-    "precio_entrada": 459.82980610656733,
-    "importe_eur": 968.13,
-    "comision_entrada": 3.0,
-    "stop": 454.31184843328856,
-    "objetivo": 470.86572145312493,
-    "puntuacion": 0.68,
-    "riesgo_pct": 1.78,
-    "analisis": {
-      "tipo": "rebote_vwap",
-      "tecnica": 0.97,
-      "mercado": 0.5,
-      "noticias": "Noticias +0.05: titulares +0.05 (1 con tono): «Zurich's Partnership With Sixth Street Expands Reinsurance Capacity. ZURVY's Sixth Street » → nota de la señal 0.67 → 0.68",
-      "nota_tecnica": 0.665,
-      "nota_noticias": 0.055,
-      "tm_objetivo_pct": 0.0,
-      "tm_stop_pct": 0.1,
-      "tm_ninguno_pct": 99.9,
-      "tm_media_pct": -0.079,
-      "tm_dias": 59
-    }
-  },
+  "saldo_simulacion": 984.0817,
+  "racha_perdidas": 1,
+  "posicion": null,
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -46,7 +20,7 @@
       "dia": "2026-12-18",
       "ops": 0,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "eeuu_cierre": {
       "dia": "2026-12-18",
@@ -94,7 +68,7 @@
       "dia": "2026-12-18",
       "ops": 1,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "eeuu_sesion": {
       "dia": "2026-12-18",
