@@ -1916,3 +1916,9 @@
 2026-12-18 16:25:05 UTC  --- Fin de Cierre Europa. Operaciones: 0. Saldo 990.57€
 2026-12-18 16:25:05 UTC  --- Fin de Sesión Europa. Operaciones: 1. Saldo 990.57€
 2026-12-18 16:25:06 UTC  VENTA Allianz (cierre_sesion) a 460.8695  resultado -3.81€  saldo 984.08€
+2026-12-18 16:25:13 UTC    Apple: Noticias +0.98: titulares +0.98 (12 con tono): «MU Q1 Earnings: Buybacks, GARP Appeal, & Apple Deal. Despite the recent AI volatility, Mic» → nota de la señal 0.75 → 1.00
+2026-12-18 16:25:13 UTC    Apple: Time Machine (60 días, 5000 simulaciones): objetivo antes 1 % · stop antes 28 % · ninguno 71 % · media -0.09 % antes de costes
+2026-12-18 16:25:13 UTC  COMPRA Apple [Sesión EE. UU.] 492.04€ a 337.5912 | stop 334.8061 | objetivo 343.1616 | nota 1.00 | riesgo 0.6%
+2026-12-18 16:30:06 UTC  --- Fin de Apertura EE. UU.. Operaciones: 1. Saldo 984.58€
+2026-12-18 16:45:17 UTC  Noticias: no pude consultar la SEC para LEGN (<HTTPError 403: 'Forbidden'>).
+2026-12-18 16:45:19 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.59, noticias +0.00), BB (+13.4 %, vol. x2.19, noticias +1.00), LEGN (+13.1 %, vol. x1.11, noticias +0.00), DRI (+7.1 %, vol. x1.16, noticias +0.43), NTSK (+10.2 %, vol. x0.92, noticias +0.00), QNT (+10.5 %, vol. x0.86, noticias +0.00), ATEN (+8.9 %, vol. x1.04, noticias +0.00), RGTI (+10.5 %, vol. x0.71, noticias -0.06)

@@ -1,7 +1,33 @@
 {
   "saldo_simulacion": 984.0817,
   "racha_perdidas": 1,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "AAPL",
+    "nombre": "Apple",
+    "region": "US",
+    "ventana": "eeuu_sesion",
+    "hora_entrada": "2026-12-18T16:25:13.270245+00:00",
+    "precio_entrada": 337.5912372314453,
+    "importe_eur": 492.04,
+    "comision_entrada": 1.0,
+    "stop": 334.8060703315054,
+    "objetivo": 343.16157103132514,
+    "puntuacion": 1.0,
+    "riesgo_pct": 0.62,
+    "analisis": {
+      "tipo": "maximo_dia",
+      "tecnica": 0.9,
+      "mercado": 1.0,
+      "noticias": "Noticias +0.98: titulares +0.98 (12 con tono): «MU Q1 Earnings: Buybacks, GARP Appeal, & Apple Deal. Despite the recent AI volatility, Mic» → nota de la señal 0.75 → 1.00",
+      "nota_tecnica": 0.751,
+      "nota_noticias": 0.975,
+      "tm_objetivo_pct": 1.4,
+      "tm_stop_pct": 27.8,
+      "tm_ninguno_pct": 70.8,
+      "tm_media_pct": -0.088,
+      "tm_dias": 60
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -14,7 +40,7 @@
       "dia": "2026-12-18",
       "ops": 1,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "europa_cierre": {
       "dia": "2026-12-18",
@@ -72,7 +98,7 @@
     },
     "eeuu_sesion": {
       "dia": "2026-12-18",
-      "ops": 0,
+      "ops": 1,
       "anunciada": true,
       "terminada": false
     }
@@ -81,7 +107,7 @@
     "fecha": "2026-12-18",
     "saldo_inicio": 985.4306,
     "ops_grupo": {
-      "US": 0,
+      "US": 1,
       "CRIPTO": 1,
       "EUROPA": 1
     }
