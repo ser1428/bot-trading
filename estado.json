@@ -61,7 +61,7 @@
     "cripto_20": {
       "dia": "2026-12-19",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "europa_sesion": {
