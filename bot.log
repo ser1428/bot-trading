@@ -1997,3 +1997,7 @@
 2026-12-19 00:15:12 UTC  01:15 Madrid: sin señal (4 valores revisados en Cripto 00:00 UTC).
 2026-12-19 00:18:29 UTC  Sin datos de BTC/EUR: RequestTimeout('bitvavo GET https://api.bitvavo.com/v2/BTC-EUR/candles?interval=1m&limit=1000')
 2026-12-19 00:20:26 UTC  01:20 Madrid: sin señal (4 valores revisados en Cripto 00:00 UTC).
+2026-12-19 00:25:39 UTC  01:25 Madrid: sin señal (4 valores revisados en Cripto 00:00 UTC).
+2026-12-19 00:30:50 UTC  01:30 Madrid: sin señal (4 valores revisados en Cripto 00:00 UTC).
+2026-12-19 00:35:18 UTC    Bitcoin: Time Machine (59 días, 5000 simulaciones): objetivo antes 8 % · stop antes 50 % · ninguno 43 % · media -0.19 % antes de costes
+2026-12-19 00:35:18 UTC  COMPRA Bitcoin [Cripto 00:00 UTC] 145.79€ a 43355.6670 | stop 42922.1103 | objetivo 44222.7803 | nota 0.74 | riesgo 0.2%
