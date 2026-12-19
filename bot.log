@@ -2038,3 +2038,7 @@
 2026-12-19 06:24:45 UTC  Relevo: me apago para que siga la siguiente ejecución (retomará la posición abierta).
 2026-12-19 06:24:46 UTC  Siguiente ejecución en cola.
 2026-12-19 06:25:25 UTC  Precarga de Cripto 04:00 UTC: 4 valores listos en 2 s.
+2026-12-19 07:40:07 UTC  --- Cripto 08:00 UTC: rango 09:00-09:15, entradas hasta 11:00, cierre 12:50 (Madrid)
+2026-12-19 07:40:07 UTC  Precarga de Cripto 08:00 UTC: 4 valores listos en 0 s.
+2026-12-19 07:50:05 UTC  --- Fin de Cripto 04:00 UTC. Operaciones: 1. Saldo 972.70€
+2026-12-19 07:50:05 UTC  VENTA Solana (cierre_sesion) a 56.4837  resultado -0.49€  saldo 971.90€
