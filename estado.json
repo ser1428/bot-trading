@@ -60,7 +60,7 @@
     "cripto_04": {
       "dia": "2026-12-19",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "cripto_08": {
