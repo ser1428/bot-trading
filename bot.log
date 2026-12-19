@@ -2012,3 +2012,6 @@
 2026-12-19 03:40:04 UTC  Precarga de Cripto 04:00 UTC: 4 valores listos en 0 s.
 2026-12-19 03:50:06 UTC  --- Fin de Cripto 00:00 UTC. Operaciones: 2. Saldo 973.19€
 2026-12-19 03:50:06 UTC  VENTA Bitcoin (cierre_sesion) a 43885.0465  resultado -1.71€  saldo 972.38€
+2026-12-19 04:15:18 UTC  Sin datos de BTC/EUR: RequestTimeout('bitvavo GET https://api.bitvavo.com/v2/BTC-EUR/candles?interval=1m&limit=1000')
+2026-12-19 04:15:20 UTC  05:15 Madrid: sin señal (3 valores revisados en Cripto 04:00 UTC).
+2026-12-19 04:15:30 UTC  05:15 Madrid: Bitcoin (ruptura_30m) tiene nota 0.64 y ahora se exige 0.74.
