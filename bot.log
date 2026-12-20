@@ -2209,3 +2209,7 @@
 2026-12-20 09:33:16 UTC  Relevo: me apago para que siga la siguiente ejecución (retomará la posición abierta).
 2026-12-20 09:33:17 UTC  Siguiente ejecución en cola.
 2026-12-20 09:33:55 UTC  Precarga de Cripto 08:00 UTC: 4 valores listos en 2 s.
+2026-12-20 11:40:03 UTC  --- Cripto 12:00 UTC: rango 13:00-13:15, entradas hasta 15:00, cierre 16:50 (Madrid)
+2026-12-20 11:40:03 UTC  Precarga de Cripto 12:00 UTC: 4 valores listos en 0 s.
+2026-12-20 11:50:03 UTC  --- Fin de Cripto 08:00 UTC. Operaciones: 1. Saldo 967.54€
+2026-12-20 11:50:03 UTC  VENTA Bitcoin (cierre_sesion) a 43607.1855  resultado -1.23€  saldo 966.74€

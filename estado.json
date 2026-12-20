@@ -1,30 +1,7 @@
 {
-  "saldo_simulacion": 967.9762,
-  "racha_perdidas": 4,
-  "posicion": {
-    "simbolo": "BTC/EUR",
-    "nombre": "Bitcoin",
-    "region": "CRIPTO",
-    "ventana": "cripto_08",
-    "hora_entrada": "2026-12-20T08:15:02.885861+00:00",
-    "precio_entrada": 43759.869,
-    "importe_eur": 145.2,
-    "comision_entrada": 0.363,
-    "stop": 43322.27031,
-    "objetivo": 44635.06638,
-    "puntuacion": 0.74,
-    "riesgo_pct": 0.23,
-    "analisis": {
-      "tipo": "rebote_vwap",
-      "tecnica": 0.89,
-      "mercado": 1.0,
-      "tm_objetivo_pct": 9.5,
-      "tm_stop_pct": 39.0,
-      "tm_ninguno_pct": 51.5,
-      "tm_media_pct": -0.004,
-      "tm_dias": 59
-    }
-  },
+  "saldo_simulacion": 966.7448,
+  "racha_perdidas": 5,
+  "posicion": null,
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -67,12 +44,12 @@
       "dia": "2026-12-20",
       "ops": 1,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "cripto_12": {
       "dia": "2026-12-20",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "cripto_16": {
