@@ -1,6 +1,6 @@
 {
-  "saldo_simulacion": 968.8727,
-  "racha_perdidas": 0,
+  "saldo_simulacion": 965.9338,
+  "racha_perdidas": 1,
   "posicion": null,
   "parado": false,
   "ventanas": {
@@ -48,7 +48,7 @@
     },
     "cripto_12": {
       "dia": "2026-12-20",
-      "ops": 1,
+      "ops": 2,
       "anunciada": true,
       "terminada": false
     },
@@ -82,7 +82,7 @@
     "saldo_inicio": 971.2884187939509,
     "ops_grupo": {
       "US": 0,
-      "CRIPTO": 3,
+      "CRIPTO": 4,
       "EUROPA": 0
     }
   }
