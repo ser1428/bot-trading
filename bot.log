@@ -2264,3 +2264,9 @@
 2026-12-20 19:40:03 UTC  --- Cripto 20:00 UTC: rango 21:00-21:15, entradas hasta 23:00, cierre 00:50 (Madrid)
 2026-12-20 19:40:03 UTC  Precarga de Cripto 20:00 UTC: 4 valores listos en 0 s.
 2026-12-20 19:50:03 UTC  --- Fin de Cripto 16:00 UTC. Operaciones: 0. Saldo 965.93€
+2026-12-20 20:15:15 UTC  Sin datos de BTC/EUR: RequestTimeout('bitvavo GET https://api.bitvavo.com/v2/BTC-EUR/candles?interval=1m&limit=1000')
+2026-12-20 20:15:17 UTC  21:15 Madrid: Solana (ruptura_30m) tiene nota 0.61 y ahora se exige 0.75.
+2026-12-20 20:15:17 UTC  21:15 Madrid: sin señal (3 valores revisados en Cripto 20:00 UTC).
+2026-12-20 20:20:19 UTC  21:20 Madrid: sin señal (4 valores revisados en Cripto 20:00 UTC).
+2026-12-20 20:24:47 UTC  Relevo: me apago para que siga la siguiente ejecución.
+2026-12-20 20:24:48 UTC  Siguiente ejecución en cola.
