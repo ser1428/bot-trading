@@ -2609,3 +2609,23 @@
 2026-12-21 14:10:29 UTC  --- Sesión EE. UU.: rango 15:30-15:45, entradas hasta 21:30, cierre 21:55 (Madrid)
 2026-12-21 14:10:29 UTC  Precarga de Sesión EE. UU.: 23 valores listos en 0 s.
 2026-12-21 14:12:04 UTC  15:12 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-21 14:15:12 UTC  15:15 Madrid: SAP (maximo_dia) tiene nota 0.61 y ahora se exige 0.68.
+2026-12-21 14:17:17 UTC  15:17 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-21 14:20:03 UTC  15:20 Madrid: SAP (maximo_dia) tiene nota 0.61 y ahora se exige 0.68.
+2026-12-21 14:20:24 UTC  15:20 Madrid: BBVA (rebote_vwap) tiene nota 0.54 y ahora se exige 0.68.
+2026-12-21 14:22:29 UTC  15:22 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-21 14:25:14 UTC  15:25 Madrid: BBVA (rebote_vwap) tiene nota 0.54 y ahora se exige 0.68.
+2026-12-21 14:27:39 UTC  15:27 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-21 14:32:50 UTC  15:32 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-21 14:35:07 UTC  Noticias: no pude consultar la SEC para IRDM (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:35:08 UTC  Noticias: no pude consultar la SEC para ASTS (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:35:08 UTC  Noticias: no pude consultar la SEC para XE (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:35:09 UTC  Noticias: no pude consultar la SEC para AGLT (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:35:10 UTC  Noticias: no pude consultar la SEC para XPEV (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:35:10 UTC  Noticias: no pude consultar la SEC para OKLO (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:35:11 UTC  Noticias: no pude consultar la SEC para KRMN (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:35:12 UTC  Noticias: no pude consultar la SEC para TWST (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:35:12 UTC  Escáner EE. UU. [Apertura EE. UU.]: IRDM (+0.0 %, vol. x11.65, noticias +0.00), ASTS (+23.4 %, vol. x0.53, noticias +0.00), XE (+14.4 %, vol. x0.73, noticias +0.00), OKLO (+8.8 %, vol. x0.25, noticias +0.41), AGLT (+12.2 %, vol. x0.29, noticias +0.00), XPEV (+8.7 %, vol. x0.35, noticias +0.00), KRMN (+8.4 %, vol. x0.05, noticias +0.00), TWST (+7.8 %, vol. x0.17, noticias +0.00)
+2026-12-21 14:35:27 UTC  Aviso: los precios de Iridium Communications Inc llegan con 6816 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-21 14:35:27 UTC  15:35 Madrid: Banco Santander (rebote_vwap) tiene nota 0.50 y ahora se exige 0.68.
+2026-12-21 14:38:04 UTC  15:38 Madrid: sin señal (44 valores revisados en Apertura EE. UU., Sesión Europa).
