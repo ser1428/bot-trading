@@ -2650,3 +2650,21 @@
 2026-12-21 15:10:11 UTC  Precarga de Cierre Europa: 18 valores listos en 3 s.
 2026-12-21 15:10:23 UTC  16:10 Madrid: Telefónica (rebote_vwap) tiene nota 0.60 y ahora se exige 0.68.
 2026-12-21 15:10:24 UTC  16:10 Madrid: Allianz (rebote_vwap) tiene nota 0.56 y ahora se exige 0.68.
+2026-12-21 15:14:57 UTC  16:14 Madrid: sin señal (74 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-21 15:20:17 UTC  16:20 Madrid: Telefónica (rebote_vwap) tiene nota 0.54 y ahora se exige 0.68.
+2026-12-21 15:20:17 UTC  16:20 Madrid: sin señal (74 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-21 15:20:39 UTC  16:20 Madrid: Repsol (rebote_vwap) tiene nota 0.46 y ahora se exige 0.68.
+2026-12-21 15:25:12 UTC  16:25 Madrid: Telefónica (rebote_vwap) tiene nota 0.54 y ahora se exige 0.68.
+2026-12-21 15:25:12 UTC  16:25 Madrid: BP (maximo_dia) tiene nota 0.67 y ahora se exige 0.68.
+2026-12-21 15:25:35 UTC  16:25 Madrid: sin señal (74 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-21 15:30:06 UTC  16:30 Madrid: SAP (rebote_vwap) tiene nota 0.53 y ahora se exige 0.68.
+2026-12-21 15:30:28 UTC  16:30 Madrid: Repsol (rebote_vwap) tiene nota 0.61 y ahora se exige 0.68.
+2026-12-21 15:30:51 UTC  16:30 Madrid: sin señal (44 valores revisados en Sesión Europa, Sesión EE. UU.).
+2026-12-21 15:35:17 UTC  16:35 Madrid: Repsol (ruptura_30m) tiene nota 0.54 y ahora se exige 0.68.
+2026-12-21 15:35:17 UTC  16:35 Madrid: S&P 500 (SPY) (rebote_vwap) tiene nota 0.60 y ahora se exige 0.62.
+2026-12-21 15:35:17 UTC  16:35 Madrid: S&P 500 (SPY): las buenas noticias suben la señal de 0.60 a 0.89. Noticias +0.95: titulares +0.95 (5 con tono): «Stock Market Today: Trump Demands Rate Cuts, but Fed Isn’t In the Mood. Futures are climbi»
+2026-12-21 15:35:19 UTC    Nvidia: Noticias +0.88: titulares +0.88 (9 con tono): «Six catalysts contributing to Nvidia's latest stock rally. Nvidia stock (NVDA) is on the m» → nota de la señal 0.71 → 0.97
+2026-12-21 15:35:19 UTC    Nvidia: Time Machine (60 días, 5000 simulaciones): objetivo antes 5 % · stop antes 34 % · ninguno 60 % · media -0.14 % antes de costes
+2026-12-21 15:35:19 UTC  COMPRA Nvidia [Sesión EE. UU.] 482.21€ a 143.4229 | stop 141.1041 | objetivo 148.0605 | nota 0.97 | riesgo 1.0%
+2026-12-21 15:40:03 UTC  --- Cripto 16:00 UTC: rango 17:00-17:15, entradas hasta 19:00, cierre 20:50 (Madrid)
+2026-12-21 15:40:03 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 0 s.
