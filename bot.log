@@ -2715,3 +2715,14 @@
 2026-12-21 18:08:42 UTC  Escáner EE. UU. [Sesión EE. UU.]: ASTS (+13.7 %, vol. x2.35, noticias +0.96), XE (+6.9 %, vol. x2.32, noticias +0.41), AGLT (+11.9 %, vol. x1.59, noticias +0.00), RIVN (+8.4 %, vol. x0.87, noticias +0.41), RBLX (+9.3 %, vol. x0.87, noticias +0.24), HSAI (+9.7 %, vol. x1.25, noticias +0.00), U (+9.5 %, vol. x0.98, noticias +0.00), XPEV (+8.0 %, vol. x1.09, noticias +0.00)
 2026-12-21 18:08:44 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 1 s.
 2026-12-21 19:03:22 UTC  VENTA Nvidia (stop) a 141.0577  resultado -9.95€  saldo 954.46€
+2026-12-21 19:03:25 UTC  20:03 Madrid: sin señal (31 valores revisados en Sesión EE. UU.).
+2026-12-21 19:05:10 UTC  20:05 Madrid: Hesai Group (rebote_vwap) tiene nota 0.61 y ahora se exige 0.70.
+2026-12-21 19:08:24 UTC  Noticias: no pude consultar la SEC para HAWK (<HTTPError 403: 'Forbidden'>).
+2026-12-21 19:08:24 UTC  Escáner EE. UU. [Sesión EE. UU.]: ASTS (+16.4 %, vol. x2.59, noticias +0.95), XE (+7.4 %, vol. x2.56, noticias +0.69), AGLT (+13.3 %, vol. x1.73, noticias +0.00), RIVN (+9.0 %, vol. x1.0, noticias +0.58), HSAI (+9.4 %, vol. x1.41, noticias +0.00), U (+9.4 %, vol. x1.11, noticias +0.00), XPEV (+8.2 %, vol. x1.2, noticias +0.00), HAWK (+9.8 %, vol. x0.84, noticias +0.00)
+2026-12-21 19:08:47 UTC  20:08 Madrid: sin señal (31 valores revisados en Sesión EE. UU.).
+2026-12-21 19:10:10 UTC  20:10 Madrid: Amazon (rebote_vwap) tiene nota 0.55 y ahora se exige 0.70.
+2026-12-21 19:10:11 UTC  20:10 Madrid: Amazon: las buenas noticias suben la señal de 0.55 a 0.82. Noticias +0.89: titulares +0.89 (5 con tono): «Vistra Jumped Nearly 7% on a 20-Year Amazon Nuclear Deal. The Stock Makes Up About 3% of t»
+2026-12-21 19:10:11 UTC  20:10 Madrid: Hesai Group (rebote_vwap) tiene nota 0.61 y ahora se exige 0.70.
+2026-12-21 19:10:12 UTC    Amazon: Noticias +0.89: titulares +0.89 (5 con tono): «Vistra Jumped Nearly 7% on a 20-Year Amazon Nuclear Deal. The Stock Makes Up About 3% of t» → nota de la señal 0.55 → 0.82
+2026-12-21 19:10:12 UTC    Amazon: Time Machine (59 días, 5000 simulaciones): objetivo antes 0 % · stop antes 19 % · ninguno 80 % · media -0.07 % antes de costes
+2026-12-21 19:10:12 UTC  COMPRA Amazon [Sesión EE. UU.] 477.23€ a 268.9607 | stop 266.8090 | objetivo 273.2640 | nota 0.82 | riesgo 0.6%

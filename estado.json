@@ -1,7 +1,33 @@
 {
   "saldo_simulacion": 954.4642,
   "racha_perdidas": 3,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "AMZN",
+    "nombre": "Amazon",
+    "region": "US",
+    "ventana": "eeuu_sesion",
+    "hora_entrada": "2026-12-21T19:10:12.046991+00:00",
+    "precio_entrada": 268.9606688842773,
+    "importe_eur": 477.23,
+    "comision_entrada": 1.0,
+    "stop": 266.8089835332031,
+    "objetivo": 273.2640395864257,
+    "puntuacion": 0.82,
+    "riesgo_pct": 0.61,
+    "analisis": {
+      "tipo": "rebote_vwap",
+      "tecnica": 0.64,
+      "mercado": 0.5,
+      "noticias": "Noticias +0.89: titulares +0.89 (5 con tono): «Vistra Jumped Nearly 7% on a 20-Year Amazon Nuclear Deal. The Stock Makes Up About 3% of t» → nota de la señal 0.55 → 0.82",
+      "nota_tecnica": 0.551,
+      "nota_noticias": 0.888,
+      "tm_objetivo_pct": 0.4,
+      "tm_stop_pct": 19.5,
+      "tm_ninguno_pct": 80.1,
+      "tm_media_pct": -0.066,
+      "tm_dias": 59
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -72,7 +98,7 @@
     },
     "eeuu_sesion": {
       "dia": "2026-12-21",
-      "ops": 1,
+      "ops": 2,
       "anunciada": true,
       "terminada": false
     }
@@ -81,7 +107,7 @@
     "fecha": "2026-12-21",
     "saldo_inicio": 965.9338,
     "ops_grupo": {
-      "US": 1,
+      "US": 2,
       "CRIPTO": 1,
       "EUROPA": 0
     }
