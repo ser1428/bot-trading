@@ -2680,3 +2680,37 @@
 2026-12-21 17:45:26 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.65, noticias +0.26), ASTS (+15.5 %, vol. x2.22, noticias +0.96), XE (+6.9 %, vol. x2.23, noticias +0.42), AGLT (+13.2 %, vol. x1.54, noticias +0.00), RBLX (+10.5 %, vol. x0.8, noticias +0.25), HSAI (+10.6 %, vol. x1.18, noticias +0.00), U (+9.5 %, vol. x0.94, noticias +0.00), XPEV (+8.2 %, vol. x1.06, noticias +0.00)
 2026-12-21 18:07:28 UTC  Relevo: me apago para que siga la siguiente ejecución (retomará la posición abierta).
 2026-12-21 18:07:30 UTC  Siguiente ejecución en cola.
+2026-12-21 18:08:12 UTC  Noticias: no pude consultar la SEC para SPY (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:13 UTC  Noticias: no pude consultar la SEC para QQQ (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:14 UTC  Noticias: no pude consultar la SEC para AAPL (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:15 UTC  Noticias: no pude consultar la SEC para NVDA (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:16 UTC  Noticias: no pude consultar la SEC para TSLA (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:17 UTC  Noticias: no pude consultar la SEC para MSFT (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:18 UTC  Noticias: no pude consultar la SEC para AMZN (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:19 UTC  Noticias: no pude consultar la SEC para META (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:20 UTC  Noticias: no pude consultar la SEC para AMD (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:21 UTC  Noticias: no pude consultar la SEC para GOOGL (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:22 UTC  Noticias: no pude consultar la SEC para AVGO (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:23 UTC  Noticias: no pude consultar la SEC para NFLX (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:24 UTC  Noticias: no pude consultar la SEC para PLTR (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:25 UTC  Noticias: no pude consultar la SEC para MU (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:26 UTC  Noticias: no pude consultar la SEC para INTC (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:27 UTC  Noticias: no pude consultar la SEC para ORCL (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:28 UTC  Noticias: no pude consultar la SEC para UBER (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:29 UTC  Noticias: no pude consultar la SEC para JPM (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:30 UTC  Noticias: no pude consultar la SEC para XOM (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:32 UTC  Noticias: no pude consultar la SEC para LLY (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:33 UTC  Noticias: no pude consultar la SEC para SHOP (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:34 UTC  Noticias: no pude consultar la SEC para GLD (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:34 UTC  Noticias: no pude consultar la SEC para SMH (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:34 UTC  Precarga de Sesión EE. UU.: 23 valores listos en 24 s.
+2026-12-21 18:08:36 UTC  Noticias: no pude consultar la SEC para ASTS (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:37 UTC  Noticias: no pude consultar la SEC para AGLT (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:37 UTC  Noticias: no pude consultar la SEC para XE (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:38 UTC  Noticias: no pude consultar la SEC para HSAI (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:39 UTC  Noticias: no pude consultar la SEC para U (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:40 UTC  Noticias: no pude consultar la SEC para RBLX (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:41 UTC  Noticias: no pude consultar la SEC para XPEV (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:42 UTC  Noticias: no pude consultar la SEC para RIVN (<HTTPError 403: 'Forbidden'>).
+2026-12-21 18:08:42 UTC  Escáner EE. UU. [Sesión EE. UU.]: ASTS (+13.7 %, vol. x2.35, noticias +0.96), XE (+6.9 %, vol. x2.32, noticias +0.41), AGLT (+11.9 %, vol. x1.59, noticias +0.00), RIVN (+8.4 %, vol. x0.87, noticias +0.41), RBLX (+9.3 %, vol. x0.87, noticias +0.24), HSAI (+9.7 %, vol. x1.25, noticias +0.00), U (+9.5 %, vol. x0.98, noticias +0.00), XPEV (+8.0 %, vol. x1.09, noticias +0.00)
+2026-12-21 18:08:44 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 1 s.
