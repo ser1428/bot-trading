@@ -2629,3 +2629,24 @@
 2026-12-21 14:35:27 UTC  Aviso: los precios de Iridium Communications Inc llegan con 6816 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
 2026-12-21 14:35:27 UTC  15:35 Madrid: Banco Santander (rebote_vwap) tiene nota 0.50 y ahora se exige 0.68.
 2026-12-21 14:38:04 UTC  15:38 Madrid: sin señal (44 valores revisados en Apertura EE. UU., Sesión Europa).
+2026-12-21 14:43:20 UTC  15:43 Madrid: sin señal (44 valores revisados en Apertura EE. UU., Sesión Europa).
+2026-12-21 14:45:10 UTC  Noticias: no pude consultar la SEC para ANT (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:45:10 UTC  Escáner: descarto ANT: noticias negativas (nota -0.63)
+2026-12-21 14:45:11 UTC  Noticias: no pude consultar la SEC para HSAI (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:45:11 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.65, noticias +0.00), ASTS (+22.0 %, vol. x0.76, noticias +0.00), XE (+15.0 %, vol. x0.97, noticias +0.00), AGLT (+10.3 %, vol. x0.5, noticias +0.00), XPEV (+8.0 %, vol. x0.44, noticias +0.00), KRMN (+8.7 %, vol. x0.06, noticias +0.00), HSAI (+7.4 %, vol. x0.27, noticias +0.00)
+2026-12-21 14:48:40 UTC  15:48 Madrid: sin señal (74 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-21 14:53:58 UTC  15:53 Madrid: sin señal (74 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-21 14:55:06 UTC  15:55 Madrid: BP (rebote_vwap) tiene nota 0.60 y ahora se exige 0.68.
+2026-12-21 14:59:16 UTC  15:59 Madrid: sin señal (74 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-21 15:00:25 UTC  16:00 Madrid: BP (rebote_vwap) tiene nota 0.60 y ahora se exige 0.68.
+2026-12-21 15:04:37 UTC  16:04 Madrid: sin señal (74 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-21 15:05:23 UTC  16:05 Madrid: Shell (rebote_vwap) tiene nota 0.51 y ahora se exige 0.68.
+2026-12-21 15:05:23 UTC  16:05 Madrid: BP (rebote_vwap) tiene nota 0.62 y ahora se exige 0.68.
+2026-12-21 15:05:23 UTC  16:05 Madrid: Allianz (rebote_vwap) tiene nota 0.56 y ahora se exige 0.68.
+2026-12-21 15:05:46 UTC  16:05 Madrid: Iberdrola (rebote_vwap) tiene nota 0.63 y ahora se exige 0.68.
+2026-12-21 15:05:47 UTC  16:05 Madrid: Telefónica (rebote_vwap) tiene nota 0.55 y ahora se exige 0.68.
+2026-12-21 15:09:57 UTC  16:09 Madrid: sin señal (74 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-21 15:10:07 UTC  --- Cierre Europa: rango 16:30-16:35, entradas hasta 17:05, cierre 17:25 (Madrid)
+2026-12-21 15:10:11 UTC  Precarga de Cierre Europa: 18 valores listos en 3 s.
+2026-12-21 15:10:23 UTC  16:10 Madrid: Telefónica (rebote_vwap) tiene nota 0.60 y ahora se exige 0.68.
+2026-12-21 15:10:24 UTC  16:10 Madrid: Allianz (rebote_vwap) tiene nota 0.56 y ahora se exige 0.68.
