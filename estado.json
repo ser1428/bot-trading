@@ -1,7 +1,30 @@
 {
   "saldo_simulacion": 965.9338,
   "racha_perdidas": 1,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "SOL/EUR",
+    "nombre": "Solana",
+    "region": "CRIPTO",
+    "ventana": "cripto_04",
+    "hora_entrada": "2026-12-21T05:55:11.833134+00:00",
+    "precio_entrada": 55.478725499999996,
+    "importe_eur": 144.89,
+    "comision_entrada": 0.36222499999999996,
+    "stop": 54.923938244999995,
+    "objetivo": 56.58830001,
+    "puntuacion": 0.59,
+    "riesgo_pct": 0.22,
+    "analisis": {
+      "tipo": "ruptura_30m",
+      "tecnica": 0.93,
+      "mercado": 0.5,
+      "tm_objetivo_pct": 4.1,
+      "tm_stop_pct": 23.5,
+      "tm_ninguno_pct": 72.4,
+      "tm_media_pct": 0.016,
+      "tm_dias": 59
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -11,10 +34,10 @@
       "terminada": false
     },
     "eeuu_apertura": {
-      "dia": "2026-12-18",
-      "ops": 1,
-      "anunciada": true,
-      "terminada": true
+      "dia": "2026-12-21",
+      "ops": 0,
+      "anunciada": false,
+      "terminada": false
     },
     "europa_cierre": {
       "dia": "2026-12-21",
@@ -23,10 +46,10 @@
       "terminada": false
     },
     "eeuu_cierre": {
-      "dia": "2026-12-18",
+      "dia": "2026-12-21",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_00": {
       "dia": "2026-12-21",
@@ -36,7 +59,7 @@
     },
     "cripto_04": {
       "dia": "2026-12-21",
-      "ops": 0,
+      "ops": 1,
       "anunciada": true,
       "terminada": false
     },
@@ -71,10 +94,10 @@
       "terminada": false
     },
     "eeuu_sesion": {
-      "dia": "2026-12-18",
-      "ops": 2,
-      "anunciada": true,
-      "terminada": true
+      "dia": "2026-12-21",
+      "ops": 0,
+      "anunciada": false,
+      "terminada": false
     }
   },
   "dia": {
@@ -82,7 +105,7 @@
     "saldo_inicio": 965.9338,
     "ops_grupo": {
       "US": 0,
-      "CRIPTO": 0,
+      "CRIPTO": 1,
       "EUROPA": 0
     }
   }
