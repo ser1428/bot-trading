@@ -2569,3 +2569,43 @@
 2026-12-21 13:40:26 UTC  14:40 Madrid: Telefónica (ruptura_30m) tiene nota 0.40 y ahora se exige 0.68.
 2026-12-21 13:40:26 UTC  14:40 Madrid: HSBC (rebote_vwap) tiene nota 0.52 y ahora se exige 0.68.
 2026-12-21 13:40:47 UTC  14:40 Madrid: sin señal (14 valores revisados en Sesión Europa, Cripto 12:00 UTC).
+2026-12-21 13:45:04 UTC  14:45 Madrid: Telefónica (ruptura_30m) tiene nota 0.40 y ahora se exige 0.68.
+2026-12-21 13:46:09 UTC  14:46 Madrid: sin señal (14 valores revisados en Sesión Europa, Cripto 12:00 UTC).
+2026-12-21 13:51:28 UTC  14:51 Madrid: Inditex (rebote_vwap) tiene nota 0.53 y ahora se exige 0.68.
+2026-12-21 13:51:29 UTC  14:51 Madrid: sin señal (14 valores revisados en Sesión Europa, Cripto 12:00 UTC).
+2026-12-21 13:55:03 UTC  14:55 Madrid: Inditex (rebote_vwap) tiene nota 0.53 y ahora se exige 0.68.
+2026-12-21 13:55:24 UTC  14:55 Madrid: Repsol (maximo_dia) tiene nota 0.64 y ahora se exige 0.68.
+2026-12-21 13:56:28 UTC  14:56 Madrid: sin señal (14 valores revisados en Sesión Europa, Cripto 12:00 UTC).
+2026-12-21 14:00:23 UTC  15:00 Madrid: Repsol (maximo_dia) tiene nota 0.64 y ahora se exige 0.68.
+2026-12-21 14:01:46 UTC  15:01 Madrid: Telefónica (rebote_vwap) tiene nota 0.51 y ahora se exige 0.68.
+2026-12-21 14:01:46 UTC  15:01 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-21 14:05:14 UTC  15:05 Madrid: Telefónica (rebote_vwap) tiene nota 0.51 y ahora se exige 0.68.
+2026-12-21 14:06:57 UTC  15:06 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-21 14:10:03 UTC  --- Apertura EE. UU.: rango 15:30-15:35, entradas hasta 16:30, cierre 17:30 (Madrid)
+2026-12-21 14:10:05 UTC  Noticias: no pude consultar la SEC para SPY (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:06 UTC  Noticias: no pude consultar la SEC para QQQ (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:07 UTC  Noticias: no pude consultar la SEC para AAPL (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:08 UTC  Noticias: no pude consultar la SEC para NVDA (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:09 UTC  Noticias: no pude consultar la SEC para TSLA (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:10 UTC  Noticias: no pude consultar la SEC para MSFT (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:11 UTC  Noticias: no pude consultar la SEC para AMZN (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:12 UTC  Noticias: no pude consultar la SEC para META (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:13 UTC  Noticias: no pude consultar la SEC para AMD (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:14 UTC  Noticias: no pude consultar la SEC para GOOGL (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:16 UTC  Noticias: no pude consultar la SEC para AVGO (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:17 UTC  Noticias: no pude consultar la SEC para NFLX (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:18 UTC  Noticias: no pude consultar la SEC para PLTR (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:19 UTC  Noticias: no pude consultar la SEC para MU (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:20 UTC  Noticias: no pude consultar la SEC para INTC (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:21 UTC  Noticias: no pude consultar la SEC para ORCL (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:22 UTC  Noticias: no pude consultar la SEC para UBER (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:23 UTC  Noticias: no pude consultar la SEC para JPM (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:24 UTC  Noticias: no pude consultar la SEC para XOM (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:25 UTC  Noticias: no pude consultar la SEC para LLY (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:26 UTC  Noticias: no pude consultar la SEC para SHOP (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:28 UTC  Noticias: no pude consultar la SEC para GLD (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:29 UTC  Noticias: no pude consultar la SEC para SMH (<HTTPError 403: 'Forbidden'>).
+2026-12-21 14:10:29 UTC  Precarga de Apertura EE. UU.: 27 valores listos en 25 s.
+2026-12-21 14:10:29 UTC  --- Sesión EE. UU.: rango 15:30-15:45, entradas hasta 21:30, cierre 21:55 (Madrid)
+2026-12-21 14:10:29 UTC  Precarga de Sesión EE. UU.: 23 valores listos en 0 s.
+2026-12-21 14:12:04 UTC  15:12 Madrid: sin señal (14 valores revisados en Sesión Europa).
