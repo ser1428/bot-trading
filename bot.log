@@ -2668,3 +2668,6 @@
 2026-12-21 15:35:19 UTC  COMPRA Nvidia [Sesión EE. UU.] 482.21€ a 143.4229 | stop 141.1041 | objetivo 148.0605 | nota 0.97 | riesgo 1.0%
 2026-12-21 15:40:03 UTC  --- Cripto 16:00 UTC: rango 17:00-17:15, entradas hasta 19:00, cierre 20:50 (Madrid)
 2026-12-21 15:40:03 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 0 s.
+2026-12-21 15:45:20 UTC  Noticias: no pude consultar la SEC para VKTX (<HTTPError 403: 'Forbidden'>).
+2026-12-21 15:45:21 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.65, noticias +0.00), ASTS (+24.6 %, vol. x1.56, noticias +0.56), VKTX (-23.3 %, vol. x1.13, noticias +0.03), XE (+6.6 %, vol. x1.68, noticias +0.46), AGLT (+9.0 %, vol. x1.03, noticias +0.00), XPEV (+8.7 %, vol. x0.77, noticias +0.00), HSAI (+9.0 %, vol. x0.67, noticias +0.00), ANT (-10.6 %, vol. x0.38, noticias -0.27)
+2026-12-21 15:50:04 UTC  --- Fin de Cripto 12:00 UTC. Operaciones: 0. Saldo 965.21€
