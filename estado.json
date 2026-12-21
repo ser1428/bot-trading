@@ -30,7 +30,7 @@
     "europa_apertura": {
       "dia": "2026-12-21",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "eeuu_apertura": {
@@ -66,7 +66,7 @@
     "cripto_08": {
       "dia": "2026-12-21",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "cripto_12": {
@@ -90,7 +90,7 @@
     "europa_sesion": {
       "dia": "2026-12-21",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "eeuu_sesion": {
