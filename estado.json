@@ -1,33 +1,7 @@
 {
-  "saldo_simulacion": 964.4165,
-  "racha_perdidas": 2,
-  "posicion": {
-    "simbolo": "NVDA",
-    "nombre": "Nvidia",
-    "region": "US",
-    "ventana": "eeuu_sesion",
-    "hora_entrada": "2026-12-21T15:35:19.733228+00:00",
-    "precio_entrada": 143.42291204071046,
-    "importe_eur": 482.21,
-    "comision_entrada": 1.0,
-    "stop": 141.10411235630517,
-    "objetivo": 148.06051140952104,
-    "puntuacion": 0.97,
-    "riesgo_pct": 1.02,
-    "analisis": {
-      "tipo": "rebote_vwap",
-      "tecnica": 0.54,
-      "mercado": 1.0,
-      "noticias": "Noticias +0.88: titulares +0.88 (9 con tono): «Six catalysts contributing to Nvidia's latest stock rally. Nvidia stock (NVDA) is on the m» → nota de la señal 0.71 → 0.97",
-      "nota_tecnica": 0.707,
-      "nota_noticias": 0.882,
-      "tm_objetivo_pct": 5.4,
-      "tm_stop_pct": 34.3,
-      "tm_ninguno_pct": 60.3,
-      "tm_media_pct": -0.136,
-      "tm_dias": 60
-    }
-  },
+  "saldo_simulacion": 954.4642,
+  "racha_perdidas": 3,
+  "posicion": null,
   "parado": false,
   "ventanas": {
     "europa_apertura": {
