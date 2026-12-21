@@ -2674,3 +2674,6 @@
 2026-12-21 16:25:07 UTC  --- Fin de Cierre Europa. Operaciones: 0. Saldo 957.78€
 2026-12-21 16:25:08 UTC  --- Fin de Sesión Europa. Operaciones: 0. Saldo 957.65€
 2026-12-21 16:30:01 UTC  --- Fin de Apertura EE. UU.. Operaciones: 0. Saldo 958.34€
+2026-12-21 16:45:24 UTC  Noticias: no pude consultar la SEC para U (<HTTPError 403: 'Forbidden'>).
+2026-12-21 16:45:25 UTC  Noticias: no pude consultar la SEC para RBLX (<HTTPError 403: 'Forbidden'>).
+2026-12-21 16:45:25 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.65, noticias +0.00), ASTS (+17.8 %, vol. x1.99, noticias +0.86), XE (+7.0 %, vol. x2.04, noticias +0.44), AGLT (+10.5 %, vol. x1.29, noticias +0.00), U (+9.6 %, vol. x0.75, noticias +0.00), XPEV (+8.2 %, vol. x0.94, noticias +0.00), HSAI (+8.3 %, vol. x0.92, noticias +0.00), RBLX (+8.6 %, vol. x0.58, noticias +0.00)
