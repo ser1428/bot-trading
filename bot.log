@@ -3191,3 +3191,18 @@
 2026-12-22 20:05:10 UTC  Escáner: descarto APLD: noticias negativas (nota -0.55)
 2026-12-22 20:05:10 UTC  Escáner EE. UU. [Cierre EE. UU.]: MP (+14.6 %, vol. x4.49, noticias +0.34), ANT (-7.9 %, vol. x0.5, noticias +0.58), AMRZ (+4.3 %, vol. x1.45, noticias +0.14), MRVL (-8.3 %, vol. x0.59, noticias +0.16), IONQ (-9.3 %, vol. x0.68, noticias -0.14), KBR (+5.8 %, vol. x1.05, noticias +0.00)
 2026-12-22 20:30:24 UTC  VENTA Tesla (tiempo) a 391.5325  resultado +0.34€  saldo 953.11€
+2026-12-22 20:30:33 UTC  21:30 Madrid: sin señal (37 valores revisados en Cierre EE. UU., Cripto 20:00 UTC).
+2026-12-22 20:32:02 UTC  21:32 Madrid: S&P 500 (SPY) (ruptura_apertura) tiene nota 0.62 y ahora se exige 0.70.
+2026-12-22 20:32:02 UTC  21:32 Madrid: S&P 500 (SPY): las buenas noticias suben la señal de 0.62 a 0.85. Noticias +0.79: titulares +0.79 (12 con tono): «S&P 500 Outlook: Is the AI Exit Overdone, or Are Defensives the Trap?. Selling high-growth»
+2026-12-22 20:32:02 UTC  21:32 Madrid: Microsoft (ruptura_apertura) tiene nota 0.53 y ahora se exige 0.70.
+2026-12-22 20:32:03 UTC  21:32 Madrid: Microsoft: las buenas noticias suben la señal de 0.53 a 0.77. Noticias +0.79: titulares +0.79 (7 con tono): «2 AI Stocks That Crushed the Mag 7 in 2026 - More Upside Ahead. The Mag 7 lost momentum in»
+2026-12-22 20:32:03 UTC  21:32 Madrid: Micron (ruptura_apertura) tiene nota 0.54 y ahora se exige 0.70.
+2026-12-22 20:32:03 UTC  21:32 Madrid: Micron: las buenas noticias suben la señal de 0.54 a 0.83. Noticias +0.98: titulares +0.98 (14 con tono): «Micron Just Delivered Another Record Quarter. But Wall Street Is Looking Beyond the Number»
+2026-12-22 20:32:03 UTC  21:32 Madrid: Amrize Ltd (ruptura_apertura) tiene nota 0.67 y ahora se exige 0.70.
+2026-12-22 20:32:04 UTC  21:32 Madrid: Amrize Ltd: las buenas noticias suben la señal de 0.67 a 0.71. Noticias +0.14: titulares +0.14 (1 con tono): «MARKETS LIVE: Nasdaq takes a hit as chip curbs weigh on semiconductor stocks. 2:15pm: Mark»
+2026-12-22 20:32:04 UTC    S&P 500 (SPY): Noticias +0.79: titulares +0.79 (12 con tono): «S&P 500 Outlook: Is the AI Exit Overdone, or Are Defensives the Trap?. Selling high-growth» → nota de la señal 0.62 → 0.85
+2026-12-22 20:32:04 UTC    S&P 500 (SPY): Time Machine (59 días, 5000 simulaciones): objetivo antes 1 % · stop antes 0 % · ninguno 99 % · media +0.00 % antes de costes
+2026-12-22 20:32:04 UTC  COMPRA S&P 500 (SPY) [Cierre EE. UU.] 476.56€ a 728.0083 | stop 722.1842 | objetivo 739.6564 | nota 0.85 | riesgo 0.6%
+2026-12-22 20:55:06 UTC  --- Fin de Cierre EE. UU.. Operaciones: 1. Saldo 953.47€
+2026-12-22 20:55:06 UTC  --- Fin de Sesión EE. UU.. Operaciones: 1. Saldo 953.47€
+2026-12-22 20:55:07 UTC  VENTA S&P 500 (SPY) (cierre_sesion) a 728.3664  resultado -1.77€  saldo 951.35€

@@ -1,6 +1,6 @@
 {
-  "saldo_simulacion": 953.1114,
-  "racha_perdidas": 0,
+  "saldo_simulacion": 951.3458,
+  "racha_perdidas": 1,
   "posicion": null,
   "parado": false,
   "ventanas": {
@@ -24,9 +24,9 @@
     },
     "eeuu_cierre": {
       "dia": "2026-12-22",
-      "ops": 0,
+      "ops": 1,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "cripto_00": {
       "dia": "2026-12-22",
@@ -74,14 +74,14 @@
       "dia": "2026-12-22",
       "ops": 1,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     }
   },
   "dia": {
     "fecha": "2026-12-22",
     "saldo_inicio": 954.1646,
     "ops_grupo": {
-      "US": 1,
+      "US": 2,
       "CRIPTO": 1,
       "EUROPA": 0
     }
