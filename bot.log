@@ -3107,3 +3107,13 @@
 2026-12-22 15:10:01 UTC  --- Cierre Europa: rango 16:30-16:35, entradas hasta 17:05, cierre 17:25 (Madrid)
 2026-12-22 15:10:07 UTC  Precarga de Cierre Europa: 18 valores listos en 5 s.
 2026-12-22 15:14:40 UTC  Error: RequestTimeout('bitvavo GET https://api.bitvavo.com/v2/ticker/24h?market=BTC-EUR')
+2026-12-22 15:40:00 UTC  --- Cripto 16:00 UTC: rango 17:00-17:15, entradas hasta 19:00, cierre 20:50 (Madrid)
+2026-12-22 15:40:00 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 0 s.
+2026-12-22 15:45:06 UTC  Noticias: no pude consultar la SEC para MRVL (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:45:06 UTC  Escáner: descarto IREN: noticias negativas (nota -0.64)
+2026-12-22 15:45:08 UTC  Noticias: no pude consultar la SEC para APLD (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:45:09 UTC  Noticias: no pude consultar la SEC para RKLB (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:45:09 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.64, noticias +0.31), MP (+13.2 %, vol. x2.06, noticias +0.20), MRVL (-9.1 %, vol. x0.3, noticias +0.34), SNDK (-6.8 %, vol. x0.39, noticias +0.03), RKLB (-5.7 %, vol. x0.31, noticias +0.17), APLD (-6.5 %, vol. x0.29, noticias +0.07), AMRZ (+4.2 %, vol. x0.79, noticias +0.00)
+2026-12-22 15:50:04 UTC  --- Fin de Cripto 12:00 UTC. Operaciones: 0. Saldo 954.26€
+2026-12-22 15:50:24 UTC  Relevo: me apago para que siga la siguiente ejecución (retomará la posición abierta).
+2026-12-22 15:50:25 UTC  Siguiente ejecución en cola.
