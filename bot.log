@@ -3104,3 +3104,6 @@
 2026-12-22 14:51:35 UTC  15:51 Madrid: Allianz da señal pero el gestor de riesgo la bloquea: beneficio/riesgo neto 0.56 por debajo del mínimo 0.8
 2026-12-22 14:51:35 UTC    Bitcoin: Time Machine (60 días, 5000 simulaciones): objetivo antes 9 % · stop antes 40 % · ninguno 51 % · media -0.04 % antes de costes
 2026-12-22 14:51:35 UTC  COMPRA Bitcoin [Apertura EE. UU.] 143.12€ a 42509.2440 | stop 42084.1516 | objetivo 43359.4289 | nota 0.58 | riesgo 0.2%
+2026-12-22 15:10:01 UTC  --- Cierre Europa: rango 16:30-16:35, entradas hasta 17:05, cierre 17:25 (Madrid)
+2026-12-22 15:10:07 UTC  Precarga de Cierre Europa: 18 valores listos en 5 s.
+2026-12-22 15:14:40 UTC  Error: RequestTimeout('bitvavo GET https://api.bitvavo.com/v2/ticker/24h?market=BTC-EUR')
