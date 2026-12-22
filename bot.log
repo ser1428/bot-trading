@@ -2752,3 +2752,8 @@
 2026-12-21 21:57:43 UTC  22:57 Madrid: sin señal (0 valores revisados en Cripto 20:00 UTC).
 2026-12-21 23:33:11 UTC  Relevo: me apago para que siga la siguiente ejecución.
 2026-12-21 23:33:12 UTC  Siguiente ejecución en cola.
+2026-12-21 23:33:50 UTC  Precarga de Cripto 20:00 UTC: 4 valores listos en 2 s.
+2026-12-21 23:50:00 UTC  --- Fin de Cripto 20:00 UTC. Operaciones: 0. Saldo 954.16€
+2026-12-21 23:50:00 UTC  Esperando a Cripto 00:00 UTC (22-12 01:00 Madrid).
+2026-12-22 00:00:00 UTC  --- Cripto 00:00 UTC: rango 01:00-01:15, entradas hasta 03:00, cierre 04:50 (Madrid)
+2026-12-22 00:00:01 UTC  Precarga de Cripto 00:00 UTC: 4 valores listos en 1 s.
