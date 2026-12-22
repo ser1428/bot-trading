@@ -3178,3 +3178,12 @@
 2026-12-22 18:51:24 UTC  Escáner: descarto APLD: noticias negativas (nota -0.58)
 2026-12-22 18:51:25 UTC  Noticias: no pude consultar la SEC para ANT (<HTTPError 403: 'Forbidden'>).
 2026-12-22 18:51:25 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.64, noticias +0.26), MP (+15.6 %, vol. x3.56, noticias +0.36), ANT (-7.8 %, vol. x0.45, noticias +0.73), MRVL (-8.2 %, vol. x0.53, noticias +0.42), AMRZ (+4.4 %, vol. x1.24, noticias +0.00), IONQ (-8.9 %, vol. x0.61, noticias -0.15)
+2026-12-22 19:40:01 UTC  --- Cierre EE. UU.: rango 21:00-21:05, entradas hasta 21:35, cierre 21:55 (Madrid)
+2026-12-22 19:40:16 UTC  Precarga de Cierre EE. UU.: 27 valores listos en 14 s.
+2026-12-22 19:40:16 UTC  --- Cripto 20:00 UTC: rango 21:00-21:15, entradas hasta 23:00, cierre 00:50 (Madrid)
+2026-12-22 19:40:16 UTC  Precarga de Cripto 20:00 UTC: 4 valores listos en 0 s.
+2026-12-22 19:50:05 UTC  --- Fin de Cripto 16:00 UTC. Operaciones: 0. Saldo 955.90€
+2026-12-22 19:51:27 UTC  Escáner: descarto IREN: noticias negativas (nota -0.85)
+2026-12-22 19:51:30 UTC  Noticias: no pude consultar la SEC para KBR (<HTTPError 403: 'Forbidden'>).
+2026-12-22 19:51:31 UTC  Escáner: descarto APLD: noticias negativas (nota -0.56)
+2026-12-22 19:51:31 UTC  Escáner EE. UU. [Sesión EE. UU.]: MP (+16.0 %, vol. x4.35, noticias +0.34), ANT (-7.8 %, vol. x0.49, noticias +0.58), MRVL (-8.3 %, vol. x0.58, noticias +0.40), AMRZ (+4.1 %, vol. x1.4, noticias +0.14), IONQ (-9.0 %, vol. x0.66, noticias -0.14), KBR (+5.9 %, vol. x0.98, noticias +0.00)
