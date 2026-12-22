@@ -3117,3 +3117,41 @@
 2026-12-22 15:50:04 UTC  --- Fin de Cripto 12:00 UTC. Operaciones: 0. Saldo 954.26€
 2026-12-22 15:50:24 UTC  Relevo: me apago para que siga la siguiente ejecución (retomará la posición abierta).
 2026-12-22 15:50:25 UTC  Siguiente ejecución en cola.
+2026-12-22 15:51:07 UTC  Noticias: no pude consultar la SEC para SPY (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:08 UTC  Noticias: no pude consultar la SEC para QQQ (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:10 UTC  Noticias: no pude consultar la SEC para AAPL (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:11 UTC  Noticias: no pude consultar la SEC para NVDA (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:12 UTC  Noticias: no pude consultar la SEC para TSLA (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:14 UTC  Noticias: no pude consultar la SEC para MSFT (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:15 UTC  Noticias: no pude consultar la SEC para AMZN (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:17 UTC  Noticias: no pude consultar la SEC para META (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:19 UTC  Noticias: no pude consultar la SEC para AMD (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:22 UTC  Noticias: no pude consultar la SEC para GOOGL (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:23 UTC  Noticias: no pude consultar la SEC para AVGO (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:25 UTC  Noticias: no pude consultar la SEC para NFLX (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:27 UTC  Noticias: no pude consultar la SEC para PLTR (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:28 UTC  Noticias: no pude consultar la SEC para MU (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:30 UTC  Noticias: no pude consultar la SEC para INTC (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:32 UTC  Noticias: no pude consultar la SEC para ORCL (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:33 UTC  Noticias: no pude consultar la SEC para UBER (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:35 UTC  Noticias: no pude consultar la SEC para JPM (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:36 UTC  Noticias: no pude consultar la SEC para XOM (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:38 UTC  Noticias: no pude consultar la SEC para LLY (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:39 UTC  Noticias: no pude consultar la SEC para SHOP (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:41 UTC  Noticias: no pude consultar la SEC para GLD (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:43 UTC  Noticias: no pude consultar la SEC para SMH (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:51:44 UTC  Precarga de Apertura EE. UU.: 27 valores listos en 40 s.
+2026-12-22 15:52:04 UTC  Precarga de Cierre Europa: 18 valores listos en 20 s.
+2026-12-22 15:52:04 UTC  Precarga de Sesión Europa: 14 valores listos en 0 s.
+2026-12-22 15:52:04 UTC  Precarga de Sesión EE. UU.: 23 valores listos en 0 s.
+2026-12-22 15:52:06 UTC  Noticias: no pude consultar la SEC para IRDM (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:52:08 UTC  Noticias: no pude consultar la SEC para MP (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:52:09 UTC  Noticias: no pude consultar la SEC para IREN (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:52:09 UTC  Escáner: descarto IREN: noticias negativas (nota -0.63)
+2026-12-22 15:52:10 UTC  Noticias: no pude consultar la SEC para MRVL (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:52:11 UTC  Noticias: no pude consultar la SEC para SNDK (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:52:12 UTC  Noticias: no pude consultar la SEC para APLD (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:52:14 UTC  Noticias: no pude consultar la SEC para AMRZ (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:52:15 UTC  Noticias: no pude consultar la SEC para IONQ (<HTTPError 403: 'Forbidden'>).
+2026-12-22 15:52:15 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.64, noticias +0.30), MP (+12.7 %, vol. x2.17, noticias +0.20), MRVL (-8.9 %, vol. x0.31, noticias +0.34), IONQ (-7.0 %, vol. x0.27, noticias +0.13), APLD (-7.0 %, vol. x0.31, noticias +0.07), SNDK (-6.6 %, vol. x0.41, noticias +0.03), AMRZ (+4.4 %, vol. x0.81, noticias +0.00)
+2026-12-22 15:52:16 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 0 s.
