@@ -1,33 +1,7 @@
 {
-  "saldo_simulacion": 952.7692,
-  "racha_perdidas": 5,
-  "posicion": {
-    "simbolo": "TSLA",
-    "nombre": "Tesla",
-    "region": "US",
-    "ventana": "eeuu_sesion",
-    "hora_entrada": "2026-12-22T16:30:20.774165+00:00",
-    "precio_entrada": 389.61685,
-    "importe_eur": 476.38,
-    "comision_entrada": 1.0,
-    "stop": 385.5020072619377,
-    "objetivo": 397.84653547612464,
-    "puntuacion": 0.81,
-    "riesgo_pct": 0.74,
-    "analisis": {
-      "tipo": "rebote_vwap",
-      "tecnica": 0.57,
-      "mercado": 0.5,
-      "noticias": "Noticias +0.81: titulares +0.81 (10 con tono): «Tesla’s EU Registrations Soar 141% In November, But Piper Sandler Cuts Q4 Delivery Forecas» → nota de la señal 0.57 → 0.81",
-      "nota_tecnica": 0.567,
-      "nota_noticias": 0.815,
-      "tm_objetivo_pct": 7.3,
-      "tm_stop_pct": 36.4,
-      "tm_ninguno_pct": 56.3,
-      "tm_media_pct": -0.025,
-      "tm_dias": 59
-    }
-  },
+  "saldo_simulacion": 953.1114,
+  "racha_perdidas": 0,
+  "posicion": null,
   "parado": false,
   "ventanas": {
     "europa_apertura": {

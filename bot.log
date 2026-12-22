@@ -3187,3 +3187,7 @@
 2026-12-22 19:51:30 UTC  Noticias: no pude consultar la SEC para KBR (<HTTPError 403: 'Forbidden'>).
 2026-12-22 19:51:31 UTC  Escáner: descarto APLD: noticias negativas (nota -0.56)
 2026-12-22 19:51:31 UTC  Escáner EE. UU. [Sesión EE. UU.]: MP (+16.0 %, vol. x4.35, noticias +0.34), ANT (-7.8 %, vol. x0.49, noticias +0.58), MRVL (-8.3 %, vol. x0.58, noticias +0.40), AMRZ (+4.1 %, vol. x1.4, noticias +0.14), IONQ (-9.0 %, vol. x0.66, noticias -0.14), KBR (+5.9 %, vol. x0.98, noticias +0.00)
+2026-12-22 20:05:07 UTC  Escáner: descarto IREN: noticias negativas (nota -0.85)
+2026-12-22 20:05:10 UTC  Escáner: descarto APLD: noticias negativas (nota -0.55)
+2026-12-22 20:05:10 UTC  Escáner EE. UU. [Cierre EE. UU.]: MP (+14.6 %, vol. x4.49, noticias +0.34), ANT (-7.9 %, vol. x0.5, noticias +0.58), AMRZ (+4.3 %, vol. x1.45, noticias +0.14), MRVL (-8.3 %, vol. x0.59, noticias +0.16), IONQ (-9.3 %, vol. x0.68, noticias -0.14), KBR (+5.8 %, vol. x1.05, noticias +0.00)
+2026-12-22 20:30:24 UTC  VENTA Tesla (tiempo) a 391.5325  resultado +0.34€  saldo 953.11€
