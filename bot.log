@@ -3159,3 +3159,16 @@
 2026-12-22 16:25:03 UTC  --- Fin de Sesión Europa. Operaciones: 0. Saldo 953.50€
 2026-12-22 16:30:09 UTC  --- Fin de Apertura EE. UU.. Operaciones: 1. Saldo 953.55€
 2026-12-22 16:30:10 UTC  VENTA Bitcoin (cierre_sesion) a 42306.8360  resultado -1.40€  saldo 952.77€
+2026-12-22 16:30:18 UTC  17:30 Madrid: Tesla (rebote_vwap) tiene nota 0.57 y ahora se exige 0.62.
+2026-12-22 16:30:19 UTC  17:30 Madrid: Tesla: las buenas noticias suben la señal de 0.57 a 0.81. Noticias +0.81: titulares +0.81 (10 con tono): «Tesla’s EU Registrations Soar 141% In November, But Piper Sandler Cuts Q4 Delivery Forecas»
+2026-12-22 16:30:19 UTC  17:30 Madrid: Alphabet (rebote_vwap) tiene nota 0.50 y ahora se exige 0.62.
+2026-12-22 16:30:19 UTC  17:30 Madrid: Alphabet: las buenas noticias suben la señal de 0.50 a 0.74. Noticias +0.80: titulares +0.80 (11 con tono): «The FTC Sues Roblox and Its CEO, Over Child Safety. What’s at Stake for RBLX Stock. Roblox»
+2026-12-22 16:30:19 UTC  17:30 Madrid: JPMorgan (rebote_vwap) tiene nota 0.51 y ahora se exige 0.62.
+2026-12-22 16:30:20 UTC  Aviso: los precios de Iridium Communications Inc llegan con 8371 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-22 16:30:20 UTC    Tesla: Noticias +0.81: titulares +0.81 (10 con tono): «Tesla’s EU Registrations Soar 141% In November, But Piper Sandler Cuts Q4 Delivery Forecas» → nota de la señal 0.57 → 0.81
+2026-12-22 16:30:20 UTC    Tesla: Time Machine (59 días, 5000 simulaciones): objetivo antes 7 % · stop antes 36 % · ninguno 56 % · media -0.02 % antes de costes
+2026-12-22 16:30:20 UTC  COMPRA Tesla [Sesión EE. UU.] 476.38€ a 389.6168 | stop 385.5020 | objetivo 397.8465 | nota 0.81 | riesgo 0.7%
+2026-12-22 16:51:12 UTC  Escáner: descarto IREN: noticias negativas (nota -0.61)
+2026-12-22 16:51:15 UTC  Noticias: no pude consultar la SEC para RKLB (<HTTPError 403: 'Forbidden'>).
+2026-12-22 16:51:16 UTC  Noticias: no pude consultar la SEC para ASTS (<HTTPError 403: 'Forbidden'>).
+2026-12-22 16:51:16 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.64, noticias +0.29), MP (+10.8 %, vol. x2.74, noticias +0.42), ASTS (-6.7 %, vol. x0.51, noticias +0.93), MRVL (-9.0 %, vol. x0.39, noticias +0.67), IONQ (-7.8 %, vol. x0.39, noticias +0.12), RKLB (-7.2 %, vol. x0.43, noticias +0.16), APLD (-7.4 %, vol. x0.45, noticias +0.07)
