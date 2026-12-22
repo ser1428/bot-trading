@@ -2816,3 +2816,27 @@
 2026-12-22 07:40:30 UTC  --- Cripto 08:00 UTC: rango 09:00-09:15, entradas hasta 11:00, cierre 12:50 (Madrid)
 2026-12-22 07:40:30 UTC  Precarga de Cripto 08:00 UTC: 4 valores listos en 0 s.
 2026-12-22 07:50:00 UTC  --- Fin de Cripto 04:00 UTC. Operaciones: 0. Saldo 954.16€
+2026-12-22 08:05:04 UTC  Aviso: los precios de Banco Santander llegan con 936 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-22 08:05:04 UTC  Aviso: los precios de BBVA llegan con 936 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-22 08:05:04 UTC  Aviso: los precios de Inditex llegan con 936 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-22 08:05:04 UTC  Aviso: los precios de Iberdrola llegan con 936 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-22 08:05:04 UTC  Aviso: los precios de Telefónica llegan con 936 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-22 08:05:04 UTC  Aviso: los precios de Repsol llegan con 936 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-22 08:05:04 UTC  Aviso: los precios de Shell llegan con 936 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-22 08:05:04 UTC  Aviso: los precios de AstraZeneca llegan con 936 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-22 08:05:04 UTC  Aviso: los precios de HSBC llegan con 936 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-22 08:05:04 UTC  Aviso: los precios de BP llegan con 936 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-22 08:05:04 UTC  Aviso: los precios de Unilever llegan con 936 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-22 08:05:04 UTC  Aviso: los precios de SAP llegan con 936 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-22 08:05:04 UTC  Aviso: los precios de Siemens llegan con 936 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-22 08:05:04 UTC  Aviso: los precios de Allianz llegan con 936 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-22 08:05:04 UTC  09:05 Madrid: sin señal (4 valores revisados en Apertura Europa).
+2026-12-22 08:10:24 UTC  09:10 Madrid: sin señal (4 valores revisados en Apertura Europa).
+2026-12-22 08:15:02 UTC  09:15 Madrid: Repsol (rebote_vwap) tiene nota 0.63 y ahora se exige 0.68.
+2026-12-22 08:15:45 UTC  09:15 Madrid: sin señal (22 valores revisados en Apertura Europa, Sesión Europa, Cripto 08:00 UTC).
+2026-12-22 08:16:08 UTC  09:16 Madrid: Bitcoin (ruptura_apertura) tiene nota 0.43 y ahora se exige 0.57.
+2026-12-22 08:20:49 UTC  09:20 Madrid: sin señal (35 valores revisados en Apertura Europa, Sesión Europa, Cripto 08:00 UTC).
+2026-12-22 08:25:52 UTC  09:25 Madrid: sin señal (35 valores revisados en Apertura Europa, Sesión Europa, Cripto 08:00 UTC).
+2026-12-22 08:26:14 UTC  09:26 Madrid: Solana (ruptura_apertura) tiene nota 0.43 y ahora se exige 0.57.
+2026-12-22 08:26:14 UTC  09:26 Madrid: XRP (ruptura_apertura) tiene nota 0.32 y ahora se exige 0.57.
+2026-12-22 08:26:35 UTC  09:26 Madrid: Ethereum (ruptura_apertura) tiene nota 0.39 y ahora se exige 0.57.
