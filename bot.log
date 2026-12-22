@@ -3155,3 +3155,7 @@
 2026-12-22 15:52:15 UTC  Noticias: no pude consultar la SEC para IONQ (<HTTPError 403: 'Forbidden'>).
 2026-12-22 15:52:15 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.64, noticias +0.30), MP (+12.7 %, vol. x2.17, noticias +0.20), MRVL (-8.9 %, vol. x0.31, noticias +0.34), IONQ (-7.0 %, vol. x0.27, noticias +0.13), APLD (-7.0 %, vol. x0.31, noticias +0.07), SNDK (-6.6 %, vol. x0.41, noticias +0.03), AMRZ (+4.4 %, vol. x0.81, noticias +0.00)
 2026-12-22 15:52:16 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 0 s.
+2026-12-22 16:25:02 UTC  --- Fin de Cierre Europa. Operaciones: 0. Saldo 953.50€
+2026-12-22 16:25:03 UTC  --- Fin de Sesión Europa. Operaciones: 0. Saldo 953.50€
+2026-12-22 16:30:09 UTC  --- Fin de Apertura EE. UU.. Operaciones: 1. Saldo 953.55€
+2026-12-22 16:30:10 UTC  VENTA Bitcoin (cierre_sesion) a 42306.8360  resultado -1.40€  saldo 952.77€
