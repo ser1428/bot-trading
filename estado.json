@@ -1,7 +1,30 @@
 {
   "saldo_simulacion": 953.9085,
   "racha_perdidas": 0,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "SOL/EUR",
+    "nombre": "Solana",
+    "region": "CRIPTO",
+    "ventana": "cripto_20",
+    "hora_entrada": "2026-12-22T21:55:20.748235+00:00",
+    "precio_entrada": 57.2776245,
+    "importe_eur": 143.09,
+    "comision_entrada": 0.357725,
+    "stop": 56.39624638653144,
+    "objetivo": 59.04038072693712,
+    "puntuacion": 0.8,
+    "riesgo_pct": 0.31,
+    "analisis": {
+      "tipo": "maximo_dia",
+      "tecnica": 0.89,
+      "mercado": 1.0,
+      "tm_objetivo_pct": 2.9,
+      "tm_stop_pct": 22.5,
+      "tm_ninguno_pct": 74.6,
+      "tm_media_pct": -0.11,
+      "tm_dias": 59
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -60,7 +83,7 @@
     },
     "cripto_20": {
       "dia": "2026-12-22",
-      "ops": 1,
+      "ops": 2,
       "anunciada": true,
       "terminada": false
     },
@@ -82,7 +105,7 @@
     "saldo_inicio": 954.1646,
     "ops_grupo": {
       "US": 2,
-      "CRIPTO": 2,
+      "CRIPTO": 3,
       "EUROPA": 0
     }
   }
