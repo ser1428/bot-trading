@@ -3587,3 +3587,8 @@
 2026-12-23 16:45:19 UTC  Escáner: descarto IONQ: noticias negativas (nota -0.41)
 2026-12-23 16:45:19 UTC  Escáner: descarto RGTI: noticias negativas (nota -0.39)
 2026-12-23 16:45:19 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.53, noticias +0.06), MP (+10.1 %, vol. x3.58, noticias +0.89), ANT (+9.5 %, vol. x0.36, noticias +0.60), FTAI (+5.7 %, vol. x0.41, noticias +0.00), BIP (+3.7 %, vol. x0.57, noticias +0.00)
+2026-12-23 17:45:26 UTC  Noticias: no pude consultar la SEC para ABVX (<HTTPError 403: 'Forbidden'>).
+2026-12-23 17:45:27 UTC  Escáner: descarto SPCX: noticias negativas (nota -0.50)
+2026-12-23 17:45:28 UTC  Escáner: descarto IONQ: noticias negativas (nota -0.39)
+2026-12-23 17:45:28 UTC  Escáner: descarto RGTI: noticias negativas (nota -0.37)
+2026-12-23 17:45:28 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.53, noticias +0.05), MP (+10.3 %, vol. x4.21, noticias +0.95), ANT (+10.8 %, vol. x0.41, noticias +0.83), ABVX (+6.3 %, vol. x0.36, noticias +0.00), BIP (+4.1 %, vol. x0.78, noticias +0.00)
