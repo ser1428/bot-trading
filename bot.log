@@ -3635,3 +3635,13 @@
 2026-12-23 19:00:14 UTC  Escáner: descarto ASTS: noticias negativas (nota -0.34)
 2026-12-23 19:00:14 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.53, noticias +0.05), MP (+8.9 %, vol. x4.71, noticias +0.98), ANT (+10.2 %, vol. x0.47, noticias +0.70), ABVX (+8.0 %, vol. x0.49, noticias +0.00), BIP (+4.6 %, vol. x0.9, noticias +0.00)
 2026-12-23 19:00:17 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 2 s.
+2026-12-23 19:40:06 UTC  --- Cierre EE. UU.: rango 21:00-21:05, entradas hasta 21:35, cierre 21:55 (Madrid)
+2026-12-23 19:40:19 UTC  Precarga de Cierre EE. UU.: 27 valores listos en 12 s.
+2026-12-23 19:40:19 UTC  --- Cripto 20:00 UTC: rango 21:00-21:15, entradas hasta 23:00, cierre 00:50 (Madrid)
+2026-12-23 19:40:19 UTC  Precarga de Cripto 20:00 UTC: 4 valores listos en 0 s.
+2026-12-23 19:50:07 UTC  --- Fin de Cripto 16:00 UTC. Operaciones: 0. Saldo 939.90€
+2026-12-23 19:59:38 UTC  Noticias: no pude consultar la SEC para CRWV (<HTTPError 403: 'Forbidden'>).
+2026-12-23 19:59:39 UTC  Noticias: no pude consultar la SEC para APLD (<HTTPError 403: 'Forbidden'>).
+2026-12-23 19:59:39 UTC  Escáner: descarto APLD: noticias negativas (nota -0.32)
+2026-12-23 19:59:40 UTC  Escáner: descarto RGTI: noticias negativas (nota -0.33)
+2026-12-23 19:59:40 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.53, noticias +0.05), MP (+9.6 %, vol. x5.22, noticias +0.99), ANT (+10.6 %, vol. x0.51, noticias +0.67), ABVX (+9.3 %, vol. x0.68, noticias +0.00), CRWV (+6.7 %, vol. x0.48, noticias -0.01), BIP (+4.0 %, vol. x1.01, noticias +0.00)

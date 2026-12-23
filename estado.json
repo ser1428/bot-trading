@@ -51,7 +51,7 @@
     "eeuu_cierre": {
       "dia": "2026-12-23",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "cripto_00": {
@@ -82,12 +82,12 @@
       "dia": "2026-12-23",
       "ops": 0,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "cripto_20": {
       "dia": "2026-12-23",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "europa_sesion": {
