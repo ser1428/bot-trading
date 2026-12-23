@@ -1,30 +1,7 @@
 {
-  "saldo_simulacion": 950.886,
-  "racha_perdidas": 1,
-  "posicion": {
-    "simbolo": "ETH/EUR",
-    "nombre": "Ethereum",
-    "region": "CRIPTO",
-    "ventana": "cripto_04",
-    "hora_entrada": "2026-12-23T04:35:06.990764+00:00",
-    "precio_entrada": 1429.3142999999998,
-    "importe_eur": 142.63,
-    "comision_entrada": 0.356575,
-    "stop": 1415.0211569999997,
-    "objetivo": 1457.900586,
-    "puntuacion": 0.68,
-    "riesgo_pct": 0.22,
-    "analisis": {
-      "tipo": "rebote_vwap",
-      "tecnica": 0.72,
-      "mercado": 1.0,
-      "tm_objetivo_pct": 5.7,
-      "tm_stop_pct": 38.8,
-      "tm_ninguno_pct": 55.4,
-      "tm_media_pct": -0.103,
-      "tm_dias": 59
-    }
-  },
+  "saldo_simulacion": 949.971,
+  "racha_perdidas": 2,
+  "posicion": null,
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -61,7 +38,7 @@
       "dia": "2026-12-23",
       "ops": 1,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "cripto_08": {
       "dia": "2026-12-23",
