@@ -1,37 +1,14 @@
 {
-  "saldo_simulacion": 938.7515,
-  "racha_perdidas": 5,
-  "posicion": {
-    "simbolo": "XRP/EUR",
-    "nombre": "XRP",
-    "region": "CRIPTO",
-    "ventana": "cripto_20",
-    "hora_entrada": "2026-12-23T20:45:11.723860+00:00",
-    "precio_entrada": 0.725510574,
-    "importe_eur": 140.81,
-    "comision_entrada": 0.35202500000000003,
-    "stop": 0.71825546826,
-    "objetivo": 0.7400207854799999,
-    "puntuacion": 0.68,
-    "riesgo_pct": 0.22,
-    "analisis": {
-      "tipo": "ruptura_30m",
-      "tecnica": 0.9,
-      "mercado": 1.0,
-      "tm_objetivo_pct": 13.3,
-      "tm_stop_pct": 49.8,
-      "tm_ninguno_pct": 36.9,
-      "tm_media_pct": -0.095,
-      "tm_dias": 59
-    }
-  },
+  "saldo_simulacion": 938.1462,
+  "racha_perdidas": 6,
+  "posicion": null,
   "parado": false,
   "ventanas": {
     "europa_apertura": {
-      "dia": "2026-12-23",
+      "dia": "2026-12-24",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "eeuu_apertura": {
       "dia": "2026-12-23",
@@ -40,10 +17,10 @@
       "terminada": true
     },
     "europa_cierre": {
-      "dia": "2026-12-23",
+      "dia": "2026-12-24",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "eeuu_cierre": {
       "dia": "2026-12-23",
@@ -85,13 +62,13 @@
       "dia": "2026-12-23",
       "ops": 1,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "europa_sesion": {
-      "dia": "2026-12-23",
-      "ops": 1,
-      "anunciada": true,
-      "terminada": true
+      "dia": "2026-12-24",
+      "ops": 0,
+      "anunciada": false,
+      "terminada": false
     },
     "eeuu_sesion": {
       "dia": "2026-12-23",
