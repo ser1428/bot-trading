@@ -3598,3 +3598,40 @@
 2026-12-23 18:45:36 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.53, noticias +0.05), MP (+8.9 %, vol. x4.61, noticias +0.96), ANT (+10.0 %, vol. x0.46, noticias +0.70), ABVX (+7.7 %, vol. x0.45, noticias +0.00), BIP (+4.3 %, vol. x0.88, noticias +0.00), CRWV (+6.5 %, vol. x0.4, noticias -0.01)
 2026-12-23 18:58:56 UTC  Relevo: me apago para que siga la siguiente ejecución (retomará la posición abierta).
 2026-12-23 18:58:57 UTC  Siguiente ejecución en cola.
+2026-12-23 18:59:31 UTC  Noticias: no pude consultar la SEC para SPY (<HTTPError 403: 'Forbidden'>).
+2026-12-23 18:59:32 UTC  Noticias: no pude consultar la SEC para QQQ (<HTTPError 403: 'Forbidden'>).
+2026-12-23 18:59:34 UTC  Noticias: no pude consultar la SEC para AAPL (<HTTPError 403: 'Forbidden'>).
+2026-12-23 18:59:36 UTC  Noticias: no pude consultar la SEC para NVDA (<HTTPError 403: 'Forbidden'>).
+2026-12-23 18:59:37 UTC  Noticias: no pude consultar la SEC para TSLA (<HTTPError 403: 'Forbidden'>).
+2026-12-23 18:59:39 UTC  Noticias: no pude consultar la SEC para MSFT (<HTTPError 403: 'Forbidden'>).
+2026-12-23 18:59:40 UTC  Noticias: no pude consultar la SEC para AMZN (<HTTPError 403: 'Forbidden'>).
+2026-12-23 18:59:41 UTC  Noticias: no pude consultar la SEC para META (<HTTPError 403: 'Forbidden'>).
+2026-12-23 18:59:43 UTC  Noticias: no pude consultar la SEC para AMD (<HTTPError 403: 'Forbidden'>).
+2026-12-23 18:59:44 UTC  Noticias: no pude consultar la SEC para GOOGL (<HTTPError 403: 'Forbidden'>).
+2026-12-23 18:59:46 UTC  Noticias: no pude consultar la SEC para AVGO (<HTTPError 403: 'Forbidden'>).
+2026-12-23 18:59:47 UTC  Noticias: no pude consultar la SEC para NFLX (<HTTPError 403: 'Forbidden'>).
+2026-12-23 18:59:49 UTC  Noticias: no pude consultar la SEC para PLTR (<HTTPError 403: 'Forbidden'>).
+2026-12-23 18:59:50 UTC  Noticias: no pude consultar la SEC para MU (<HTTPError 403: 'Forbidden'>).
+2026-12-23 18:59:52 UTC  Noticias: no pude consultar la SEC para INTC (<HTTPError 403: 'Forbidden'>).
+2026-12-23 18:59:54 UTC  Noticias: no pude consultar la SEC para ORCL (<HTTPError 403: 'Forbidden'>).
+2026-12-23 18:59:55 UTC  Noticias: no pude consultar la SEC para UBER (<HTTPError 403: 'Forbidden'>).
+2026-12-23 18:59:57 UTC  Noticias: no pude consultar la SEC para JPM (<HTTPError 403: 'Forbidden'>).
+2026-12-23 18:59:59 UTC  Noticias: no pude consultar la SEC para XOM (<HTTPError 403: 'Forbidden'>).
+2026-12-23 19:00:00 UTC  Noticias: no pude consultar la SEC para LLY (<HTTPError 403: 'Forbidden'>).
+2026-12-23 19:00:02 UTC  Noticias: no pude consultar la SEC para SHOP (<HTTPError 403: 'Forbidden'>).
+2026-12-23 19:00:03 UTC  Noticias: no pude consultar la SEC para GLD (<HTTPError 403: 'Forbidden'>).
+2026-12-23 19:00:05 UTC  Noticias: no pude consultar la SEC para SMH (<HTTPError 403: 'Forbidden'>).
+2026-12-23 19:00:05 UTC  Precarga de Sesión EE. UU.: 23 valores listos en 36 s.
+2026-12-23 19:00:07 UTC  Noticias: no pude consultar la SEC para IRDM (<HTTPError 403: 'Forbidden'>).
+2026-12-23 19:00:08 UTC  Noticias: no pude consultar la SEC para MP (<HTTPError 403: 'Forbidden'>).
+2026-12-23 19:00:08 UTC  Noticias: no pude consultar la SEC para ANT (<HTTPError 403: 'Forbidden'>).
+2026-12-23 19:00:09 UTC  Noticias: no pude consultar la SEC para ABVX (<HTTPError 403: 'Forbidden'>).
+2026-12-23 19:00:11 UTC  Noticias: no pude consultar la SEC para BIP (<HTTPError 403: 'Forbidden'>).
+2026-12-23 19:00:12 UTC  Noticias: no pude consultar la SEC para RGTI (<HTTPError 403: 'Forbidden'>).
+2026-12-23 19:00:12 UTC  Escáner: descarto RGTI: noticias negativas (nota -0.35)
+2026-12-23 19:00:13 UTC  Noticias: no pude consultar la SEC para SPCX (<HTTPError 403: 'Forbidden'>).
+2026-12-23 19:00:13 UTC  Escáner: descarto SPCX: noticias negativas (nota -0.53)
+2026-12-23 19:00:14 UTC  Noticias: no pude consultar la SEC para ASTS (<HTTPError 403: 'Forbidden'>).
+2026-12-23 19:00:14 UTC  Escáner: descarto ASTS: noticias negativas (nota -0.34)
+2026-12-23 19:00:14 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.53, noticias +0.05), MP (+8.9 %, vol. x4.71, noticias +0.98), ANT (+10.2 %, vol. x0.47, noticias +0.70), ABVX (+8.0 %, vol. x0.49, noticias +0.00), BIP (+4.6 %, vol. x0.9, noticias +0.00)
+2026-12-23 19:00:17 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 2 s.
