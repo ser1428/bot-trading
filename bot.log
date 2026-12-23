@@ -3592,3 +3592,7 @@
 2026-12-23 17:45:28 UTC  Escáner: descarto IONQ: noticias negativas (nota -0.39)
 2026-12-23 17:45:28 UTC  Escáner: descarto RGTI: noticias negativas (nota -0.37)
 2026-12-23 17:45:28 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.53, noticias +0.05), MP (+10.3 %, vol. x4.21, noticias +0.95), ANT (+10.8 %, vol. x0.41, noticias +0.83), ABVX (+6.3 %, vol. x0.36, noticias +0.00), BIP (+4.1 %, vol. x0.78, noticias +0.00)
+2026-12-23 18:45:35 UTC  Escáner: descarto SPCX: noticias negativas (nota -0.54)
+2026-12-23 18:45:36 UTC  Escáner: descarto RGTI: noticias negativas (nota -0.35)
+2026-12-23 18:45:36 UTC  Noticias: no pude consultar la SEC para CRWV (<HTTPError 403: 'Forbidden'>).
+2026-12-23 18:45:36 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.53, noticias +0.05), MP (+8.9 %, vol. x4.61, noticias +0.96), ANT (+10.0 %, vol. x0.46, noticias +0.70), ABVX (+7.7 %, vol. x0.45, noticias +0.00), BIP (+4.3 %, vol. x0.88, noticias +0.00), CRWV (+6.5 %, vol. x0.4, noticias -0.01)
