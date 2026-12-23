@@ -3555,3 +3555,5 @@
 2026-12-23 14:45:11 UTC  Noticias: no pude consultar la SEC para PPTA (<HTTPError 403: 'Forbidden'>).
 2026-12-23 14:45:12 UTC  Noticias: no pude consultar la SEC para SMDS (<HTTPError 403: 'Forbidden'>).
 2026-12-23 14:45:12 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.53, noticias +0.07), MP (+4.9 %, vol. x1.21, noticias +0.65), ANT (+5.5 %, vol. x0.1, noticias +0.91), AGLT (+8.1 %, vol. x0.27, noticias +0.18), MOS (+6.0 %, vol. x0.05, noticias +0.00), CLF (+4.9 %, vol. x0.06, noticias +0.00), PPTA (+4.4 %, vol. x0.09, noticias +0.00), SMDS (+4.7 %, vol. x0.01, noticias +0.00)
+2026-12-23 15:10:08 UTC  --- Cierre Europa: rango 16:30-16:35, entradas hasta 17:05, cierre 17:25 (Madrid)
+2026-12-23 15:10:14 UTC  Precarga de Cierre Europa: 18 valores listos en 5 s.
