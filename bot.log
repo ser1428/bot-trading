@@ -3557,3 +3557,13 @@
 2026-12-23 14:45:12 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.53, noticias +0.07), MP (+4.9 %, vol. x1.21, noticias +0.65), ANT (+5.5 %, vol. x0.1, noticias +0.91), AGLT (+8.1 %, vol. x0.27, noticias +0.18), MOS (+6.0 %, vol. x0.05, noticias +0.00), CLF (+4.9 %, vol. x0.06, noticias +0.00), PPTA (+4.4 %, vol. x0.09, noticias +0.00), SMDS (+4.7 %, vol. x0.01, noticias +0.00)
 2026-12-23 15:10:08 UTC  --- Cierre Europa: rango 16:30-16:35, entradas hasta 17:05, cierre 17:25 (Madrid)
 2026-12-23 15:10:14 UTC  Precarga de Cierre Europa: 18 valores listos en 5 s.
+2026-12-23 15:40:01 UTC  --- Cripto 16:00 UTC: rango 17:00-17:15, entradas hasta 19:00, cierre 20:50 (Madrid)
+2026-12-23 15:40:01 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 0 s.
+2026-12-23 15:45:16 UTC  Noticias: no pude consultar la SEC para SPCX (<HTTPError 403: 'Forbidden'>).
+2026-12-23 15:45:16 UTC  Escáner: descarto SPCX: noticias negativas (nota -0.64)
+2026-12-23 15:45:16 UTC  Noticias: no pude consultar la SEC para IONQ (<HTTPError 403: 'Forbidden'>).
+2026-12-23 15:45:17 UTC  Noticias: no pude consultar la SEC para RGTI (<HTTPError 403: 'Forbidden'>).
+2026-12-23 15:45:18 UTC  Noticias: no pude consultar la SEC para MSTR (<HTTPError 403: 'Forbidden'>).
+2026-12-23 15:45:19 UTC  Noticias: no pude consultar la SEC para BIP (<HTTPError 403: 'Forbidden'>).
+2026-12-23 15:45:19 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.53, noticias +0.06), MP (+6.3 %, vol. x2.56, noticias +0.75), ANT (+9.6 %, vol. x0.29, noticias +0.57), MSTR (-3.9 %, vol. x0.48, noticias +0.37), BIP (+3.4 %, vol. x0.42, noticias +0.00), IONQ (-5.4 %, vol. x0.3, noticias -0.19), RGTI (-4.9 %, vol. x0.28, noticias -0.16)
+2026-12-23 15:50:02 UTC  --- Fin de Cripto 12:00 UTC. Operaciones: 1. Saldo 948.84€
