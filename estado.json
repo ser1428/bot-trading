@@ -1,7 +1,33 @@
 {
   "saldo_simulacion": 942.0636,
   "racha_perdidas": 4,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "PLTR",
+    "nombre": "Palantir",
+    "region": "US",
+    "ventana": "eeuu_sesion",
+    "hora_entrada": "2026-12-23T16:35:19.049910+00:00",
+    "precio_entrada": 208.09741416320801,
+    "importe_eur": 471.03,
+    "comision_entrada": 1.0,
+    "stop": 206.1713381021309,
+    "objetivo": 211.9495662853622,
+    "puntuacion": 0.8,
+    "riesgo_pct": 0.68,
+    "analisis": {
+      "tipo": "maximo_dia",
+      "tecnica": 0.81,
+      "mercado": 1.0,
+      "noticias": "Noticias +0.24: titulares +0.24 (3 con tono): «Palantir Soars 16% in a Week as JPMorgan Picks It for 2027. Michael Burry Calls Its Valuat» → nota de la señal 0.73 → 0.80",
+      "nota_tecnica": 0.732,
+      "nota_noticias": 0.239,
+      "tm_objetivo_pct": 16.7,
+      "tm_stop_pct": 50.5,
+      "tm_ninguno_pct": 32.8,
+      "tm_media_pct": -0.014,
+      "tm_dias": 60
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -14,7 +40,7 @@
       "dia": "2026-12-23",
       "ops": 0,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "europa_cierre": {
       "dia": "2026-12-23",
@@ -72,7 +98,7 @@
     },
     "eeuu_sesion": {
       "dia": "2026-12-23",
-      "ops": 0,
+      "ops": 1,
       "anunciada": true,
       "terminada": false
     }
@@ -81,7 +107,7 @@
     "fecha": "2026-12-23",
     "saldo_inicio": 954.943685917932,
     "ops_grupo": {
-      "US": 0,
+      "US": 1,
       "CRIPTO": 2,
       "EUROPA": 1
     }

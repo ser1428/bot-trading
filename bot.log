@@ -3570,3 +3570,20 @@
 2026-12-23 16:25:03 UTC  --- Fin de Cierre Europa. Operaciones: 0. Saldo 948.53€
 2026-12-23 16:25:04 UTC  --- Fin de Sesión Europa. Operaciones: 1. Saldo 948.53€
 2026-12-23 16:25:05 UTC  VENTA Inditex (cierre_sesion) a 59.6901  resultado -5.68€  saldo 942.06€
+2026-12-23 16:25:13 UTC  17:25 Madrid: sin señal (29 valores revisados en Sesión EE. UU., Cripto 16:00 UTC).
+2026-12-23 16:30:12 UTC  --- Fin de Apertura EE. UU.. Operaciones: 0. Saldo 942.06€
+2026-12-23 16:30:25 UTC  17:30 Madrid: Microsoft (rebote_vwap) tiene nota 0.50 y ahora se exige 0.62.
+2026-12-23 16:30:26 UTC  17:30 Madrid: JPMorgan (rebote_vwap) tiene nota 0.52 y ahora se exige 0.62.
+2026-12-23 16:30:26 UTC  17:30 Madrid: sin señal (29 valores revisados en Sesión EE. UU., Cripto 16:00 UTC).
+2026-12-23 16:35:17 UTC  17:35 Madrid: S&P 500 (SPY) (rebote_vwap) tiene nota 0.58 y ahora se exige 0.62.
+2026-12-23 16:35:18 UTC  17:35 Madrid: S&P 500 (SPY): las buenas noticias suben la señal de 0.58 a 0.71. Noticias +0.40: titulares +0.40 (7 con tono): «S&P 500 Today: What Investors Need to Know as Rate Hike Fears Grow. A scorching inflation »
+2026-12-23 16:35:18 UTC  17:35 Madrid: Nasdaq 100 (QQQ) (rebote_vwap) tiene nota 0.60 y ahora se exige 0.62.
+2026-12-23 16:35:18 UTC  17:35 Madrid: Nasdaq 100 (QQQ): las buenas noticias suben la señal de 0.60 a 0.66. Noticias +0.20: titulares +0.20 (4 con tono): «S&P 500 Today: What Investors Need to Know as Rate Hike Fears Grow. A scorching inflation »
+2026-12-23 16:35:19 UTC    Palantir: Noticias +0.24: titulares +0.24 (3 con tono): «Palantir Soars 16% in a Week as JPMorgan Picks It for 2027. Michael Burry Calls Its Valuat» → nota de la señal 0.73 → 0.80
+2026-12-23 16:35:19 UTC    Palantir: Time Machine (60 días, 5000 simulaciones): objetivo antes 17 % · stop antes 51 % · ninguno 33 % · media -0.01 % antes de costes
+2026-12-23 16:35:19 UTC  COMPRA Palantir [Sesión EE. UU.] 471.03€ a 208.0974 | stop 206.1713 | objetivo 211.9496 | nota 0.80 | riesgo 0.7%
+2026-12-23 16:45:16 UTC  Escáner: descarto SPCX: noticias negativas (nota -0.43)
+2026-12-23 16:45:17 UTC  Noticias: no pude consultar la SEC para FTAI (<HTTPError 403: 'Forbidden'>).
+2026-12-23 16:45:19 UTC  Escáner: descarto IONQ: noticias negativas (nota -0.41)
+2026-12-23 16:45:19 UTC  Escáner: descarto RGTI: noticias negativas (nota -0.39)
+2026-12-23 16:45:19 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.53, noticias +0.06), MP (+10.1 %, vol. x3.58, noticias +0.89), ANT (+9.5 %, vol. x0.36, noticias +0.60), FTAI (+5.7 %, vol. x0.41, noticias +0.00), BIP (+3.7 %, vol. x0.57, noticias +0.00)
