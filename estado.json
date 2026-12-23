@@ -1,7 +1,33 @@
 {
   "saldo_simulacion": 947.7473,
   "racha_perdidas": 3,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "ITX.MC",
+    "nombre": "Inditex",
+    "region": "ES",
+    "ventana": "europa_sesion",
+    "hora_entrada": "2026-12-23T14:20:05.519112+00:00",
+    "precio_entrada": 59.66981938934326,
+    "importe_eur": 928.79,
+    "comision_entrada": 3.0,
+    "stop": 58.95378155667114,
+    "objetivo": 61.101895054687496,
+    "puntuacion": 0.71,
+    "riesgo_pct": 1.81,
+    "analisis": {
+      "tipo": "rebote_vwap",
+      "tecnica": 0.75,
+      "mercado": 0.5,
+      "noticias": "Noticias +0.42: titulares +0.42 (1 con tono): «Erste upgrades Broadcom, SpaceX and Inditex, sees positive 2027 for stocks. Investing.com » → nota de la señal 0.58 → 0.71",
+      "nota_tecnica": 0.58,
+      "nota_noticias": 0.417,
+      "tm_objetivo_pct": 0.0,
+      "tm_stop_pct": 5.2,
+      "tm_ninguno_pct": 94.8,
+      "tm_media_pct": -0.086,
+      "tm_dias": 59
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -13,7 +39,7 @@
     "eeuu_apertura": {
       "dia": "2026-12-23",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "europa_cierre": {
@@ -66,14 +92,14 @@
     },
     "europa_sesion": {
       "dia": "2026-12-23",
-      "ops": 0,
+      "ops": 1,
       "anunciada": true,
       "terminada": false
     },
     "eeuu_sesion": {
       "dia": "2026-12-23",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     }
   },
@@ -83,7 +109,7 @@
     "ops_grupo": {
       "US": 0,
       "CRIPTO": 2,
-      "EUROPA": 0
+      "EUROPA": 1
     }
   }
 }
