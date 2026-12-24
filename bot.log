@@ -3821,3 +3821,23 @@
 2026-12-24 15:10:08 UTC  --- Cierre Europa: rango 16:30-16:35, entradas hasta 17:05, cierre 17:25 (Madrid)
 2026-12-24 15:10:14 UTC  Precarga de Cierre Europa: 18 valores listos en 5 s.
 2026-12-24 15:30:59 UTC  VENTA Telefónica (tiempo) a 3.7461  resultado -8.14€  saldo 928.80€
+2026-12-24 15:31:03 UTC  16:31 Madrid: sin señal (44 valores revisados en Sesión Europa, Sesión EE. UU.).
+2026-12-24 15:35:15 UTC  16:35 Madrid: Microsoft (rebote_vwap) tiene nota 0.60 y ahora se exige 0.62.
+2026-12-24 15:35:16 UTC  16:35 Madrid: Microsoft: las buenas noticias suben la señal de 0.60 a 0.69. Noticias +0.29: titulares +0.29 (5 con tono): «Nasdaq Composite Today: Trade Truce Spurs Tech Before the Opening Bell. Chip stocks are su»
+2026-12-24 15:35:17 UTC  16:35 Madrid: AMD da señal (0.68) pero las noticias la bajan a 0.61. Noticias -0.23: titulares -0.23 (6 con tono): «Wall Street Expects AMD Stock to Jump 33% by the End of 2027. Can It Deliver?. AMD stock h»
+2026-12-24 15:35:17 UTC  16:35 Madrid: Alphabet (rebote_vwap) tiene nota 0.61 y ahora se exige 0.62.
+2026-12-24 15:35:20 UTC  16:35 Madrid: Alphabet: las buenas noticias suben la señal de 0.61 a 0.67. Noticias +0.20: titulares +0.20 (7 con tono): «AI Ate the Buybacks: Alphabet and Meta Went From $66 Billion to Zero. Two of the biggest b»
+2026-12-24 15:35:20 UTC  16:35 Madrid: Broadcom (rebote_vwap) tiene nota 0.62 y ahora se exige 0.62.
+2026-12-24 15:35:22 UTC  16:35 Madrid: Broadcom: las buenas noticias suben la señal de 0.62 a 0.62. Noticias +0.00: titulares +0.00 (4 con tono): «AI Infrastructure Sell-Off: The 3 Best Chip Stocks to Buy With $15,000 for 2027. It's not »
+2026-12-24 15:35:22 UTC  16:35 Madrid: Palantir (rebote_vwap) tiene nota 0.61 y ahora se exige 0.62.
+2026-12-24 15:35:24 UTC  16:35 Madrid: Palantir: las buenas noticias suben la señal de 0.61 a 0.63. Noticias +0.06: titulares +0.06 (3 con tono): «Palantir Soars 16% in a Week as JPMorgan Picks It for 2027. Michael Burry Calls Its Valuat»
+2026-12-24 15:35:26 UTC    Intel: Noticias +0.22: titulares +0.22 (4 con tono): «AMD CEO Lisa Su Sold $16 Million of Stock Last Week. Shares Have Climbed 14% in a Week and» → nota de la señal 0.68 → 0.74
+2026-12-24 15:35:26 UTC    Intel: Time Machine (60 días, 5000 simulaciones): objetivo antes 25 % · stop antes 53 % · ninguno 21 % · media +0.10 % antes de costes
+2026-12-24 15:35:26 UTC  COMPRA Intel [Sesión EE. UU.] 464.40€ a 57.9424 | stop 57.2052 | objetivo 59.4168 | nota 0.74 | riesgo 0.9%
+2026-12-24 15:40:09 UTC  --- Cripto 16:00 UTC: rango 17:00-17:15, entradas hasta 19:00, cierre 20:50 (Madrid)
+2026-12-24 15:40:09 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 0 s.
+2026-12-24 15:45:14 UTC  Noticias: no pude consultar la SEC para XE (<HTTPError 403: 'Forbidden'>).
+2026-12-24 15:45:15 UTC  Noticias: no pude consultar la SEC para IREN (<HTTPError 403: 'Forbidden'>).
+2026-12-24 15:45:16 UTC  Noticias: no pude consultar la SEC para GLXY (<HTTPError 403: 'Forbidden'>).
+2026-12-24 15:45:16 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.44, noticias +0.00), AGLT (+19.1 %, vol. x1.6, noticias +0.00), MSTR (+5.8 %, vol. x0.61, noticias +0.47), XE (+9.8 %, vol. x0.59, noticias -0.01), HSAI (+6.4 %, vol. x1.07, noticias +0.06), GLXY (+7.3 %, vol. x0.22, noticias +0.10), GNRC (+6.2 %, vol. x0.43, noticias +0.00), IREN (+7.4 %, vol. x0.41, noticias -0.16)
+2026-12-24 15:50:01 UTC  --- Fin de Cripto 12:00 UTC. Operaciones: 0. Saldo 928.50€
