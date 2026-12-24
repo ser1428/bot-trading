@@ -39,7 +39,7 @@
     "eeuu_apertura": {
       "dia": "2026-12-24",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "europa_cierre": {
@@ -99,7 +99,7 @@
     "eeuu_sesion": {
       "dia": "2026-12-24",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     }
   },
