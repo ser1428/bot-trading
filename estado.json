@@ -1,7 +1,33 @@
 {
   "saldo_simulacion": 936.9437,
   "racha_perdidas": 1,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "TEF.MC",
+    "nombre": "Telefónica",
+    "region": "ES",
+    "ventana": "europa_sesion",
+    "hora_entrada": "2026-12-24T12:30:55.730160+00:00",
+    "precio_entrada": 3.754876520991325,
+    "importe_eur": 918.2,
+    "comision_entrada": 3.0,
+    "stop": 3.709818002739429,
+    "objetivo": 3.8449935574951173,
+    "puntuacion": 0.68,
+    "riesgo_pct": 1.82,
+    "analisis": {
+      "tipo": "maximo_dia",
+      "tecnica": 1.0,
+      "mercado": 0.5,
+      "noticias": "Noticias +0.05: titulares +0.05 (1 con tono): «Freenet shares jump nearly 3% after raising 2026 guidance on Telefónica deal. Investing.co» → nota de la señal 0.67 → 0.68",
+      "nota_tecnica": 0.667,
+      "nota_noticias": 0.051,
+      "tm_objetivo_pct": 0.0,
+      "tm_stop_pct": 4.5,
+      "tm_ninguno_pct": 95.5,
+      "tm_media_pct": 0.122,
+      "tm_dias": 59
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -66,7 +92,7 @@
     },
     "europa_sesion": {
       "dia": "2026-12-24",
-      "ops": 0,
+      "ops": 1,
       "anunciada": true,
       "terminada": false
     },
@@ -83,7 +109,7 @@
     "ops_grupo": {
       "US": 0,
       "CRIPTO": 3,
-      "EUROPA": 0
+      "EUROPA": 1
     }
   }
 }
