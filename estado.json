@@ -1,33 +1,7 @@
 {
-  "saldo_simulacion": 928.8039,
-  "racha_perdidas": 2,
-  "posicion": {
-    "simbolo": "INTC",
-    "nombre": "Intel",
-    "region": "US",
-    "ventana": "eeuu_sesion",
-    "hora_entrada": "2026-12-24T15:35:26.126620+00:00",
-    "precio_entrada": 57.94237673683166,
-    "importe_eur": 464.4,
-    "comision_entrada": 1.0,
-    "stop": 57.205171076946804,
-    "objetivo": 59.416788056601376,
-    "puntuacion": 0.74,
-    "riesgo_pct": 0.85,
-    "analisis": {
-      "tipo": "rebote_vwap",
-      "tecnica": 0.54,
-      "mercado": 1.0,
-      "noticias": "Noticias +0.22: titulares +0.22 (4 con tono): «AMD CEO Lisa Su Sold $16 Million of Stock Last Week. Shares Have Climbed 14% in a Week and» → nota de la señal 0.68 → 0.74",
-      "nota_tecnica": 0.678,
-      "nota_noticias": 0.219,
-      "tm_objetivo_pct": 25.4,
-      "tm_stop_pct": 53.2,
-      "tm_ninguno_pct": 21.4,
-      "tm_media_pct": 0.103,
-      "tm_dias": 60
-    }
-  },
+  "saldo_simulacion": 920.5553,
+  "racha_perdidas": 3,
+  "posicion": null,
   "parado": false,
   "ventanas": {
     "europa_apertura": {
