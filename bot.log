@@ -3805,3 +3805,16 @@
 2026-12-24 14:10:33 UTC  Precarga de Apertura EE. UU.: 27 valores listos en 26 s.
 2026-12-24 14:10:33 UTC  --- Sesión EE. UU.: rango 15:30-15:45, entradas hasta 21:30, cierre 21:55 (Madrid)
 2026-12-24 14:10:34 UTC  Precarga de Sesión EE. UU.: 23 valores listos en 0 s.
+2026-12-24 14:35:04 UTC  Noticias: no pude consultar la SEC para IRDM (<HTTPError 403: 'Forbidden'>).
+2026-12-24 14:35:05 UTC  Noticias: no pude consultar la SEC para AGLT (<HTTPError 403: 'Forbidden'>).
+2026-12-24 14:35:06 UTC  Noticias: no pude consultar la SEC para CWEN (<HTTPError 403: 'Forbidden'>).
+2026-12-24 14:35:07 UTC  Noticias: no pude consultar la SEC para HSAI (<HTTPError 403: 'Forbidden'>).
+2026-12-24 14:35:08 UTC  Noticias: no pude consultar la SEC para ANT (<HTTPError 403: 'Forbidden'>).
+2026-12-24 14:35:09 UTC  Noticias: no pude consultar la SEC para GRAL (<HTTPError 403: 'Forbidden'>).
+2026-12-24 14:35:09 UTC  Noticias: no pude consultar la SEC para GLNG (<HTTPError 403: 'Forbidden'>).
+2026-12-24 14:35:10 UTC  Noticias: no pude consultar la SEC para YOU (<HTTPError 403: 'Forbidden'>).
+2026-12-24 14:35:10 UTC  Escáner EE. UU. [Apertura EE. UU.]: IRDM (+0.0 %, vol. x11.44, noticias +0.00), ANT (+4.3 %, vol. x0.07, noticias +0.81), AGLT (+9.2 %, vol. x0.17, noticias +0.00), CWEN (+7.2 %, vol. x0.07, noticias +0.00), HSAI (+5.8 %, vol. x0.14, noticias +0.06), GRAL (+3.3 %, vol. x0.03, noticias +0.06), GLNG (+3.2 %, vol. x0.04, noticias +0.00), YOU (+3.3 %, vol. x0.01, noticias +0.00)
+2026-12-24 14:45:08 UTC  Noticias: no pude consultar la SEC para MSTR (<HTTPError 403: 'Forbidden'>).
+2026-12-24 14:45:09 UTC  Noticias: no pude consultar la SEC para TPR (<HTTPError 403: 'Forbidden'>).
+2026-12-24 14:45:10 UTC  Noticias: no pude consultar la SEC para GNRC (<HTTPError 403: 'Forbidden'>).
+2026-12-24 14:45:10 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.44, noticias +0.00), AGLT (+15.6 %, vol. x0.42, noticias +0.00), HSAI (+7.6 %, vol. x0.43, noticias +0.06), MSTR (+4.1 %, vol. x0.21, noticias +0.47), CWEN (+6.3 %, vol. x0.11, noticias +0.00), GRAL (+3.9 %, vol. x0.11, noticias +0.06), TPR (+4.1 %, vol. x0.09, noticias +0.00), GNRC (+3.9 %, vol. x0.12, noticias +0.00)
