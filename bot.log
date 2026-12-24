@@ -3659,3 +3659,7 @@
 2026-12-23 20:55:02 UTC  --- Fin de Sesión EE. UU.. Operaciones: 1. Saldo 938.20€
 2026-12-23 23:50:05 UTC  --- Fin de Cripto 20:00 UTC. Operaciones: 1. Saldo 938.92€
 2026-12-23 23:50:06 UTC  VENTA XRP (cierre_sesion) a 0.7260  resultado -0.61€  saldo 938.15€
+2026-12-23 23:50:18 UTC  Esperando a Cripto 00:00 UTC (24-12 01:00 Madrid).
+2026-12-24 00:00:18 UTC  --- Cripto 00:00 UTC: rango 01:00-01:15, entradas hasta 03:00, cierre 04:50 (Madrid)
+2026-12-24 00:00:19 UTC  Precarga de Cripto 00:00 UTC: 4 valores listos en 1 s.
+2026-12-24 00:15:23 UTC  01:15 Madrid: sin señal (4 valores revisados en Cripto 00:00 UTC).

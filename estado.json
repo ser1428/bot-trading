@@ -29,10 +29,10 @@
       "terminada": true
     },
     "cripto_00": {
-      "dia": "2026-12-23",
+      "dia": "2026-12-24",
       "ops": 0,
       "anunciada": true,
-      "terminada": true
+      "terminada": false
     },
     "cripto_04": {
       "dia": "2026-12-23",
@@ -79,6 +79,11 @@
   },
   "dia": {
     "fecha": "2026-12-24",
-    "saldo_inicio": 938.3946621891978
+    "saldo_inicio": 938.3946621891978,
+    "ops_grupo": {
+      "US": 0,
+      "CRIPTO": 0,
+      "EUROPA": 0
+    }
   }
 }
