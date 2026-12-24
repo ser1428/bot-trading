@@ -1,7 +1,33 @@
 {
   "saldo_simulacion": 920.5553,
   "racha_perdidas": 3,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "GOOGL",
+    "nombre": "Alphabet",
+    "region": "US",
+    "ventana": "eeuu_sesion",
+    "hora_entrada": "2026-12-24T17:50:08.154296+00:00",
+    "precio_entrada": 293.2129375,
+    "importe_eur": 460.28,
+    "comision_entrada": 1.0,
+    "stop": 290.867234,
+    "objetivo": 297.9043445000001,
+    "puntuacion": 0.82,
+    "riesgo_pct": 0.62,
+    "analisis": {
+      "tipo": "rebote_vwap",
+      "tecnica": 0.74,
+      "mercado": 0.5,
+      "noticias": "Noticias +0.82: titulares +0.82 (7 con tono): «Anthropic’s Claude Opus 5.6 Beats Google’s Gemini On DualEntry Accounting AI Benchmark — A» → nota de la señal 0.58 → 0.82",
+      "nota_tecnica": 0.578,
+      "nota_noticias": 0.821,
+      "tm_objetivo_pct": 1.3,
+      "tm_stop_pct": 38.9,
+      "tm_ninguno_pct": 59.8,
+      "tm_media_pct": -0.199,
+      "tm_dias": 59
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -72,7 +98,7 @@
     },
     "eeuu_sesion": {
       "dia": "2026-12-24",
-      "ops": 1,
+      "ops": 2,
       "anunciada": true,
       "terminada": false
     }
@@ -81,7 +107,7 @@
     "fecha": "2026-12-24",
     "saldo_inicio": 938.3946621891978,
     "ops_grupo": {
-      "US": 1,
+      "US": 2,
       "CRIPTO": 3,
       "EUROPA": 1
     }

@@ -3881,3 +3881,23 @@
 2026-12-24 16:43:07 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.44, noticias +0.00), AGLT (+21.6 %, vol. x2.2, noticias +0.00), XE (+9.8 %, vol. x0.79, noticias -0.01), HSAI (+6.3 %, vol. x1.27, noticias +0.05), MSTR (+7.4 %, vol. x0.88, noticias +0.10), GLXY (+8.4 %, vol. x0.35, noticias +0.09), GNRC (+6.8 %, vol. x0.64, noticias +0.00), IREN (+8.1 %, vol. x0.63, noticias -0.15)
 2026-12-24 16:43:09 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 1 s.
 2026-12-24 17:41:49 UTC  VENTA Intel (stop) a 57.1627  resultado -8.25€  saldo 920.56€
+2026-12-24 17:41:55 UTC  18:41 Madrid: sin señal (34 valores revisados en Sesión EE. UU., Cripto 16:00 UTC).
+2026-12-24 17:42:55 UTC  Noticias: no pude consultar la SEC para MP (<HTTPError 403: 'Forbidden'>).
+2026-12-24 17:42:55 UTC  Escáner: descarto MP: noticias negativas (nota -0.47)
+2026-12-24 17:42:56 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.44, noticias +0.00), AGLT (+21.7 %, vol. x2.75, noticias +0.00), MSTR (+7.4 %, vol. x1.1, noticias +0.33), HSAI (+6.0 %, vol. x1.42, noticias +0.05), GNRC (+6.8 %, vol. x0.82, noticias +0.26), XE (+8.8 %, vol. x0.93, noticias -0.01), IREN (+8.9 %, vol. x0.76, noticias -0.15)
+2026-12-24 17:45:20 UTC  18:45 Madrid: Apple (rebote_vwap) tiene nota 0.53 y ahora se exige 0.70.
+2026-12-24 17:45:21 UTC  18:45 Madrid: Microsoft (rebote_vwap) tiene nota 0.55 y ahora se exige 0.70.
+2026-12-24 17:45:21 UTC  18:45 Madrid: Exxon Mobil (rebote_vwap) tiene nota 0.48 y ahora se exige 0.70.
+2026-12-24 17:45:21 UTC  18:45 Madrid: Eli Lilly (ruptura_30m) tiene nota 0.52 y ahora se exige 0.70.
+2026-12-24 17:47:10 UTC  18:47 Madrid: sin señal (33 valores revisados en Sesión EE. UU., Cripto 16:00 UTC).
+2026-12-24 17:50:05 UTC  18:50 Madrid: Apple (rebote_vwap) tiene nota 0.55 y ahora se exige 0.70.
+2026-12-24 17:50:05 UTC  18:50 Madrid: Microsoft (rebote_vwap) tiene nota 0.55 y ahora se exige 0.70.
+2026-12-24 17:50:05 UTC  18:50 Madrid: Alphabet (rebote_vwap) tiene nota 0.58 y ahora se exige 0.70.
+2026-12-24 17:50:06 UTC  18:50 Madrid: Alphabet: las buenas noticias suben la señal de 0.58 a 0.82. Noticias +0.82: titulares +0.82 (7 con tono): «Anthropic’s Claude Opus 5.6 Beats Google’s Gemini On DualEntry Accounting AI Benchmark — A»
+2026-12-24 17:50:06 UTC  18:50 Madrid: Palantir (rebote_vwap) tiene nota 0.57 y ahora se exige 0.70.
+2026-12-24 17:50:06 UTC  18:50 Madrid: Oracle (rebote_vwap) tiene nota 0.58 y ahora se exige 0.70.
+2026-12-24 17:50:07 UTC  18:50 Madrid: Uber (maximo_dia) tiene nota 0.61 y ahora se exige 0.70.
+2026-12-24 17:50:08 UTC  18:50 Madrid: Uber: las buenas noticias suben la señal de 0.61 a 0.72. Noticias +0.36: titulares +0.36 (5 con tono): «Will Uber's Partnership With India's Zoomcar Be a Growth Catalyst?. Uber's nationwide Zoom»
+2026-12-24 17:50:08 UTC    Alphabet: Noticias +0.82: titulares +0.82 (7 con tono): «Anthropic’s Claude Opus 5.6 Beats Google’s Gemini On DualEntry Accounting AI Benchmark — A» → nota de la señal 0.58 → 0.82
+2026-12-24 17:50:08 UTC    Alphabet: Time Machine (59 días, 5000 simulaciones): objetivo antes 1 % · stop antes 39 % · ninguno 60 % · media -0.20 % antes de costes
+2026-12-24 17:50:08 UTC  COMPRA Alphabet [Sesión EE. UU.] 460.28€ a 293.2129 | stop 290.8672 | objetivo 297.9043 | nota 0.82 | riesgo 0.6%
