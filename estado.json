@@ -34,10 +34,10 @@
       "terminada": false
     },
     "eeuu_apertura": {
-      "dia": "2026-12-23",
+      "dia": "2026-12-24",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "europa_cierre": {
       "dia": "2026-12-24",
@@ -46,10 +46,10 @@
       "terminada": false
     },
     "eeuu_cierre": {
-      "dia": "2026-12-23",
+      "dia": "2026-12-24",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_00": {
       "dia": "2026-12-24",
@@ -94,10 +94,10 @@
       "terminada": false
     },
     "eeuu_sesion": {
-      "dia": "2026-12-23",
-      "ops": 1,
-      "anunciada": true,
-      "terminada": true
+      "dia": "2026-12-24",
+      "ops": 0,
+      "anunciada": false,
+      "terminada": false
     }
   },
   "dia": {

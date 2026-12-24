@@ -3685,3 +3685,5 @@
 2026-12-24 04:15:19 UTC  Sin datos de BTC/EUR: RequestTimeout('bitvavo GET https://api.bitvavo.com/v2/BTC-EUR/candles?interval=1m&limit=1000')
 2026-12-24 04:15:23 UTC    Solana: Time Machine (59 días, 5000 simulaciones): objetivo antes 9 % · stop antes 42 % · ninguno 49 % · media -0.06 % antes de costes
 2026-12-24 04:15:23 UTC  COMPRA Solana [Cripto 04:00 UTC] 140.55€ a 55.3347 | stop 54.7813 | objetivo 56.4413 | nota 0.69 | riesgo 0.2%
+2026-12-24 05:50:41 UTC  Relevo: me apago para que siga la siguiente ejecución (retomará la posición abierta).
+2026-12-24 05:50:42 UTC  Siguiente ejecución en cola.
