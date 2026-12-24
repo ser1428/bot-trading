@@ -3913,3 +3913,10 @@
 2026-12-24 20:55:02 UTC  --- Fin de Cierre EE. UU.. Operaciones: 0. Saldo 920.21€
 2026-12-24 20:55:03 UTC  --- Fin de Sesión EE. UU.. Operaciones: 2. Saldo 920.21€
 2026-12-24 20:55:03 UTC  VENTA Alphabet (cierre_sesion) a 292.9021  resultado -2.49€  saldo 918.07€
+2026-12-24 20:55:15 UTC  Sin datos de BTC/EUR: RequestTimeout('bitvavo GET https://api.bitvavo.com/v2/BTC-EUR/candles?interval=1m&limit=1000')
+2026-12-24 20:55:18 UTC  21:55 Madrid: sin señal (3 valores revisados en Cripto 20:00 UTC).
+2026-12-24 21:00:21 UTC  22:00 Madrid: sin señal (4 valores revisados en Cripto 20:00 UTC).
+2026-12-24 21:05:39 UTC  22:05 Madrid: sin señal (4 valores revisados en Cripto 20:00 UTC).
+2026-12-24 21:10:54 UTC  22:10 Madrid: sin señal (4 valores revisados en Cripto 20:00 UTC).
+2026-12-24 21:16:07 UTC  22:16 Madrid: sin señal (4 valores revisados en Cripto 20:00 UTC).
+2026-12-24 21:21:19 UTC  22:21 Madrid: sin señal (4 valores revisados en Cripto 20:00 UTC).
