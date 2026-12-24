@@ -3663,3 +3663,6 @@
 2026-12-24 00:00:18 UTC  --- Cripto 00:00 UTC: rango 01:00-01:15, entradas hasta 03:00, cierre 04:50 (Madrid)
 2026-12-24 00:00:19 UTC  Precarga de Cripto 00:00 UTC: 4 valores listos en 1 s.
 2026-12-24 00:15:23 UTC  01:15 Madrid: sin señal (4 valores revisados en Cripto 00:00 UTC).
+2026-12-24 00:20:40 UTC  01:20 Madrid: sin señal (4 valores revisados en Cripto 00:00 UTC).
+2026-12-24 00:24:39 UTC  Relevo: me apago para que siga la siguiente ejecución.
+2026-12-24 00:24:40 UTC  Siguiente ejecución en cola.
