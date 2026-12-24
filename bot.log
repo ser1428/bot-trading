@@ -3846,3 +3846,37 @@
 2026-12-24 16:30:09 UTC  --- Fin de Apertura EE. UU.. Operaciones: 0. Saldo 927.82€
 2026-12-24 16:41:48 UTC  Relevo: me apago para que siga la siguiente ejecución (retomará la posición abierta).
 2026-12-24 16:41:49 UTC  Siguiente ejecución en cola.
+2026-12-24 16:42:40 UTC  Noticias: no pude consultar la SEC para SPY (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:40 UTC  Noticias: no pude consultar la SEC para QQQ (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:41 UTC  Noticias: no pude consultar la SEC para AAPL (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:42 UTC  Noticias: no pude consultar la SEC para NVDA (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:43 UTC  Noticias: no pude consultar la SEC para TSLA (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:44 UTC  Noticias: no pude consultar la SEC para MSFT (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:45 UTC  Noticias: no pude consultar la SEC para AMZN (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:46 UTC  Noticias: no pude consultar la SEC para META (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:47 UTC  Noticias: no pude consultar la SEC para AMD (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:48 UTC  Noticias: no pude consultar la SEC para GOOGL (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:49 UTC  Noticias: no pude consultar la SEC para AVGO (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:50 UTC  Noticias: no pude consultar la SEC para NFLX (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:51 UTC  Noticias: no pude consultar la SEC para PLTR (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:52 UTC  Noticias: no pude consultar la SEC para MU (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:53 UTC  Noticias: no pude consultar la SEC para INTC (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:54 UTC  Noticias: no pude consultar la SEC para ORCL (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:55 UTC  Noticias: no pude consultar la SEC para UBER (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:56 UTC  Noticias: no pude consultar la SEC para JPM (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:57 UTC  Noticias: no pude consultar la SEC para XOM (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:57 UTC  Noticias: no pude consultar la SEC para LLY (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:58 UTC  Noticias: no pude consultar la SEC para SHOP (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:42:59 UTC  Noticias: no pude consultar la SEC para GLD (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:43:00 UTC  Noticias: no pude consultar la SEC para SMH (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:43:00 UTC  Precarga de Sesión EE. UU.: 23 valores listos en 23 s.
+2026-12-24 16:43:01 UTC  Noticias: no pude consultar la SEC para IRDM (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:43:02 UTC  Noticias: no pude consultar la SEC para AGLT (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:43:03 UTC  Noticias: no pude consultar la SEC para XE (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:43:04 UTC  Noticias: no pude consultar la SEC para HSAI (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:43:04 UTC  Noticias: no pude consultar la SEC para MSTR (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:43:05 UTC  Noticias: no pude consultar la SEC para IREN (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:43:06 UTC  Noticias: no pude consultar la SEC para GLXY (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:43:07 UTC  Noticias: no pude consultar la SEC para GNRC (<HTTPError 403: 'Forbidden'>).
+2026-12-24 16:43:07 UTC  Escáner EE. UU. [Sesión EE. UU.]: IRDM (+0.0 %, vol. x11.44, noticias +0.00), AGLT (+21.6 %, vol. x2.2, noticias +0.00), XE (+9.8 %, vol. x0.79, noticias -0.01), HSAI (+6.3 %, vol. x1.27, noticias +0.05), MSTR (+7.4 %, vol. x0.88, noticias +0.10), GLXY (+8.4 %, vol. x0.35, noticias +0.09), GNRC (+6.8 %, vol. x0.64, noticias +0.00), IREN (+8.1 %, vol. x0.63, noticias -0.15)
+2026-12-24 16:43:09 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 1 s.
