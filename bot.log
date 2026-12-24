@@ -3688,3 +3688,11 @@
 2026-12-24 05:50:41 UTC  Relevo: me apago para que siga la siguiente ejecución (retomará la posición abierta).
 2026-12-24 05:50:42 UTC  Siguiente ejecución en cola.
 2026-12-24 05:51:16 UTC  Precarga de Cripto 04:00 UTC: 4 valores listos en 4 s.
+2026-12-24 07:40:05 UTC  --- Apertura Europa: rango 09:00-09:05, entradas hasta 10:00, cierre 11:00 (Madrid)
+2026-12-24 07:40:36 UTC  Precarga de Apertura Europa: 18 valores listos en 31 s.
+2026-12-24 07:40:36 UTC  --- Sesión Europa: rango 09:00-09:15, entradas hasta 17:00, cierre 17:25 (Madrid)
+2026-12-24 07:40:37 UTC  Precarga de Sesión Europa: 14 valores listos en 0 s.
+2026-12-24 07:40:37 UTC  --- Cripto 08:00 UTC: rango 09:00-09:15, entradas hasta 11:00, cierre 12:50 (Madrid)
+2026-12-24 07:40:37 UTC  Precarga de Cripto 08:00 UTC: 4 valores listos en 0 s.
+2026-12-24 07:50:06 UTC  --- Fin de Cripto 04:00 UTC. Operaciones: 1. Saldo 938.43€
+2026-12-24 07:50:06 UTC  VENTA Solana (cierre_sesion) a 55.8621  resultado +0.63€  saldo 937.65€
