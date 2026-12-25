@@ -45,7 +45,7 @@
     "europa_cierre": {
       "dia": "2026-12-25",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "eeuu_cierre": {
