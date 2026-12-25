@@ -1,7 +1,30 @@
 {
   "saldo_simulacion": 917.2872,
   "racha_perdidas": 0,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "ETH/EUR",
+    "nombre": "Ethereum",
+    "region": "CRIPTO",
+    "ventana": "cripto_08",
+    "hora_entrada": "2026-12-25T09:45:01.927496+00:00",
+    "precio_entrada": 1494.636945,
+    "importe_eur": 137.59,
+    "comision_entrada": 0.34397500000000003,
+    "stop": 1479.69057555,
+    "objetivo": 1524.5296839000002,
+    "puntuacion": 0.76,
+    "riesgo_pct": 0.22,
+    "analisis": {
+      "tipo": "maximo_dia",
+      "tecnica": 0.97,
+      "mercado": 1.0,
+      "tm_objetivo_pct": 5.7,
+      "tm_stop_pct": 17.8,
+      "tm_ninguno_pct": 76.5,
+      "tm_media_pct": 0.179,
+      "tm_dias": 59
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -42,7 +65,7 @@
     },
     "cripto_08": {
       "dia": "2026-12-25",
-      "ops": 0,
+      "ops": 1,
       "anunciada": true,
       "terminada": false
     },
@@ -82,7 +105,7 @@
     "saldo_inicio": 918.0673,
     "ops_grupo": {
       "US": 0,
-      "CRIPTO": 2,
+      "CRIPTO": 3,
       "EUROPA": 0
     }
   }
