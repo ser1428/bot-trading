@@ -1,7 +1,30 @@
 {
   "saldo_simulacion": 917.1175,
   "racha_perdidas": 5,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "BTC/EUR",
+    "nombre": "Bitcoin",
+    "region": "CRIPTO",
+    "ventana": "cripto_04",
+    "hora_entrada": "2026-12-25T05:05:06.210996+00:00",
+    "precio_entrada": 46193.085,
+    "importe_eur": 137.57,
+    "comision_entrada": 0.343925,
+    "stop": 45731.15415,
+    "objetivo": 47116.94669999999,
+    "puntuacion": 0.67,
+    "riesgo_pct": 0.23,
+    "analisis": {
+      "tipo": "rebote_vwap",
+      "tecnica": 0.71,
+      "mercado": 1.0,
+      "tm_objetivo_pct": 4.1,
+      "tm_stop_pct": 28.8,
+      "tm_ninguno_pct": 67.1,
+      "tm_media_pct": -0.033,
+      "tm_dias": 59
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -11,10 +34,10 @@
       "terminada": false
     },
     "eeuu_apertura": {
-      "dia": "2026-12-24",
+      "dia": "2026-12-25",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "europa_cierre": {
       "dia": "2026-12-25",
@@ -23,10 +46,10 @@
       "terminada": false
     },
     "eeuu_cierre": {
-      "dia": "2026-12-24",
+      "dia": "2026-12-25",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_00": {
       "dia": "2026-12-25",
@@ -36,7 +59,7 @@
     },
     "cripto_04": {
       "dia": "2026-12-25",
-      "ops": 0,
+      "ops": 1,
       "anunciada": true,
       "terminada": false
     },
@@ -71,10 +94,10 @@
       "terminada": false
     },
     "eeuu_sesion": {
-      "dia": "2026-12-24",
-      "ops": 2,
-      "anunciada": true,
-      "terminada": true
+      "dia": "2026-12-25",
+      "ops": 0,
+      "anunciada": false,
+      "terminada": false
     }
   },
   "dia": {
@@ -82,7 +105,7 @@
     "saldo_inicio": 918.0673,
     "ops_grupo": {
       "US": 0,
-      "CRIPTO": 1,
+      "CRIPTO": 2,
       "EUROPA": 0
     }
   }
