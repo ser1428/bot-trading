@@ -4231,3 +4231,39 @@
 2026-12-25 19:50:08 UTC  --- Fin de Cripto 16:00 UTC. Operaciones: 0. Saldo 914.84€
 2026-12-25 19:50:28 UTC  Relevo: me apago para que siga la siguiente ejecución (retomará la posición abierta).
 2026-12-25 19:50:30 UTC  Siguiente ejecución en cola.
+2026-12-25 19:51:07 UTC  Noticias: no pude consultar la SEC para SPY (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:08 UTC  Noticias: no pude consultar la SEC para QQQ (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:09 UTC  Noticias: no pude consultar la SEC para AAPL (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:10 UTC  Noticias: no pude consultar la SEC para NVDA (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:11 UTC  Noticias: no pude consultar la SEC para TSLA (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:12 UTC  Noticias: no pude consultar la SEC para MSFT (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:12 UTC  Noticias: no pude consultar la SEC para AMZN (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:14 UTC  Noticias: no pude consultar la SEC para META (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:15 UTC  Noticias: no pude consultar la SEC para AMD (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:16 UTC  Noticias: no pude consultar la SEC para GOOGL (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:17 UTC  Noticias: no pude consultar la SEC para AVGO (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:18 UTC  Noticias: no pude consultar la SEC para NFLX (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:19 UTC  Noticias: no pude consultar la SEC para PLTR (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:20 UTC  Noticias: no pude consultar la SEC para MU (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:21 UTC  Noticias: no pude consultar la SEC para INTC (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:22 UTC  Noticias: no pude consultar la SEC para ORCL (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:23 UTC  Noticias: no pude consultar la SEC para UBER (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:24 UTC  Noticias: no pude consultar la SEC para JPM (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:25 UTC  Noticias: no pude consultar la SEC para XOM (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:26 UTC  Noticias: no pude consultar la SEC para LLY (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:27 UTC  Noticias: no pude consultar la SEC para SHOP (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:28 UTC  Noticias: no pude consultar la SEC para GLD (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:29 UTC  Noticias: no pude consultar la SEC para SMH (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:30 UTC  Precarga de Cierre EE. UU.: 27 valores listos en 25 s.
+2026-12-25 19:51:30 UTC  Precarga de Sesión EE. UU.: 23 valores listos en 0 s.
+2026-12-25 19:51:31 UTC  Noticias: no pude consultar la SEC para AGLT (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:32 UTC  Noticias: no pude consultar la SEC para MP (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:33 UTC  Noticias: no pude consultar la SEC para MSTR (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:34 UTC  Noticias: no pude consultar la SEC para HSAI (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:34 UTC  Noticias: no pude consultar la SEC para IREN (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:35 UTC  Noticias: no pude consultar la SEC para XE (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:36 UTC  Noticias: no pude consultar la SEC para GLXY (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:37 UTC  Noticias: no pude consultar la SEC para GNRC (<HTTPError 403: 'Forbidden'>).
+2026-12-25 19:51:37 UTC  Escáner EE. UU. [Sesión EE. UU.]: AGLT (+22.8 %, vol. x3.0, noticias +0.17), MP (+3.7 %, vol. x2.97, noticias -0.01), MSTR (+7.3 %, vol. x1.33, noticias +0.26), GNRC (+6.4 %, vol. x1.07, noticias +0.41), IREN (+8.6 %, vol. x0.88, noticias +0.18), XE (+7.4 %, vol. x1.08, noticias +0.17), GLXY (+8.8 %, vol. x0.69, noticias +0.17), HSAI (+5.7 %, vol. x1.51, noticias +0.00)
+2026-12-25 19:51:38 UTC  Precarga de Cripto 20:00 UTC: 4 valores listos en 0 s.
+2026-12-25 20:05:10 UTC  Escáner EE. UU. [Cierre EE. UU.]: AGLT (+22.8 %, vol. x3.0, noticias +0.16), MP (+3.7 %, vol. x2.97, noticias -0.01), MSTR (+7.3 %, vol. x1.33, noticias +0.26), GNRC (+6.4 %, vol. x1.07, noticias +0.40), IREN (+8.6 %, vol. x0.88, noticias +0.17), XE (+7.4 %, vol. x1.08, noticias +0.16), GLXY (+8.8 %, vol. x0.69, noticias +0.16), HSAI (+5.7 %, vol. x1.51, noticias +0.00)
