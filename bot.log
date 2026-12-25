@@ -4112,3 +4112,95 @@
 2026-12-25 14:22:36 UTC  15:22 Madrid: sin señal (14 valores revisados en Sesión Europa).
 2026-12-25 14:24:39 UTC  Relevo: me apago para que siga la siguiente ejecución.
 2026-12-25 14:24:40 UTC  Siguiente ejecución en cola.
+2026-12-25 14:25:29 UTC  Noticias: no pude consultar la SEC para SPY (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:30 UTC  Noticias: no pude consultar la SEC para QQQ (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:31 UTC  Noticias: no pude consultar la SEC para AAPL (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:32 UTC  Noticias: no pude consultar la SEC para NVDA (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:33 UTC  Noticias: no pude consultar la SEC para TSLA (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:34 UTC  Noticias: no pude consultar la SEC para MSFT (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:35 UTC  Noticias: no pude consultar la SEC para AMZN (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:36 UTC  Noticias: no pude consultar la SEC para META (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:37 UTC  Noticias: no pude consultar la SEC para AMD (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:38 UTC  Noticias: no pude consultar la SEC para GOOGL (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:39 UTC  Noticias: no pude consultar la SEC para AVGO (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:39 UTC  Noticias: no pude consultar la SEC para NFLX (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:40 UTC  Noticias: no pude consultar la SEC para PLTR (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:41 UTC  Noticias: no pude consultar la SEC para MU (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:42 UTC  Noticias: no pude consultar la SEC para INTC (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:43 UTC  Noticias: no pude consultar la SEC para ORCL (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:44 UTC  Noticias: no pude consultar la SEC para UBER (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:45 UTC  Noticias: no pude consultar la SEC para JPM (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:46 UTC  Noticias: no pude consultar la SEC para XOM (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:47 UTC  Noticias: no pude consultar la SEC para LLY (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:48 UTC  Noticias: no pude consultar la SEC para SHOP (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:49 UTC  Noticias: no pude consultar la SEC para GLD (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:50 UTC  Noticias: no pude consultar la SEC para SMH (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:25:50 UTC  Precarga de Apertura EE. UU.: 27 valores listos en 22 s.
+2026-12-25 14:26:03 UTC  Precarga de Sesión Europa: 14 valores listos en 13 s.
+2026-12-25 14:26:03 UTC  Precarga de Sesión EE. UU.: 23 valores listos en 0 s.
+2026-12-25 14:26:03 UTC  Precarga de Cripto 12:00 UTC: 4 valores listos en 0 s.
+2026-12-25 14:26:04 UTC  Aviso: los precios de Banco Santander llegan con 1522 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:26:04 UTC  Aviso: los precios de BBVA llegan con 1525 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:26:04 UTC  Aviso: los precios de Inditex llegan con 1523 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:26:04 UTC  Aviso: los precios de Iberdrola llegan con 1518 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:26:04 UTC  Aviso: los precios de Telefónica llegan con 1521 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:26:04 UTC  Aviso: los precios de Repsol llegan con 1518 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:26:04 UTC  Aviso: los precios de Shell llegan con 1556 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:26:04 UTC  Aviso: los precios de AstraZeneca llegan con 1556 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:26:04 UTC  Aviso: los precios de HSBC llegan con 1556 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:26:04 UTC  Aviso: los precios de BP llegan con 1556 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:26:04 UTC  Aviso: los precios de Unilever llegan con 1556 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:26:04 UTC  Aviso: los precios de SAP llegan con 2756 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:26:04 UTC  Aviso: los precios de Siemens llegan con 2756 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:26:04 UTC  Aviso: los precios de Allianz llegan con 2756 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:26:04 UTC  15:26 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-25 14:30:40 UTC  15:30 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-25 14:35:06 UTC  Noticias: no pude consultar la SEC para AGLT (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:35:07 UTC  Noticias: no pude consultar la SEC para MP (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:35:08 UTC  Noticias: no pude consultar la SEC para MSTR (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:35:08 UTC  Noticias: no pude consultar la SEC para HSAI (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:35:09 UTC  Noticias: no pude consultar la SEC para IREN (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:35:10 UTC  Noticias: no pude consultar la SEC para XE (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:35:11 UTC  Noticias: no pude consultar la SEC para GLXY (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:35:12 UTC  Noticias: no pude consultar la SEC para GNRC (<HTTPError 403: 'Forbidden'>).
+2026-12-25 14:35:12 UTC  Escáner EE. UU. [Apertura EE. UU.]: AGLT (+22.8 %, vol. x3.0, noticias +0.22), MP (+3.7 %, vol. x2.97, noticias -0.01), MSTR (+7.3 %, vol. x1.33, noticias +0.38), IREN (+8.6 %, vol. x0.88, noticias +0.24), XE (+7.4 %, vol. x1.08, noticias +0.22), GLXY (+8.8 %, vol. x0.69, noticias +0.22), GNRC (+6.4 %, vol. x1.07, noticias +0.26), HSAI (+5.7 %, vol. x1.51, noticias +0.00)
+2026-12-25 14:35:16 UTC  Aviso: los precios de S&P 500 (SPY) llegan con 1250 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Nasdaq 100 (QQQ) llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Apple llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Nvidia llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Tesla llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Microsoft llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Amazon llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Meta llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de AMD llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Alphabet llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Broadcom llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Netflix llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Palantir llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Micron llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Intel llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Oracle llegan con 1250 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Uber llegan con 1250 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de JPMorgan llegan con 1250 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Exxon Mobil llegan con 1250 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Eli Lilly llegan con 1250 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Shopify llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Oro (GLD) llegan con 1250 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Semiconductores (SMH) llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Agility Robotics, Inc. llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de MP Materials Corp. llegan con 1250 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Strategy Inc llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de IREN LIMITED llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de X-Energy, Inc. llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Galaxy Digital Inc. llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Generac Holdlings Inc. llegan con 1250 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:16 UTC  Aviso: los precios de Hesai Group llegan con 1236 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-25 14:35:49 UTC  15:35 Madrid: sin señal (18 valores revisados en Apertura EE. UU., Sesión Europa).
+2026-12-25 14:40:56 UTC  15:40 Madrid: sin señal (18 valores revisados en Apertura EE. UU., Sesión Europa).
+2026-12-25 14:45:06 UTC  Escáner EE. UU. [Sesión EE. UU.]: AGLT (+22.8 %, vol. x3.0, noticias +0.22), MP (+3.7 %, vol. x2.97, noticias -0.01), MSTR (+7.3 %, vol. x1.33, noticias +0.38), IREN (+8.6 %, vol. x0.88, noticias +0.24), XE (+7.4 %, vol. x1.08, noticias +0.22), GLXY (+8.8 %, vol. x0.69, noticias +0.22), GNRC (+6.4 %, vol. x1.07, noticias +0.26), HSAI (+5.7 %, vol. x1.51, noticias +0.00)
+2026-12-25 14:45:19 UTC  15:45 Madrid: Amazon (rebote_vwap) tiene nota 0.58 y ahora se exige 0.62.
+2026-12-25 14:45:20 UTC  15:45 Madrid: Amazon: las buenas noticias suben la señal de 0.58 a 0.70. Noticias +0.42: titulares +0.42 (2 con tono): «Santa Delivers Big Gains for Agility Robotics (AGLT) Investors. Agility Robotics Inc. (NAS»
+2026-12-25 14:45:20 UTC  15:45 Madrid: Eli Lilly (ruptura_30m) tiene nota 0.51 y ahora se exige 0.62.
+2026-12-25 14:45:20 UTC    Amazon: Noticias +0.42: titulares +0.42 (2 con tono): «Santa Delivers Big Gains for Agility Robotics (AGLT) Investors. Agility Robotics Inc. (NAS» → nota de la señal 0.58 → 0.70
+2026-12-25 14:45:20 UTC    Amazon: Time Machine (60 días, 5000 simulaciones): objetivo antes 18 % · stop antes 55 % · ninguno 27 % · media -0.05 % antes de costes
+2026-12-25 14:45:20 UTC  COMPRA Amazon [Sesión EE. UU.] 458.63€ a 274.3923 | stop 272.1972 | objetivo 278.7826 | nota 0.70 | riesgo 0.6%

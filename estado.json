@@ -1,7 +1,33 @@
 {
   "saldo_simulacion": 917.2514,
   "racha_perdidas": 1,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "AMZN",
+    "nombre": "Amazon",
+    "region": "US",
+    "ventana": "eeuu_sesion",
+    "hora_entrada": "2026-12-25T14:45:20.467944+00:00",
+    "precio_entrada": 274.3922905578613,
+    "importe_eur": 458.63,
+    "comision_entrada": 1.0,
+    "stop": 272.1971522333984,
+    "objetivo": 278.7825672067871,
+    "puntuacion": 0.7,
+    "riesgo_pct": 0.62,
+    "analisis": {
+      "tipo": "rebote_vwap",
+      "tecnica": 0.73,
+      "mercado": 0.5,
+      "noticias": "Noticias +0.42: titulares +0.42 (2 con tono): «Santa Delivers Big Gains for Agility Robotics (AGLT) Investors. Agility Robotics Inc. (NAS» → nota de la señal 0.58 → 0.70",
+      "nota_tecnica": 0.575,
+      "nota_noticias": 0.421,
+      "tm_objetivo_pct": 18.2,
+      "tm_stop_pct": 54.5,
+      "tm_ninguno_pct": 27.3,
+      "tm_media_pct": -0.046,
+      "tm_dias": 60
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -72,7 +98,7 @@
     },
     "eeuu_sesion": {
       "dia": "2026-12-25",
-      "ops": 0,
+      "ops": 1,
       "anunciada": true,
       "terminada": false
     }
@@ -81,7 +107,7 @@
     "fecha": "2026-12-25",
     "saldo_inicio": 918.0673,
     "ops_grupo": {
-      "US": 0,
+      "US": 1,
       "CRIPTO": 3,
       "EUROPA": 0
     }
