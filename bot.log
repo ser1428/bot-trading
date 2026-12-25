@@ -3942,3 +3942,8 @@
 2026-12-25 00:35:05 UTC  COMPRA XRP [Cripto 00:00 UTC] 137.71€ a 0.7590 | stop 0.7514 | objetivo 0.7742 | nota 0.71 | riesgo 0.2%
 2026-12-25 03:33:25 UTC  Relevo: me apago para que siga la siguiente ejecución (retomará la posición abierta).
 2026-12-25 03:33:26 UTC  Siguiente ejecución en cola.
+2026-12-25 03:34:06 UTC  Precarga de Cripto 00:00 UTC: 4 valores listos en 2 s.
+2026-12-25 03:40:00 UTC  --- Cripto 04:00 UTC: rango 05:00-05:15, entradas hasta 07:00, cierre 08:50 (Madrid)
+2026-12-25 03:40:00 UTC  Precarga de Cripto 04:00 UTC: 4 valores listos en 0 s.
+2026-12-25 03:50:07 UTC  --- Fin de Cripto 00:00 UTC. Operaciones: 1. Saldo 917.87€
+2026-12-25 03:50:07 UTC  VENTA XRP (cierre_sesion) a 0.7576  resultado -0.95€  saldo 917.12€
