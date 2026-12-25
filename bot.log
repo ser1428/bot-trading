@@ -4217,3 +4217,9 @@
 2026-12-25 17:45:19 UTC  Escáner EE. UU. [Sesión EE. UU.]: AGLT (+22.8 %, vol. x3.0, noticias +0.19), MP (+3.7 %, vol. x2.97, noticias -0.01), MSTR (+7.3 %, vol. x1.33, noticias +0.29), IREN (+8.6 %, vol. x0.88, noticias +0.20), XE (+7.4 %, vol. x1.08, noticias +0.18), GLXY (+8.8 %, vol. x0.69, noticias +0.19), GNRC (+6.4 %, vol. x1.07, noticias +0.21), HSAI (+5.7 %, vol. x1.51, noticias +0.00)
 2026-12-25 18:45:20 UTC  Escáner EE. UU. [Sesión EE. UU.]: AGLT (+22.8 %, vol. x3.0, noticias +0.18), MP (+3.7 %, vol. x2.97, noticias -0.01), MSTR (+7.3 %, vol. x1.33, noticias +0.28), GNRC (+6.4 %, vol. x1.07, noticias +0.43), IREN (+8.6 %, vol. x0.88, noticias +0.19), XE (+7.4 %, vol. x1.08, noticias +0.17), GLXY (+8.8 %, vol. x0.69, noticias +0.18), HSAI (+5.7 %, vol. x1.51, noticias +0.00)
 2026-12-25 18:45:30 UTC  VENTA Amazon (tiempo) a 274.2277  resultado -2.28€  saldo 914.98€
+2026-12-25 18:45:33 UTC  19:45 Madrid: Amazon (rebote_vwap) tiene nota 0.57 y ahora se exige 0.70.
+2026-12-25 18:45:33 UTC  19:45 Madrid: Amazon: las buenas noticias suben la señal de 0.57 a 0.74. Noticias +0.55: titulares +0.55 (3 con tono): «“The Bulk Power Overhang Is Over”: Why Generac Stock Keeps Surging. A Washington proposal »
+2026-12-25 18:45:33 UTC  19:45 Madrid: Eli Lilly (ruptura_30m) tiene nota 0.51 y ahora se exige 0.70.
+2026-12-25 18:45:33 UTC    Amazon: Noticias +0.55: titulares +0.55 (3 con tono): «“The Bulk Power Overhang Is Over”: Why Generac Stock Keeps Surging. A Washington proposal » → nota de la señal 0.57 → 0.74
+2026-12-25 18:45:33 UTC    Amazon: Time Machine (60 días, 5000 simulaciones): objetivo antes 1 % · stop antes 27 % · ninguno 72 % · media -0.09 % antes de costes
+2026-12-25 18:45:33 UTC  COMPRA Amazon [Sesión EE. UU.] 457.49€ a 274.3923 | stop 272.1972 | objetivo 278.7826 | nota 0.74 | riesgo 0.6%

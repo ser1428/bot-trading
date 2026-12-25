@@ -1,7 +1,33 @@
 {
   "saldo_simulacion": 914.9763,
   "racha_perdidas": 2,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "AMZN",
+    "nombre": "Amazon",
+    "region": "US",
+    "ventana": "eeuu_sesion",
+    "hora_entrada": "2026-12-25T18:45:33.993907+00:00",
+    "precio_entrada": 274.3922905578613,
+    "importe_eur": 457.49,
+    "comision_entrada": 1.0,
+    "stop": 272.1971522333984,
+    "objetivo": 278.7825672067871,
+    "puntuacion": 0.74,
+    "riesgo_pct": 0.62,
+    "analisis": {
+      "tipo": "rebote_vwap",
+      "tecnica": 0.73,
+      "mercado": 0.5,
+      "noticias": "Noticias +0.55: titulares +0.55 (3 con tono): «“The Bulk Power Overhang Is Over”: Why Generac Stock Keeps Surging. A Washington proposal » → nota de la señal 0.57 → 0.74",
+      "nota_tecnica": 0.575,
+      "nota_noticias": 0.545,
+      "tm_objetivo_pct": 0.9,
+      "tm_stop_pct": 27.1,
+      "tm_ninguno_pct": 72.0,
+      "tm_media_pct": -0.094,
+      "tm_dias": 60
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -72,7 +98,7 @@
     },
     "eeuu_sesion": {
       "dia": "2026-12-25",
-      "ops": 1,
+      "ops": 2,
       "anunciada": true,
       "terminada": false
     }
@@ -81,7 +107,7 @@
     "fecha": "2026-12-25",
     "saldo_inicio": 918.0673,
     "ops_grupo": {
-      "US": 1,
+      "US": 2,
       "CRIPTO": 3,
       "EUROPA": 0
     }
