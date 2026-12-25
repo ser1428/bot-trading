@@ -62,7 +62,7 @@
       "dia": "2026-12-25",
       "ops": 0,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "europa_sesion": {
       "dia": "2026-12-25",
@@ -79,6 +79,11 @@
   },
   "dia": {
     "fecha": "2026-12-26",
-    "saldo_inicio": 912.7019
+    "saldo_inicio": 912.7019,
+    "ops_grupo": {
+      "US": 0,
+      "CRIPTO": 0,
+      "EUROPA": 0
+    }
   }
 }
