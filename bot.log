@@ -3930,3 +3930,7 @@
 2026-12-24 22:07:40 UTC  Relevo: me apago para que siga la siguiente ejecución.
 2026-12-24 22:07:41 UTC  Siguiente ejecución en cola.
 2026-12-24 22:08:19 UTC  Precarga de Cripto 20:00 UTC: 4 valores listos en 3 s.
+2026-12-24 23:50:03 UTC  --- Fin de Cripto 20:00 UTC. Operaciones: 0. Saldo 918.07€
+2026-12-24 23:50:03 UTC  Esperando a Cripto 00:00 UTC (25-12 01:00 Madrid).
+2026-12-25 00:00:03 UTC  --- Cripto 00:00 UTC: rango 01:00-01:15, entradas hasta 03:00, cierre 04:50 (Madrid)
+2026-12-25 00:00:04 UTC  Precarga de Cripto 00:00 UTC: 4 valores listos en 1 s.

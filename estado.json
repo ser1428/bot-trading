@@ -5,10 +5,10 @@
   "parado": false,
   "ventanas": {
     "europa_apertura": {
-      "dia": "2026-12-24",
+      "dia": "2026-12-25",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "eeuu_apertura": {
       "dia": "2026-12-24",
@@ -17,10 +17,10 @@
       "terminada": true
     },
     "europa_cierre": {
-      "dia": "2026-12-24",
+      "dia": "2026-12-25",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "eeuu_cierre": {
       "dia": "2026-12-24",
@@ -29,10 +29,10 @@
       "terminada": true
     },
     "cripto_00": {
-      "dia": "2026-12-24",
-      "ops": 1,
+      "dia": "2026-12-25",
+      "ops": 0,
       "anunciada": true,
-      "terminada": true
+      "terminada": false
     },
     "cripto_04": {
       "dia": "2026-12-24",
@@ -62,13 +62,13 @@
       "dia": "2026-12-24",
       "ops": 0,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "europa_sesion": {
-      "dia": "2026-12-24",
-      "ops": 1,
-      "anunciada": true,
-      "terminada": true
+      "dia": "2026-12-25",
+      "ops": 0,
+      "anunciada": false,
+      "terminada": false
     },
     "eeuu_sesion": {
       "dia": "2026-12-24",
@@ -79,6 +79,11 @@
   },
   "dia": {
     "fecha": "2026-12-25",
-    "saldo_inicio": 918.0673
+    "saldo_inicio": 918.0673,
+    "ops_grupo": {
+      "US": 0,
+      "CRIPTO": 0,
+      "EUROPA": 0
+    }
   }
 }
