@@ -3968,3 +3968,11 @@
 2026-12-25 05:05:05 UTC  06:05 Madrid: XRP (rebote_vwap) tiene nota 0.62 y ahora se exige 0.66.
 2026-12-25 05:05:06 UTC    Bitcoin: Time Machine (59 días, 5000 simulaciones): objetivo antes 4 % · stop antes 29 % · ninguno 67 % · media -0.03 % antes de costes
 2026-12-25 05:05:06 UTC  COMPRA Bitcoin [Cripto 04:00 UTC] 137.57€ a 46193.0850 | stop 45731.1542 | objetivo 47116.9467 | nota 0.67 | riesgo 0.2%
+2026-12-25 07:40:06 UTC  --- Apertura Europa: rango 09:00-09:05, entradas hasta 10:00, cierre 11:00 (Madrid)
+2026-12-25 07:40:22 UTC  Precarga de Apertura Europa: 18 valores listos en 14 s.
+2026-12-25 07:40:22 UTC  --- Sesión Europa: rango 09:00-09:15, entradas hasta 17:00, cierre 17:25 (Madrid)
+2026-12-25 07:40:22 UTC  Precarga de Sesión Europa: 14 valores listos en 0 s.
+2026-12-25 07:40:22 UTC  --- Cripto 08:00 UTC: rango 09:00-09:15, entradas hasta 11:00, cierre 12:50 (Madrid)
+2026-12-25 07:40:22 UTC  Precarga de Cripto 08:00 UTC: 4 valores listos en 0 s.
+2026-12-25 07:50:09 UTC  --- Fin de Cripto 04:00 UTC. Operaciones: 1. Saldo 918.05€
+2026-12-25 07:50:09 UTC  VENTA Bitcoin (cierre_sesion) a 46481.7475  resultado +0.17€  saldo 917.29€
