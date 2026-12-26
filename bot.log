@@ -4396,3 +4396,7 @@
 2026-12-26 17:33:07 UTC  Relevo: me apago para que siga la siguiente ejecución (retomará la posición abierta).
 2026-12-26 17:33:08 UTC  Siguiente ejecución en cola.
 2026-12-26 17:33:46 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 2 s.
+2026-12-26 19:40:02 UTC  --- Cripto 20:00 UTC: rango 21:00-21:15, entradas hasta 23:00, cierre 00:50 (Madrid)
+2026-12-26 19:40:02 UTC  Precarga de Cripto 20:00 UTC: 4 valores listos en 0 s.
+2026-12-26 19:50:02 UTC  --- Fin de Cripto 16:00 UTC. Operaciones: 1. Saldo 909.95€
+2026-12-26 19:50:03 UTC  VENTA Ethereum (cierre_sesion) a 1475.4919  resultado -0.52€  saldo 909.20€
