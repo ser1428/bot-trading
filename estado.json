@@ -32,12 +32,12 @@
       "dia": "2026-12-26",
       "ops": 1,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "cripto_04": {
       "dia": "2026-12-26",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "cripto_08": {
