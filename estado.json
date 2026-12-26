@@ -1,7 +1,30 @@
 {
   "saldo_simulacion": 912.7019,
   "racha_perdidas": 3,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "ETH/EUR",
+    "nombre": "Ethereum",
+    "region": "CRIPTO",
+    "ventana": "cripto_00",
+    "hora_entrada": "2026-12-26T00:55:12.432257+00:00",
+    "precio_entrada": 1486.88307,
+    "importe_eur": 136.91,
+    "comision_entrada": 0.342275,
+    "stop": 1472.0142393,
+    "objetivo": 1516.6207314,
+    "puntuacion": 0.67,
+    "riesgo_pct": 0.23,
+    "analisis": {
+      "tipo": "maximo_dia",
+      "tecnica": 0.71,
+      "mercado": 1.0,
+      "tm_objetivo_pct": 12.7,
+      "tm_stop_pct": 42.8,
+      "tm_ninguno_pct": 44.5,
+      "tm_media_pct": 0.028,
+      "tm_dias": 59
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -30,39 +53,39 @@
     },
     "cripto_00": {
       "dia": "2026-12-26",
-      "ops": 0,
+      "ops": 1,
       "anunciada": true,
       "terminada": false
     },
     "cripto_04": {
-      "dia": "2026-12-25",
-      "ops": 1,
-      "anunciada": true,
-      "terminada": true
+      "dia": "2026-12-26",
+      "ops": 0,
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_08": {
-      "dia": "2026-12-25",
-      "ops": 1,
-      "anunciada": true,
-      "terminada": true
+      "dia": "2026-12-26",
+      "ops": 0,
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_12": {
-      "dia": "2026-12-25",
+      "dia": "2026-12-26",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_16": {
-      "dia": "2026-12-25",
+      "dia": "2026-12-26",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_20": {
-      "dia": "2026-12-25",
+      "dia": "2026-12-26",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "europa_sesion": {
       "dia": "2026-12-25",
@@ -82,7 +105,7 @@
     "saldo_inicio": 912.7019,
     "ops_grupo": {
       "US": 0,
-      "CRIPTO": 0,
+      "CRIPTO": 1,
       "EUROPA": 0
     }
   }
