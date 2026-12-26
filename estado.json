@@ -1,30 +1,7 @@
 {
-  "saldo_simulacion": 910.5093,
-  "racha_perdidas": 4,
-  "posicion": {
-    "simbolo": "XRP/EUR",
-    "nombre": "XRP",
-    "region": "CRIPTO",
-    "ventana": "cripto_12",
-    "hora_entrada": "2026-12-26T13:10:10.661051+00:00",
-    "precio_entrada": 0.7528592414999999,
-    "importe_eur": 136.58,
-    "comision_entrada": 0.34145000000000003,
-    "stop": 0.7453306490849999,
-    "objetivo": 0.76791642633,
-    "puntuacion": 0.7,
-    "riesgo_pct": 0.23,
-    "analisis": {
-      "tipo": "rebote_vwap",
-      "tecnica": 0.79,
-      "mercado": 1.0,
-      "tm_objetivo_pct": 20.3,
-      "tm_stop_pct": 54.9,
-      "tm_ninguno_pct": 24.9,
-      "tm_media_pct": -0.049,
-      "tm_dias": 59
-    }
-  },
+  "saldo_simulacion": 909.7273,
+  "racha_perdidas": 5,
+  "posicion": null,
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -73,12 +50,12 @@
       "dia": "2026-12-26",
       "ops": 1,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "cripto_16": {
       "dia": "2026-12-26",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "cripto_20": {
