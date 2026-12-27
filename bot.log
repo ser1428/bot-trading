@@ -4524,3 +4524,6 @@
 2026-12-27 13:59:39 UTC  14:59 Madrid: sin señal (4 valores revisados en Cripto 12:00 UTC).
 2026-12-27 15:15:51 UTC  Relevo: me apago para que siga la siguiente ejecución.
 2026-12-27 15:15:52 UTC  Siguiente ejecución en cola.
+2026-12-27 15:16:29 UTC  Precarga de Cripto 12:00 UTC: 4 valores listos en 3 s.
+2026-12-27 15:40:09 UTC  --- Cripto 16:00 UTC: rango 17:00-17:15, entradas hasta 19:00, cierre 20:50 (Madrid)
+2026-12-27 15:40:09 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 0 s.
