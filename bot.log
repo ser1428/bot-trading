@@ -4560,3 +4560,5 @@
 2026-12-27 20:35:12 UTC  COMPRA Ethereum [Cripto 20:00 UTC] 135.90€ a 1503.8816 | stop 1488.8427 | objetivo 1533.9592 | nota 0.70 | riesgo 0.2%
 2026-12-27 20:41:28 UTC  Relevo: me apago para que siga la siguiente ejecución (retomará la posición abierta).
 2026-12-27 20:41:30 UTC  Siguiente ejecución en cola.
+2026-12-27 20:42:00 UTC  Precarga de Cripto 20:00 UTC: 4 valores listos en 3 s.
+2026-12-27 20:49:17 UTC  VENTA Ethereum (stop) a 1488.0256  resultado -2.11€  saldo 903.88€
