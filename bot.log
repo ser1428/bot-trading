@@ -4496,3 +4496,5 @@
 2026-12-27 11:40:08 UTC  Precarga de Cripto 12:00 UTC: 4 valores listos en 0 s.
 2026-12-27 11:50:09 UTC  --- Fin de Cripto 08:00 UTC. Operaciones: 1. Saldo 906.96€
 2026-12-27 11:50:09 UTC  VENTA Bitcoin (cierre_sesion) a 46623.6765  resultado -0.17€  saldo 906.21€
+2026-12-27 12:15:21 UTC  Sin datos de BTC/EUR: RequestTimeout('bitvavo GET https://api.bitvavo.com/v2/BTC-EUR/candles?interval=1m&limit=1000')
+2026-12-27 12:15:27 UTC  13:15 Madrid: sin señal (3 valores revisados en Cripto 12:00 UTC).
