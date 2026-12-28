@@ -1,7 +1,33 @@
 {
   "saldo_simulacion": 901.7371,
   "racha_perdidas": 12,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "DLTR",
+    "nombre": "Dollar Tree, Inc.",
+    "region": "US",
+    "ventana": "eeuu_sesion",
+    "hora_entrada": "2026-12-28T15:10:10.139737+00:00",
+    "precio_entrada": 154.78642749481202,
+    "importe_eur": 450.87,
+    "comision_entrada": 1.0,
+    "stop": 152.44082440185005,
+    "objetivo": 159.47763368073595,
+    "puntuacion": 0.7,
+    "riesgo_pct": 0.98,
+    "analisis": {
+      "tipo": "maximo_dia",
+      "tecnica": 0.75,
+      "mercado": 1.0,
+      "noticias": "Noticias -0.22: titulares -0.22 (1 con tono): «FIVE Sinks 22.8% in the Past 3 Months: Buy the Dip or Stay Cautious?. Five Below tumbles 2» → nota de la señal 0.77 → 0.70",
+      "nota_tecnica": 0.768,
+      "nota_noticias": -0.218,
+      "tm_objetivo_pct": 2.1,
+      "tm_stop_pct": 21.8,
+      "tm_ninguno_pct": 76.0,
+      "tm_media_pct": 0.001,
+      "tm_dias": 59
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -19,7 +45,7 @@
     "europa_cierre": {
       "dia": "2026-12-28",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "eeuu_cierre": {
@@ -72,7 +98,7 @@
     },
     "eeuu_sesion": {
       "dia": "2026-12-28",
-      "ops": 0,
+      "ops": 1,
       "anunciada": true,
       "terminada": false
     }
@@ -81,7 +107,7 @@
     "fecha": "2026-12-28",
     "saldo_inicio": 903.877,
     "ops_grupo": {
-      "US": 0,
+      "US": 1,
       "CRIPTO": 1,
       "EUROPA": 0
     }

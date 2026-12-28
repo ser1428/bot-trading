@@ -4871,3 +4871,27 @@
 2026-12-28 14:54:32 UTC  15:54 Madrid: sin señal (76 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
 2026-12-28 14:55:27 UTC  15:55 Madrid: Inditex (rebote_vwap) tiene nota 0.63 y ahora se exige 0.68.
 2026-12-28 14:55:27 UTC  15:55 Madrid: Allianz (ruptura_30m) tiene nota 0.58 y ahora se exige 0.68.
+2026-12-28 14:59:47 UTC  15:59 Madrid: sin señal (76 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-28 15:01:22 UTC  16:01 Madrid: Repsol (rebote_vwap) tiene nota 0.65 y ahora se exige 0.68.
+2026-12-28 15:02:53 UTC  16:02 Madrid: Bitcoin (ruptura_apertura) tiene nota 0.47 y ahora se exige 0.61.
+2026-12-28 15:04:02 UTC  16:04 Madrid: Solana (ruptura_apertura) tiene nota 0.52 y ahora se exige 0.61.
+2026-12-28 15:05:09 UTC  16:05 Madrid: Bitcoin (ruptura_apertura) tiene nota 0.52 y ahora se exige 0.61.
+2026-12-28 15:05:09 UTC  16:05 Madrid: Repsol (rebote_vwap) tiene nota 0.65 y ahora se exige 0.68.
+2026-12-28 15:05:09 UTC  16:05 Madrid: SAP (rebote_vwap) tiene nota 0.55 y ahora se exige 0.68.
+2026-12-28 15:05:10 UTC  16:05 Madrid: Sandisk Corporation da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 9 % · stop antes 51 % · ninguno 39 % · media -0.43 % antes de costes
+2026-12-28 15:05:33 UTC  16:05 Madrid: Sandisk Corporation da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 9 % · stop antes 51 % · ninguno 40 % · media -0.40 % antes de costes
+2026-12-28 15:05:56 UTC  16:05 Madrid: Sandisk Corporation da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 9 % · stop antes 51 % · ninguno 40 % · media -0.40 % antes de costes
+2026-12-28 15:06:19 UTC  16:06 Madrid: Sandisk Corporation da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 9 % · stop antes 51 % · ninguno 40 % · media -0.41 % antes de costes
+2026-12-28 15:06:41 UTC  16:06 Madrid: Sandisk Corporation da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 9 % · stop antes 52 % · ninguno 39 % · media -0.45 % antes de costes
+2026-12-28 15:07:04 UTC  16:07 Madrid: Sandisk Corporation da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 9 % · stop antes 52 % · ninguno 39 % · media -0.45 % antes de costes
+2026-12-28 15:07:26 UTC  16:07 Madrid: Sandisk Corporation da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 9 % · stop antes 52 % · ninguno 39 % · media -0.43 % antes de costes
+2026-12-28 15:07:48 UTC  16:07 Madrid: sin señal (76 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-28 15:08:33 UTC  16:08 Madrid: Sandisk Corporation da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 9 % · stop antes 52 % · ninguno 39 % · media -0.45 % antes de costes
+2026-12-28 15:08:55 UTC  16:08 Madrid: Sandisk Corporation da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 9 % · stop antes 51 % · ninguno 39 % · media -0.43 % antes de costes
+2026-12-28 15:09:18 UTC  16:09 Madrid: Sandisk Corporation da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 9 % · stop antes 51 % · ninguno 39 % · media -0.43 % antes de costes
+2026-12-28 15:09:40 UTC  16:09 Madrid: Sandisk Corporation da señal pero no entro. Time Machine (59 días, 5000 simulaciones): objetivo antes 9 % · stop antes 51 % · ninguno 40 % · media -0.40 % antes de costes
+2026-12-28 15:10:00 UTC  --- Cierre Europa: rango 16:30-16:35, entradas hasta 17:05, cierre 17:25 (Madrid)
+2026-12-28 15:10:05 UTC  Precarga de Cierre Europa: 18 valores listos en 5 s.
+2026-12-28 15:10:10 UTC    Dollar Tree, Inc.: Noticias -0.22: titulares -0.22 (1 con tono): «FIVE Sinks 22.8% in the Past 3 Months: Buy the Dip or Stay Cautious?. Five Below tumbles 2» → nota de la señal 0.77 → 0.70
+2026-12-28 15:10:10 UTC    Dollar Tree, Inc.: Time Machine (59 días, 5000 simulaciones): objetivo antes 2 % · stop antes 22 % · ninguno 76 % · media +0.00 % antes de costes
+2026-12-28 15:10:10 UTC  COMPRA Dollar Tree, Inc. [Sesión EE. UU.] 450.87€ a 154.7864 | stop 152.4408 | objetivo 159.4776 | nota 0.70 | riesgo 1.0%
