@@ -4962,3 +4962,8 @@
 2026-12-28 19:24:52 UTC  Escáner: descarto RIVN: noticias negativas (nota -0.42)
 2026-12-28 19:24:54 UTC  Noticias: no pude consultar la SEC para NCLH (<HTTPError 403: 'Forbidden'>).
 2026-12-28 19:24:54 UTC  Escáner EE. UU. [Sesión EE. UU.]: MP (+3.0 %, vol. x3.06, noticias +0.06), ANF (+4.8 %, vol. x0.96, noticias +0.33), ASTS (-4.4 %, vol. x0.61, noticias +0.13), ASO (+3.7 %, vol. x0.9, noticias +0.00), RGTI (-5.0 %, vol. x0.6, noticias +0.00), IONQ (-4.6 %, vol. x0.59, noticias +0.00), NCLH (-3.6 %, vol. x0.75, noticias +0.00)
+2026-12-28 19:40:00 UTC  --- Cierre EE. UU.: rango 21:00-21:05, entradas hasta 21:35, cierre 21:55 (Madrid)
+2026-12-28 19:40:09 UTC  Precarga de Cierre EE. UU.: 27 valores listos en 8 s.
+2026-12-28 19:40:09 UTC  --- Cripto 20:00 UTC: rango 21:00-21:15, entradas hasta 23:00, cierre 00:50 (Madrid)
+2026-12-28 19:40:09 UTC  Precarga de Cripto 20:00 UTC: 4 valores listos en 0 s.
+2026-12-28 19:50:08 UTC  --- Fin de Cripto 16:00 UTC. Operaciones: 0. Saldo 893.66€
