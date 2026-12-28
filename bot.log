@@ -4751,3 +4751,37 @@
 2026-12-28 12:56:00 UTC  13:56 Madrid: BBVA (rebote_vwap) tiene nota 0.53 y ahora se exige 0.68.
 2026-12-28 12:58:28 UTC  Relevo: me apago para que siga la siguiente ejecución.
 2026-12-28 12:58:29 UTC  Siguiente ejecución en cola.
+2026-12-28 12:59:15 UTC  Precarga de Sesión Europa: 14 valores listos en 18 s.
+2026-12-28 12:59:16 UTC  Precarga de Cripto 12:00 UTC: 4 valores listos en 1 s.
+2026-12-28 12:59:20 UTC  Aviso: los precios de Banco Santander llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-28 12:59:20 UTC  Aviso: los precios de BBVA llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-28 12:59:20 UTC  13:59 Madrid: BBVA (rebote_vwap) tiene nota 0.59 y ahora se exige 0.68.
+2026-12-28 12:59:20 UTC  Aviso: los precios de Inditex llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-28 12:59:20 UTC  Aviso: los precios de Iberdrola llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-28 12:59:20 UTC  Aviso: los precios de Telefónica llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-28 12:59:20 UTC  Aviso: los precios de Repsol llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-28 12:59:20 UTC  Aviso: los precios de Shell llegan con 5790 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-28 12:59:20 UTC  Aviso: los precios de AstraZeneca llegan con 5790 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-28 12:59:20 UTC  Aviso: los precios de HSBC llegan con 5790 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-28 12:59:20 UTC  Aviso: los precios de BP llegan con 5790 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-28 12:59:20 UTC  Aviso: los precios de Unilever llegan con 5790 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-28 12:59:20 UTC  Aviso: los precios de SAP llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-28 12:59:20 UTC  Aviso: los precios de Siemens llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-28 12:59:20 UTC  Aviso: los precios de Allianz llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-28 12:59:20 UTC  13:59 Madrid: sin señal (18 valores revisados en Sesión Europa, Cripto 12:00 UTC).
+2026-12-28 13:00:16 UTC  14:00 Madrid: BBVA (rebote_vwap) tiene nota 0.59 y ahora se exige 0.68.
+2026-12-28 13:00:17 UTC  14:00 Madrid: mercado en caída fuerte (CRIPTO). No compro en este mercado hasta que se recupere.
+2026-12-28 13:04:15 UTC  14:04 Madrid: sin señal (14 valores revisados en Sesión Europa, Cripto 12:00 UTC).
+2026-12-28 13:09:33 UTC  14:09 Madrid: sin señal (14 valores revisados en Sesión Europa, Cripto 12:00 UTC).
+2026-12-28 13:10:16 UTC  14:10 Madrid: Banco Santander (rebote_vwap) tiene nota 0.51 y ahora se exige 0.68.
+2026-12-28 13:10:58 UTC  14:10 Madrid: SAP (rebote_vwap) tiene nota 0.55 y ahora se exige 0.68.
+2026-12-28 13:11:41 UTC  14:11 Madrid: Allianz (rebote_vwap) tiene nota 0.52 y ahora se exige 0.68.
+2026-12-28 13:14:51 UTC  14:14 Madrid: sin señal (14 valores revisados en Sesión Europa, Cripto 12:00 UTC).
+2026-12-28 13:15:13 UTC  14:15 Madrid: SAP (rebote_vwap) tiene nota 0.55 y ahora se exige 0.68.
+2026-12-28 13:15:13 UTC  14:15 Madrid: Allianz (rebote_vwap) tiene nota 0.52 y ahora se exige 0.68.
+2026-12-28 13:20:12 UTC  14:20 Madrid: sin señal (14 valores revisados en Sesión Europa, Cripto 12:00 UTC).
+2026-12-28 13:25:08 UTC  14:25 Madrid: Bitcoin (ruptura_30m) tiene nota 0.50 y ahora se exige 0.62.
+2026-12-28 13:25:08 UTC  14:25 Madrid: Ethereum (ruptura_30m) tiene nota 0.42 y ahora se exige 0.62.
+2026-12-28 13:25:08 UTC  14:25 Madrid: Solana (ruptura_30m) tiene nota 0.45 y ahora se exige 0.62.
+2026-12-28 13:25:30 UTC  14:25 Madrid: SAP (rebote_vwap) tiene nota 0.54 y ahora se exige 0.68.
+2026-12-28 13:25:30 UTC  14:25 Madrid: sin señal (18 valores revisados en Sesión Europa, Cripto 12:00 UTC).
