@@ -4904,3 +4904,8 @@
 2026-12-28 15:50:01 UTC  --- Fin de Cripto 12:00 UTC. Operaciones: 0. Saldo 903.17€
 2026-12-28 16:25:04 UTC  --- Fin de Cierre Europa. Operaciones: 0. Saldo 900.58€
 2026-12-28 16:25:05 UTC  --- Fin de Sesión Europa. Operaciones: 0. Saldo 900.58€
+2026-12-28 16:30:00 UTC  --- Fin de Apertura EE. UU.. Operaciones: 0. Saldo 899.56€
+2026-12-28 16:45:21 UTC  Noticias: no pude consultar la SEC para BILI (<HTTPError 403: 'Forbidden'>).
+2026-12-28 16:45:22 UTC  Escáner: descarto MP: noticias negativas (nota -0.64)
+2026-12-28 16:45:23 UTC  Noticias: no pude consultar la SEC para ASTS (<HTTPError 403: 'Forbidden'>).
+2026-12-28 16:45:23 UTC  Escáner EE. UU. [Sesión EE. UU.]: BILI (-6.6 %, vol. x1.88, noticias +0.00), MSTR (-4.9 %, vol. x0.53, noticias +0.50), RGTI (-7.1 %, vol. x0.44, noticias +0.00), VRNS (+0.0 %, vol. x1.82, noticias +0.00), IONQ (-6.1 %, vol. x0.46, noticias +0.00), ASTS (-5.7 %, vol. x0.43, noticias +0.00), RIVN (-5.7 %, vol. x0.38, noticias +0.00)
