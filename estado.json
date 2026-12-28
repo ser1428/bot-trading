@@ -1,7 +1,33 @@
 {
   "saldo_simulacion": 892.7108,
   "racha_perdidas": 13,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "GOOGL",
+    "nombre": "Alphabet",
+    "region": "US",
+    "ventana": "eeuu_sesion",
+    "hora_entrada": "2026-12-28T18:05:12.202013+00:00",
+    "precio_entrada": 289.926948336792,
+    "importe_eur": 446.36,
+    "comision_entrada": 1.0,
+    "stop": 287.6075327500977,
+    "objetivo": 294.5657795101807,
+    "puntuacion": 0.81,
+    "riesgo_pct": 0.62,
+    "analisis": {
+      "tipo": "maximo_dia",
+      "tecnica": 0.52,
+      "mercado": 1.0,
+      "noticias": "Noticias +0.70: titulares +0.70 (3 con tono): «Anthropic Jumps 48% in a Month: Buy, Sell or Hold the Stock?. ANT shares have surged 47.5%» → nota de la señal 0.60 → 0.81",
+      "nota_tecnica": 0.595,
+      "nota_noticias": 0.703,
+      "tm_objetivo_pct": 1.1,
+      "tm_stop_pct": 35.1,
+      "tm_ninguno_pct": 63.7,
+      "tm_media_pct": -0.192,
+      "tm_dias": 60
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -72,7 +98,7 @@
     },
     "eeuu_sesion": {
       "dia": "2026-12-28",
-      "ops": 1,
+      "ops": 2,
       "anunciada": true,
       "terminada": false
     }
@@ -81,7 +107,7 @@
     "fecha": "2026-12-28",
     "saldo_inicio": 903.877,
     "ops_grupo": {
-      "US": 1,
+      "US": 2,
       "CRIPTO": 1,
       "EUROPA": 0
     }
