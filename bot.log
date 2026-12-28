@@ -4959,3 +4959,6 @@
 2026-12-28 18:25:21 UTC  Noticias: no pude consultar la SEC para ASO (<HTTPError 403: 'Forbidden'>).
 2026-12-28 18:25:21 UTC  Escáner EE. UU. [Sesión EE. UU.]: MP (+2.1 %, vol. x2.77, noticias +0.06), MSTR (-4.1 %, vol. x0.64, noticias +0.63), ANF (+4.5 %, vol. x0.82, noticias +0.35), RGTI (-6.0 %, vol. x0.55, noticias +0.00), ASTS (-5.6 %, vol. x0.53, noticias +0.00), IONQ (-5.4 %, vol. x0.54, noticias +0.00), RIVN (-4.7 %, vol. x0.5, noticias +0.00), ASO (+3.4 %, vol. x0.76, noticias +0.00)
 2026-12-28 18:25:24 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 2 s.
+2026-12-28 19:24:52 UTC  Escáner: descarto RIVN: noticias negativas (nota -0.42)
+2026-12-28 19:24:54 UTC  Noticias: no pude consultar la SEC para NCLH (<HTTPError 403: 'Forbidden'>).
+2026-12-28 19:24:54 UTC  Escáner EE. UU. [Sesión EE. UU.]: MP (+3.0 %, vol. x3.06, noticias +0.06), ANF (+4.8 %, vol. x0.96, noticias +0.33), ASTS (-4.4 %, vol. x0.61, noticias +0.13), ASO (+3.7 %, vol. x0.9, noticias +0.00), RGTI (-5.0 %, vol. x0.6, noticias +0.00), IONQ (-4.6 %, vol. x0.59, noticias +0.00), NCLH (-3.6 %, vol. x0.75, noticias +0.00)
