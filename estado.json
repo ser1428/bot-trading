@@ -1,7 +1,30 @@
 {
   "saldo_simulacion": 903.877,
   "racha_perdidas": 11,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "BTC/EUR",
+    "nombre": "Bitcoin",
+    "region": "CRIPTO",
+    "ventana": "cripto_00",
+    "hora_entrada": "2026-12-28T01:10:07.371016+00:00",
+    "precio_entrada": 46150.0635,
+    "importe_eur": 135.58,
+    "comision_entrada": 0.33895000000000003,
+    "stop": 45688.562865,
+    "objetivo": 47073.06476999999,
+    "puntuacion": 0.66,
+    "riesgo_pct": 0.22,
+    "analisis": {
+      "tipo": "rebote_vwap",
+      "tecnica": 0.68,
+      "mercado": 1.0,
+      "tm_objetivo_pct": 8.3,
+      "tm_stop_pct": 41.1,
+      "tm_ninguno_pct": 50.7,
+      "tm_media_pct": -0.074,
+      "tm_dias": 59
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -30,39 +53,39 @@
     },
     "cripto_00": {
       "dia": "2026-12-28",
-      "ops": 0,
+      "ops": 1,
       "anunciada": true,
       "terminada": false
     },
     "cripto_04": {
-      "dia": "2026-12-27",
+      "dia": "2026-12-28",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_08": {
-      "dia": "2026-12-27",
-      "ops": 1,
-      "anunciada": true,
-      "terminada": true
+      "dia": "2026-12-28",
+      "ops": 0,
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_12": {
-      "dia": "2026-12-27",
+      "dia": "2026-12-28",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_16": {
-      "dia": "2026-12-27",
-      "ops": 1,
-      "anunciada": true,
-      "terminada": true
+      "dia": "2026-12-28",
+      "ops": 0,
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_20": {
-      "dia": "2026-12-27",
-      "ops": 1,
-      "anunciada": true,
-      "terminada": true
+      "dia": "2026-12-28",
+      "ops": 0,
+      "anunciada": false,
+      "terminada": false
     },
     "europa_sesion": {
       "dia": "2026-12-28",
@@ -82,7 +105,7 @@
     "saldo_inicio": 903.877,
     "ops_grupo": {
       "US": 0,
-      "CRIPTO": 0,
+      "CRIPTO": 1,
       "EUROPA": 0
     }
   }
