@@ -4837,3 +4837,37 @@
 2026-12-28 14:18:12 UTC  15:18 Madrid: sin señal (14 valores revisados en Sesión Europa).
 2026-12-28 14:23:21 UTC  15:23 Madrid: sin señal (14 valores revisados en Sesión Europa).
 2026-12-28 14:28:29 UTC  15:28 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-28 14:33:40 UTC  15:33 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-28 14:35:03 UTC  Noticias: no pude consultar la SEC para VRNS (<HTTPError 403: 'Forbidden'>).
+2026-12-28 14:35:04 UTC  Noticias: no pude consultar la SEC para KSS (<HTTPError 403: 'Forbidden'>).
+2026-12-28 14:35:05 UTC  Noticias: no pude consultar la SEC para SNDK (<HTTPError 403: 'Forbidden'>).
+2026-12-28 14:35:05 UTC  Noticias: no pude consultar la SEC para IREN (<HTTPError 403: 'Forbidden'>).
+2026-12-28 14:35:06 UTC  Noticias: no pude consultar la SEC para SPCX (<HTTPError 403: 'Forbidden'>).
+2026-12-28 14:35:06 UTC  Noticias: no pude consultar la SEC para ANT (<HTTPError 403: 'Forbidden'>).
+2026-12-28 14:35:06 UTC  Escáner: descarto ANT: noticias negativas (nota -0.37)
+2026-12-28 14:35:06 UTC  Escáner EE. UU. [Apertura EE. UU.]: VRNS (+0.0 %, vol. x1.82, noticias +0.00), SNDK (-4.2 %, vol. x0.13, noticias +0.27), KSS (+5.5 %, vol. x0.04, noticias +0.00), IREN (-0.4 %, vol. x0.15, noticias +0.00), SPCX (+0.6 %, vol. x0.07, noticias -0.09)
+2026-12-28 14:35:09 UTC  Aviso: los precios de Varonis Systems, Inc. llegan con 5556 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-28 14:35:34 UTC  15:35 Madrid: Allianz (rebote_vwap) tiene nota 0.56 y ahora se exige 0.68.
+2026-12-28 14:38:52 UTC  15:38 Madrid: sin señal (45 valores revisados en Apertura EE. UU., Sesión Europa).
+2026-12-28 14:40:20 UTC  15:40 Madrid: BBVA (rebote_vwap) tiene nota 0.51 y ahora se exige 0.68.
+2026-12-28 14:40:21 UTC  15:40 Madrid: Inditex (rebote_vwap) tiene nota 0.46 y ahora se exige 0.68.
+2026-12-28 14:40:21 UTC  15:40 Madrid: Allianz (rebote_vwap) tiene nota 0.58 y ahora se exige 0.68.
+2026-12-28 14:44:04 UTC  15:44 Madrid: sin señal (41 valores revisados en Apertura EE. UU., Sesión Europa).
+2026-12-28 14:45:09 UTC  Noticias: no pude consultar la SEC para DLTR (<HTTPError 403: 'Forbidden'>).
+2026-12-28 14:45:10 UTC  Noticias: no pude consultar la SEC para MP (<HTTPError 403: 'Forbidden'>).
+2026-12-28 14:45:10 UTC  Noticias: no pude consultar la SEC para ANF (<HTTPError 403: 'Forbidden'>).
+2026-12-28 14:45:11 UTC  Noticias: no pude consultar la SEC para MSTR (<HTTPError 403: 'Forbidden'>).
+2026-12-28 14:45:12 UTC  Noticias: no pude consultar la SEC para MTZ (<HTTPError 403: 'Forbidden'>).
+2026-12-28 14:45:12 UTC  Escáner EE. UU. [Sesión EE. UU.]: VRNS (+0.0 %, vol. x1.82, noticias +0.00), ANF (+4.0 %, vol. x0.1, noticias +0.42), MP (-0.4 %, vol. x0.84, noticias +0.39), SNDK (-4.1 %, vol. x0.17, noticias +0.27), MSTR (-3.2 %, vol. x0.23, noticias +0.25), KSS (+5.7 %, vol. x0.09, noticias +0.00), MTZ (+4.0 %, vol. x0.08, noticias +0.00), DLTR (+4.5 %, vol. x0.06, noticias -0.22)
+2026-12-28 14:45:18 UTC  15:45 Madrid: Banco Santander (rebote_vwap) tiene nota 0.53 y ahora se exige 0.68.
+2026-12-28 14:45:19 UTC  15:45 Madrid: BBVA (rebote_vwap) tiene nota 0.51 y ahora se exige 0.68.
+2026-12-28 14:45:19 UTC  15:45 Madrid: Repsol (rebote_vwap) tiene nota 0.62 y ahora se exige 0.68.
+2026-12-28 14:49:18 UTC  15:49 Madrid: sin señal (76 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-28 14:50:02 UTC  15:50 Madrid: Banco Santander (rebote_vwap) tiene nota 0.53 y ahora se exige 0.68.
+2026-12-28 14:50:02 UTC  15:50 Madrid: BBVA (rebote_vwap) tiene nota 0.62 y ahora se exige 0.68.
+2026-12-28 14:50:02 UTC  15:50 Madrid: Repsol (rebote_vwap) tiene nota 0.62 y ahora se exige 0.68.
+2026-12-28 14:50:25 UTC  15:50 Madrid: Inditex (rebote_vwap) tiene nota 0.63 y ahora se exige 0.68.
+2026-12-28 14:50:47 UTC  15:50 Madrid: Allianz (ruptura_30m) tiene nota 0.58 y ahora se exige 0.68.
+2026-12-28 14:54:32 UTC  15:54 Madrid: sin señal (76 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-28 14:55:27 UTC  15:55 Madrid: Inditex (rebote_vwap) tiene nota 0.63 y ahora se exige 0.68.
+2026-12-28 14:55:27 UTC  15:55 Madrid: Allianz (ruptura_30m) tiene nota 0.58 y ahora se exige 0.68.
