@@ -4725,3 +4725,15 @@
 2026-12-28 11:53:00 UTC  12:53 Madrid: sin señal (14 valores revisados en Sesión Europa).
 2026-12-28 11:58:07 UTC  12:58 Madrid: sin señal (14 valores revisados en Sesión Europa).
 2026-12-28 12:03:13 UTC  13:03 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-28 12:08:22 UTC  13:08 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-28 12:13:29 UTC  13:13 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-28 12:15:21 UTC  Sin datos de BTC/EUR: RequestTimeout('bitvavo GET https://api.bitvavo.com/v2/BTC-EUR/candles?interval=1m&limit=1000')
+2026-12-28 12:15:26 UTC  13:15 Madrid: Banco Santander (rebote_vwap) tiene nota 0.49 y ahora se exige 0.68.
+2026-12-28 12:18:48 UTC  13:18 Madrid: sin señal (14 valores revisados en Sesión Europa, Cripto 12:00 UTC).
+2026-12-28 12:20:14 UTC  13:20 Madrid: Banco Santander (rebote_vwap) tiene nota 0.49 y ahora se exige 0.68.
+2026-12-28 12:20:14 UTC  13:20 Madrid: Repsol (rebote_vwap) tiene nota 0.61 y ahora se exige 0.68.
+2026-12-28 12:24:07 UTC  13:24 Madrid: sin señal (14 valores revisados en Sesión Europa, Cripto 12:00 UTC).
+2026-12-28 12:25:15 UTC  13:25 Madrid: Repsol (rebote_vwap) tiene nota 0.61 y ahora se exige 0.68.
+2026-12-28 12:25:15 UTC  13:25 Madrid: SAP (rebote_vwap) tiene nota 0.50 y ahora se exige 0.68.
+2026-12-28 12:29:09 UTC  13:29 Madrid: sin señal (14 valores revisados en Sesión Europa, Cripto 12:00 UTC).
+2026-12-28 12:30:18 UTC  13:30 Madrid: SAP (rebote_vwap) tiene nota 0.50 y ahora se exige 0.68.
