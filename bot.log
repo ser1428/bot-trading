@@ -4967,3 +4967,7 @@
 2026-12-28 19:40:09 UTC  --- Cripto 20:00 UTC: rango 21:00-21:15, entradas hasta 23:00, cierre 00:50 (Madrid)
 2026-12-28 19:40:09 UTC  Precarga de Cripto 20:00 UTC: 4 valores listos en 0 s.
 2026-12-28 19:50:08 UTC  --- Fin de Cripto 16:00 UTC. Operaciones: 0. Saldo 893.66€
+2026-12-28 20:05:06 UTC  Noticias: no pude consultar la SEC para YOU (<HTTPError 403: 'Forbidden'>).
+2026-12-28 20:05:08 UTC  Noticias: no pude consultar la SEC para DLTR (<HTTPError 403: 'Forbidden'>).
+2026-12-28 20:05:09 UTC  Escáner EE. UU. [Cierre EE. UU.]: MP (+2.3 %, vol. x3.28, noticias +0.06), ANF (+4.1 %, vol. x1.02, noticias +0.32), ASO (+3.9 %, vol. x0.97, noticias +0.00), YOU (+4.9 %, vol. x0.7, noticias +0.00), RGTI (-5.2 %, vol. x0.63, noticias +0.00), IONQ (-4.7 %, vol. x0.63, noticias +0.00), NCLH (-3.7 %, vol. x0.8, noticias +0.00), DLTR (+4.7 %, vol. x0.66, noticias -0.17)
+2026-12-28 20:24:58 UTC  Escáner EE. UU. [Sesión EE. UU.]: MP (+2.5 %, vol. x3.37, noticias +0.06), ANF (+4.0 %, vol. x1.06, noticias +0.32), YOU (+6.0 %, vol. x0.8, noticias +0.00), ASTS (-4.5 %, vol. x0.68, noticias +0.12), ASO (+4.2 %, vol. x0.99, noticias +0.00), RGTI (-5.5 %, vol. x0.66, noticias +0.00), IONQ (-4.8 %, vol. x0.65, noticias +0.00), DLTR (+4.8 %, vol. x0.71, noticias -0.17)
