@@ -4895,3 +4895,10 @@
 2026-12-28 15:10:10 UTC    Dollar Tree, Inc.: Noticias -0.22: titulares -0.22 (1 con tono): «FIVE Sinks 22.8% in the Past 3 Months: Buy the Dip or Stay Cautious?. Five Below tumbles 2» → nota de la señal 0.77 → 0.70
 2026-12-28 15:10:10 UTC    Dollar Tree, Inc.: Time Machine (59 días, 5000 simulaciones): objetivo antes 2 % · stop antes 22 % · ninguno 76 % · media +0.00 % antes de costes
 2026-12-28 15:10:10 UTC  COMPRA Dollar Tree, Inc. [Sesión EE. UU.] 450.87€ a 154.7864 | stop 152.4408 | objetivo 159.4776 | nota 0.70 | riesgo 1.0%
+2026-12-28 15:40:00 UTC  --- Cripto 16:00 UTC: rango 17:00-17:15, entradas hasta 19:00, cierre 20:50 (Madrid)
+2026-12-28 15:40:00 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 0 s.
+2026-12-28 15:45:15 UTC  Noticias: no pude consultar la SEC para IONQ (<HTTPError 403: 'Forbidden'>).
+2026-12-28 15:45:17 UTC  Noticias: no pude consultar la SEC para RGTI (<HTTPError 403: 'Forbidden'>).
+2026-12-28 15:45:18 UTC  Noticias: no pude consultar la SEC para RIVN (<HTTPError 403: 'Forbidden'>).
+2026-12-28 15:45:18 UTC  Escáner EE. UU. [Sesión EE. UU.]: MP (+1.2 %, vol. x1.56, noticias +0.57), ANF (+5.7 %, vol. x0.39, noticias +0.40), VRNS (+0.0 %, vol. x1.82, noticias +0.00), IONQ (-6.1 %, vol. x0.36, noticias +0.00), RGTI (-5.9 %, vol. x0.33, noticias +0.00), KSS (+6.0 %, vol. x0.27, noticias +0.00), RIVN (-5.0 %, vol. x0.25, noticias +0.00), DLTR (+5.2 %, vol. x0.24, noticias -0.21)
+2026-12-28 15:50:01 UTC  --- Fin de Cripto 12:00 UTC. Operaciones: 0. Saldo 903.17€
