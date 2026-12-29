@@ -5391,3 +5391,9 @@
 2026-12-29 15:10:19 UTC  COMPRA MP Materials Corp. [Sesión EE. UU.] 296.48€ a 44.5734 | stop 43.3385 | objetivo 47.0431 | nota 0.77 | riesgo 1.1%
 2026-12-29 15:40:06 UTC  --- Cripto 16:00 UTC: rango 17:00-17:15, entradas hasta 19:00, cierre 20:50 (Madrid)
 2026-12-29 15:40:06 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 0 s.
+2026-12-29 15:45:08 UTC  Noticias: no pude consultar la SEC para BEP (<HTTPError 403: 'Forbidden'>).
+2026-12-29 15:45:09 UTC  Noticias: no pude consultar la SEC para TXG (<HTTPError 403: 'Forbidden'>).
+2026-12-29 15:45:10 UTC  Noticias: no pude consultar la SEC para TWST (<HTTPError 403: 'Forbidden'>).
+2026-12-29 15:45:10 UTC  Escáner EE. UU. [Sesión EE. UU.]: IONQ (+12.2 %, vol. x1.27, noticias +0.60), RGTI (+6.8 %, vol. x0.73, noticias +0.34), MP (+3.7 %, vol. x1.05, noticias +0.27), YOU (+4.3 %, vol. x0.75, noticias +0.22), VRNS (+0.0 %, vol. x1.83, noticias +0.00), BEP (+5.0 %, vol. x0.56, noticias +0.00), TXG (+6.3 %, vol. x0.2, noticias +0.00), TWST (+4.7 %, vol. x0.21, noticias +0.00)
+2026-12-29 15:50:07 UTC  --- Fin de Cripto 12:00 UTC. Operaciones: 0. Saldo 882.33€
+2026-12-29 15:59:58 UTC  VENTA MP Materials Corp. (stop) a 43.3170  resultado -10.36€  saldo 878.53€

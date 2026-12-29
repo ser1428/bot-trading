@@ -1,33 +1,7 @@
 {
-  "saldo_simulacion": 888.8905,
-  "racha_perdidas": 15,
-  "posicion": {
-    "simbolo": "MP",
-    "nombre": "MP Materials Corp.",
-    "region": "US",
-    "ventana": "eeuu_sesion",
-    "hora_entrada": "2026-12-29T15:10:19.091903+00:00",
-    "precio_entrada": 44.573369373703,
-    "importe_eur": 296.48,
-    "comision_entrada": 1.0,
-    "stop": 43.338506936954126,
-    "objetivo": 47.043094247200756,
-    "puntuacion": 0.77,
-    "riesgo_pct": 1.15,
-    "analisis": {
-      "tipo": "maximo_dia",
-      "tecnica": 0.67,
-      "mercado": 0.5,
-      "noticias": "Noticias +0.27: titulares +0.27 (9 con tono): «USA Rare Earth Is Up 7% Today and 43% in a Week on China Export Fears. What Will It Take t» → nota de la señal 0.68 → 0.77",
-      "nota_tecnica": 0.684,
-      "nota_noticias": 0.273,
-      "tm_objetivo_pct": 3.2,
-      "tm_stop_pct": 32.0,
-      "tm_ninguno_pct": 64.8,
-      "tm_media_pct": -0.189,
-      "tm_dias": 59
-    }
-  },
+  "saldo_simulacion": 878.5338,
+  "racha_perdidas": 16,
+  "posicion": null,
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -76,7 +50,7 @@
       "dia": "2026-12-29",
       "ops": 0,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "cripto_16": {
       "dia": "2026-12-29",
