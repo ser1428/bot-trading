@@ -5136,3 +5136,33 @@
 2026-12-29 10:35:58 UTC  11:35 Madrid: sin señal (14 valores revisados en Sesión Europa).
 2026-12-29 10:41:07 UTC  Relevo: me apago para que siga la siguiente ejecución.
 2026-12-29 10:41:08 UTC  Siguiente ejecución en cola.
+2026-12-29 10:42:05 UTC  Precarga de Sesión Europa: 14 valores listos en 25 s.
+2026-12-29 10:42:07 UTC  Precarga de Cripto 08:00 UTC: 4 valores listos en 2 s.
+2026-12-29 10:42:08 UTC  Aviso: los precios de Banco Santander llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-29 10:42:08 UTC  Aviso: los precios de BBVA llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-29 10:42:08 UTC  Aviso: los precios de Inditex llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-29 10:42:08 UTC  Aviso: los precios de Iberdrola llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-29 10:42:08 UTC  Aviso: los precios de Telefónica llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-29 10:42:08 UTC  Aviso: los precios de Repsol llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-29 10:42:08 UTC  Aviso: los precios de Shell llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-29 10:42:08 UTC  Aviso: los precios de AstraZeneca llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-29 10:42:08 UTC  Aviso: los precios de HSBC llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-29 10:42:08 UTC  Aviso: los precios de BP llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-29 10:42:08 UTC  Aviso: los precios de Unilever llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-29 10:42:08 UTC  Aviso: los precios de SAP llegan con 15 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-29 10:42:08 UTC  Aviso: los precios de Siemens llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-29 10:42:08 UTC  Aviso: los precios de Allianz llegan con 16 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-29 10:42:08 UTC  11:42 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-29 10:46:50 UTC  11:46 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-29 10:52:02 UTC  11:52 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-29 10:57:14 UTC  11:57 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-29 11:02:26 UTC  12:02 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-29 11:02:47 UTC  12:02 Madrid: BP (rebote_vwap) tiene nota 0.52 y ahora se exige 0.68.
+2026-12-29 11:05:13 UTC  12:05 Madrid: AstraZeneca (rebote_vwap) tiene nota 0.44 y ahora se exige 0.68.
+2026-12-29 11:05:34 UTC  12:05 Madrid: Allianz (rebote_vwap) tiene nota 0.49 y ahora se exige 0.68.
+2026-12-29 11:06:37 UTC  12:06 Madrid: Inditex (rebote_vwap) tiene nota 0.59 y ahora se exige 0.68.
+2026-12-29 11:07:40 UTC  12:07 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-29 11:10:06 UTC  12:10 Madrid: Inditex (rebote_vwap) tiene nota 0.59 y ahora se exige 0.68.
+2026-12-29 11:10:06 UTC  12:10 Madrid: Shell (rebote_vwap) tiene nota 0.52 y ahora se exige 0.68.
+2026-12-29 11:10:06 UTC  12:10 Madrid: AstraZeneca (rebote_vwap) tiene nota 0.44 y ahora se exige 0.68.
+2026-12-29 11:10:06 UTC  12:10 Madrid: Allianz (rebote_vwap) tiene nota 0.49 y ahora se exige 0.68.
