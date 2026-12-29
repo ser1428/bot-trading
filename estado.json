@@ -1,33 +1,7 @@
 {
-  "saldo_simulacion": 878.5338,
-  "racha_perdidas": 16,
-  "posicion": {
-    "simbolo": "MRNA",
-    "nombre": "Moderna, Inc.",
-    "region": "US",
-    "ventana": "eeuu_sesion",
-    "hora_entrada": "2026-12-29T16:35:11.483914+00:00",
-    "precio_entrada": 250.18514045410154,
-    "importe_eur": 367.27,
-    "comision_entrada": 1.0,
-    "stop": 245.00843442489818,
-    "objetivo": 260.53855251250826,
-    "puntuacion": 0.74,
-    "riesgo_pct": 1.09,
-    "analisis": {
-      "tipo": "maximo_dia",
-      "tecnica": 0.84,
-      "mercado": 0.5,
-      "noticias": "Noticias +0.06: titulares +0.06 (1 con tono): «Moderna vs. BioNTech: Moderna's Cancer Breakthrough Changes the Equation, but Which Stock » → nota de la señal 0.72 → 0.74",
-      "nota_tecnica": 0.723,
-      "nota_noticias": 0.059,
-      "tm_objetivo_pct": 14.4,
-      "tm_stop_pct": 46.9,
-      "tm_ninguno_pct": 38.7,
-      "tm_media_pct": -0.024,
-      "tm_dias": 59
-    }
-  },
+  "saldo_simulacion": 879.0269,
+  "racha_perdidas": 0,
+  "posicion": null,
   "parado": false,
   "ventanas": {
     "europa_apertura": {
