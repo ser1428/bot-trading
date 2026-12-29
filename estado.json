@@ -1,7 +1,30 @@
 {
   "saldo_simulacion": 890.52,
   "racha_perdidas": 14,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "SOL/EUR",
+    "nombre": "Solana",
+    "region": "CRIPTO",
+    "ventana": "cripto_04",
+    "hora_entrada": "2026-12-29T05:15:05.334836+00:00",
+    "precio_entrada": 56.4282,
+    "importe_eur": 133.58,
+    "comision_entrada": 0.33395,
+    "stop": 55.863918,
+    "objetivo": 57.556763999999994,
+    "puntuacion": 0.75,
+    "riesgo_pct": 0.23,
+    "analisis": {
+      "tipo": "rebote_vwap",
+      "tecnica": 0.93,
+      "mercado": 1.0,
+      "tm_objetivo_pct": 5.5,
+      "tm_stop_pct": 34.9,
+      "tm_ninguno_pct": 59.6,
+      "tm_media_pct": -0.038,
+      "tm_dias": 59
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -11,10 +34,10 @@
       "terminada": false
     },
     "eeuu_apertura": {
-      "dia": "2026-12-28",
+      "dia": "2026-12-29",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "europa_cierre": {
       "dia": "2026-12-29",
@@ -23,10 +46,10 @@
       "terminada": false
     },
     "eeuu_cierre": {
-      "dia": "2026-12-28",
+      "dia": "2026-12-29",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_00": {
       "dia": "2026-12-29",
@@ -36,7 +59,7 @@
     },
     "cripto_04": {
       "dia": "2026-12-29",
-      "ops": 0,
+      "ops": 1,
       "anunciada": true,
       "terminada": false
     },
@@ -71,10 +94,10 @@
       "terminada": false
     },
     "eeuu_sesion": {
-      "dia": "2026-12-28",
-      "ops": 2,
-      "anunciada": true,
-      "terminada": true
+      "dia": "2026-12-29",
+      "ops": 0,
+      "anunciada": false,
+      "terminada": false
     }
   },
   "dia": {
@@ -82,7 +105,7 @@
     "saldo_inicio": 890.52,
     "ops_grupo": {
       "US": 0,
-      "CRIPTO": 0,
+      "CRIPTO": 1,
       "EUROPA": 0
     }
   }
