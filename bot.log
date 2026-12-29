@@ -5483,3 +5483,6 @@
 2026-12-29 16:35:11 UTC  COMPRA Moderna, Inc. [Sesión EE. UU.] 367.27€ a 250.1851 | stop 245.0084 | objetivo 260.5386 | nota 0.74 | riesgo 1.1%
 2026-12-29 17:07:27 UTC  Noticias: no pude consultar la SEC para CMBT (<HTTPError 403: 'Forbidden'>).
 2026-12-29 17:07:27 UTC  Escáner EE. UU. [Sesión EE. UU.]: IONQ (+10.2 %, vol. x1.68, noticias +0.46), MP (+2.5 %, vol. x1.5, noticias +0.21), YOU (+3.3 %, vol. x1.05, noticias +0.20), BEP (+5.4 %, vol. x0.79, noticias +0.00), MRNA (+7.1 %, vol. x0.34, noticias +0.06), VRNS (+0.0 %, vol. x1.83, noticias +0.00), RGTI (+3.1 %, vol. x0.97, noticias -0.05), CMBT (+3.7 %, vol. x0.65, noticias +0.00)
+2026-12-29 18:07:29 UTC  Noticias: no pude consultar la SEC para RBRK (<HTTPError 403: 'Forbidden'>).
+2026-12-29 18:07:30 UTC  Noticias: no pude consultar la SEC para ET (<HTTPError 403: 'Forbidden'>).
+2026-12-29 18:07:30 UTC  Escáner EE. UU. [Sesión EE. UU.]: IONQ (+8.2 %, vol. x1.87, noticias +0.44), MRNA (+6.3 %, vol. x0.41, noticias +0.51), MP (+1.1 %, vol. x1.71, noticias +0.20), BEP (+5.2 %, vol. x0.93, noticias +0.00), CMBT (+3.8 %, vol. x0.75, noticias +0.00), RGTI (+2.3 %, vol. x1.09, noticias -0.05), RBRK (+4.3 %, vol. x0.57, noticias +0.00), ET (-1.5 %, vol. x1.07, noticias +0.00)
