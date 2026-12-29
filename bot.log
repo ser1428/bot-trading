@@ -5345,3 +5345,47 @@
 2026-12-29 14:40:28 UTC  15:40 Madrid: Banco Santander (rebote_vwap) tiene nota 0.54 y ahora se exige 0.68.
 2026-12-29 14:40:28 UTC  15:40 Madrid: Allianz (ruptura_30m) tiene nota 0.57 y ahora se exige 0.68.
 2026-12-29 14:41:59 UTC  15:41 Madrid: sin señal (48 valores revisados en Apertura EE. UU., Sesión Europa).
+2026-12-29 14:45:02 UTC  Noticias: no pude consultar la SEC para MP (<HTTPError 403: 'Forbidden'>).
+2026-12-29 14:45:02 UTC  Escáner EE. UU. [Sesión EE. UU.]: IONQ (+13.1 %, vol. x0.63, noticias +0.49), RGTI (+8.0 %, vol. x0.32, noticias +0.17), YOU (+6.4 %, vol. x0.32, noticias +0.24), IREN (+6.7 %, vol. x0.24, noticias +0.13), VRNS (+0.0 %, vol. x1.83, noticias +0.00), APLD (+5.8 %, vol. x0.12, noticias +0.22), QNT (+6.7 %, vol. x0.21, noticias +0.00), MP (+4.5 %, vol. x0.4, noticias +0.02)
+2026-12-29 14:45:06 UTC  15:45 Madrid: Banco Santander (rebote_vwap) tiene nota 0.54 y ahora se exige 0.68.
+2026-12-29 14:45:06 UTC  15:45 Madrid: Allianz (ruptura_30m) tiene nota 0.57 y ahora se exige 0.68.
+2026-12-29 14:47:03 UTC  15:47 Madrid: sin señal (79 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-29 14:50:08 UTC  15:50 Madrid: Shell (rebote_vwap) tiene nota 0.57 y ahora se exige 0.68.
+2026-12-29 14:50:08 UTC  15:50 Madrid: AstraZeneca (rebote_vwap) tiene nota 0.52 y ahora se exige 0.68.
+2026-12-29 14:50:08 UTC  15:50 Madrid: BP (rebote_vwap) tiene nota 0.53 y ahora se exige 0.68.
+2026-12-29 14:50:33 UTC  15:50 Madrid: Repsol (rebote_vwap) tiene nota 0.57 y ahora se exige 0.68.
+2026-12-29 14:52:05 UTC  15:52 Madrid: sin señal (79 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-29 14:55:09 UTC  15:55 Madrid: AstraZeneca (rebote_vwap) tiene nota 0.50 y ahora se exige 0.68.
+2026-12-29 14:57:28 UTC  15:57 Madrid: sin señal (79 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-29 15:00:09 UTC  16:00 Madrid: Shell (rebote_vwap) tiene nota 0.63 y ahora se exige 0.68.
+2026-12-29 15:00:09 UTC  16:00 Madrid: Shell: las buenas noticias suben la señal de 0.63 a 0.68. Noticias +0.18: titulares +0.18 (1 con tono): «FTSE 100 today: Stocks pare gains as oil rally fades. Investing.com -- British stocks were»
+2026-12-29 15:00:09 UTC  16:00 Madrid: BP (rebote_vwap) tiene nota 0.57 y ahora se exige 0.68.
+2026-12-29 15:00:09 UTC  16:00 Madrid: Shell da señal pero el gestor de riesgo la bloquea: beneficio/riesgo neto 0.30 por debajo del mínimo 0.8
+2026-12-29 15:00:34 UTC  16:00 Madrid: Shell: las buenas noticias suben la señal de 0.63 a 0.68. Noticias +0.18: titulares +0.18 (1 con tono): «FTSE 100 today: Stocks pare gains as oil rally fades. Investing.com -- British stocks were»
+2026-12-29 15:00:34 UTC  16:00 Madrid: Shell da señal pero el gestor de riesgo la bloquea: beneficio/riesgo neto 0.30 por debajo del mínimo 0.8
+2026-12-29 15:00:57 UTC  16:00 Madrid: Shell: las buenas noticias suben la señal de 0.63 a 0.68. Noticias +0.18: titulares +0.18 (1 con tono): «FTSE 100 today: Stocks pare gains as oil rally fades. Investing.com -- British stocks were»
+2026-12-29 15:00:57 UTC  16:00 Madrid: Shell da señal pero el gestor de riesgo la bloquea: beneficio/riesgo neto 0.30 por debajo del mínimo 0.8
+2026-12-29 15:01:20 UTC  16:01 Madrid: Shell: las buenas noticias suben la señal de 0.63 a 0.68. Noticias +0.18: titulares +0.18 (1 con tono): «FTSE 100 today: Stocks pare gains as oil rally fades. Investing.com -- British stocks were»
+2026-12-29 15:01:20 UTC  16:01 Madrid: Shell da señal pero el gestor de riesgo la bloquea: beneficio/riesgo neto 0.30 por debajo del mínimo 0.8
+2026-12-29 15:01:44 UTC  16:01 Madrid: Shell: las buenas noticias suben la señal de 0.63 a 0.68. Noticias +0.18: titulares +0.18 (1 con tono): «FTSE 100 today: Stocks pare gains as oil rally fades. Investing.com -- British stocks were»
+2026-12-29 15:01:44 UTC  16:01 Madrid: Shell da señal pero el gestor de riesgo la bloquea: beneficio/riesgo neto 0.30 por debajo del mínimo 0.8
+2026-12-29 15:02:30 UTC  16:02 Madrid: Shell: las buenas noticias suben la señal de 0.63 a 0.68. Noticias +0.18: titulares +0.18 (1 con tono): «FTSE 100 today: Stocks pare gains as oil rally fades. Investing.com -- British stocks were»
+2026-12-29 15:02:30 UTC  16:02 Madrid: Shell da señal pero el gestor de riesgo la bloquea: beneficio/riesgo neto 0.30 por debajo del mínimo 0.8
+2026-12-29 15:02:53 UTC  16:02 Madrid: Shell: las buenas noticias suben la señal de 0.63 a 0.68. Noticias +0.18: titulares +0.18 (1 con tono): «FTSE 100 today: Stocks pare gains as oil rally fades. Investing.com -- British stocks were»
+2026-12-29 15:02:53 UTC  16:02 Madrid: Shell da señal pero el gestor de riesgo la bloquea: beneficio/riesgo neto 0.30 por debajo del mínimo 0.8
+2026-12-29 15:03:16 UTC  16:03 Madrid: sin señal (79 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-29 15:04:02 UTC  16:04 Madrid: Meta (ruptura_apertura) tiene nota 0.53 y ahora se exige 0.62.
+2026-12-29 15:04:03 UTC  16:04 Madrid: Meta da señal técnica (0.53) pero no compro: noticias negativas (nota -0.77)
+2026-12-29 15:05:13 UTC  16:05 Madrid: Shell (rebote_vwap) tiene nota 0.57 y ahora se exige 0.68.
+2026-12-29 15:05:13 UTC  16:05 Madrid: AstraZeneca (rebote_vwap) tiene nota 0.52 y ahora se exige 0.68.
+2026-12-29 15:05:13 UTC  16:05 Madrid: Allianz (maximo_dia) tiene nota 0.66 y ahora se exige 0.68.
+2026-12-29 15:05:59 UTC  16:05 Madrid: BP (rebote_vwap) tiene nota 0.57 y ahora se exige 0.68.
+2026-12-29 15:06:22 UTC  16:06 Madrid: Iberdrola (rebote_vwap) tiene nota 0.51 y ahora se exige 0.68.
+2026-12-29 15:08:18 UTC  16:08 Madrid: sin señal (79 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
+2026-12-29 15:10:00 UTC  --- Cierre Europa: rango 16:30-16:35, entradas hasta 17:05, cierre 17:25 (Madrid)
+2026-12-29 15:10:04 UTC  Precarga de Cierre Europa: 18 valores listos en 4 s.
+2026-12-29 15:10:18 UTC  16:10 Madrid: Shell (rebote_vwap) tiene nota 0.56 y ahora se exige 0.68.
+2026-12-29 15:10:18 UTC  16:10 Madrid: Allianz (maximo_dia) tiene nota 0.66 y ahora se exige 0.68.
+2026-12-29 15:10:19 UTC    MP Materials Corp.: Noticias +0.27: titulares +0.27 (9 con tono): «USA Rare Earth Is Up 7% Today and 43% in a Week on China Export Fears. What Will It Take t» → nota de la señal 0.68 → 0.77
+2026-12-29 15:10:19 UTC    MP Materials Corp.: Time Machine (59 días, 5000 simulaciones): objetivo antes 3 % · stop antes 32 % · ninguno 65 % · media -0.19 % antes de costes
+2026-12-29 15:10:19 UTC  COMPRA MP Materials Corp. [Sesión EE. UU.] 296.48€ a 44.5734 | stop 43.3385 | objetivo 47.0431 | nota 0.77 | riesgo 1.1%
