@@ -26,7 +26,7 @@
       "dia": "2026-12-30",
       "ops": 0,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "cripto_00": {
       "dia": "2026-12-30",
@@ -74,7 +74,7 @@
       "dia": "2026-12-30",
       "ops": 1,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     }
   },
   "dia": {
