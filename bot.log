@@ -5788,3 +5788,8 @@
 2026-12-30 15:05:16 UTC  COMPRA Rubrik, Inc. [Sesión EE. UU.] 438.52€ a 163.3790 | stop 159.9413 | objetivo 170.2544 | nota 0.64 | riesgo 1.3%
 2026-12-30 15:10:08 UTC  --- Cierre Europa: rango 16:30-16:35, entradas hasta 17:05, cierre 17:25 (Madrid)
 2026-12-30 15:10:13 UTC  Precarga de Cierre Europa: 18 valores listos en 4 s.
+2026-12-30 15:40:00 UTC  --- Cripto 16:00 UTC: rango 17:00-17:15, entradas hasta 19:00, cierre 20:50 (Madrid)
+2026-12-30 15:40:00 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 0 s.
+2026-12-30 15:45:15 UTC  Noticias: no pude consultar la SEC para NET (<HTTPError 403: 'Forbidden'>).
+2026-12-30 15:45:15 UTC  Escáner EE. UU. [Sesión EE. UU.]: BB (+10.8 %, vol. x1.24, noticias +0.15), S (+10.9 %, vol. x0.81, noticias +0.00), AVPT (+10.2 %, vol. x0.47, noticias +0.00), RBRK (+10.5 %, vol. x0.8, noticias -0.27), NET (+7.0 %, vol. x0.4, noticias +0.19), FSLY (+8.5 %, vol. x0.25, noticias +0.00), OKTA (+7.8 %, vol. x0.51, noticias -0.10), VRNS (+0.0 %, vol. x1.8, noticias +0.00)
+2026-12-30 15:50:09 UTC  --- Fin de Cripto 12:00 UTC. Operaciones: 0. Saldo 883.21€
