@@ -5793,3 +5793,12 @@
 2026-12-30 15:45:15 UTC  Noticias: no pude consultar la SEC para NET (<HTTPError 403: 'Forbidden'>).
 2026-12-30 15:45:15 UTC  Escáner EE. UU. [Sesión EE. UU.]: BB (+10.8 %, vol. x1.24, noticias +0.15), S (+10.9 %, vol. x0.81, noticias +0.00), AVPT (+10.2 %, vol. x0.47, noticias +0.00), RBRK (+10.5 %, vol. x0.8, noticias -0.27), NET (+7.0 %, vol. x0.4, noticias +0.19), FSLY (+8.5 %, vol. x0.25, noticias +0.00), OKTA (+7.8 %, vol. x0.51, noticias -0.10), VRNS (+0.0 %, vol. x1.8, noticias +0.00)
 2026-12-30 15:50:09 UTC  --- Fin de Cripto 12:00 UTC. Operaciones: 0. Saldo 883.21€
+2026-12-30 16:25:08 UTC  --- Fin de Cierre Europa. Operaciones: 0. Saldo 881.99€
+2026-12-30 16:25:08 UTC  --- Fin de Sesión Europa. Operaciones: 0. Saldo 881.99€
+2026-12-30 16:30:02 UTC  --- Fin de Apertura EE. UU.. Operaciones: 0. Saldo 883.27€
+2026-12-30 16:45:21 UTC  Escáner: descarto RBRK: noticias negativas (nota -0.63)
+2026-12-30 16:45:22 UTC  Escáner: descarto OKTA: noticias negativas (nota -0.40)
+2026-12-30 16:45:22 UTC  Noticias: no pude consultar la SEC para IONQ (<HTTPError 403: 'Forbidden'>).
+2026-12-30 16:45:23 UTC  Noticias: no pude consultar la SEC para SAIL (<HTTPError 403: 'Forbidden'>).
+2026-12-30 16:45:25 UTC  Noticias: no pude consultar la SEC para ASTS (<HTTPError 403: 'Forbidden'>).
+2026-12-30 16:45:25 UTC  Escáner EE. UU. [Sesión EE. UU.]: BB (+10.8 %, vol. x1.65, noticias +0.14), S (+11.8 %, vol. x1.2, noticias +0.00), AVPT (+11.6 %, vol. x0.73, noticias +0.00), IONQ (+4.7 %, vol. x1.18, noticias +0.21), SAIL (+7.8 %, vol. x0.51, noticias +0.00), ASTS (-7.5 %, vol. x0.47, noticias -0.05)
