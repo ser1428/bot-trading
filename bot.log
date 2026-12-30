@@ -5739,3 +5739,33 @@
 2026-12-30 14:15:15 UTC  15:15 Madrid: Shell (rebote_vwap) tiene nota 0.49 y ahora se exige 0.68.
 2026-12-30 14:15:56 UTC  15:15 Madrid: sin señal (14 valores revisados en Sesión Europa).
 2026-12-30 14:16:58 UTC  15:16 Madrid: Banco Santander (rebote_vwap) tiene nota 0.47 y ahora se exige 0.68.
+2026-12-30 14:21:09 UTC  15:21 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-30 14:26:19 UTC  15:26 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-30 14:30:27 UTC  15:30 Madrid: Banco Santander (rebote_vwap) tiene nota 0.59 y ahora se exige 0.68.
+2026-12-30 14:31:30 UTC  15:31 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2026-12-30 14:32:53 UTC  15:32 Madrid: BBVA (rebote_vwap) tiene nota 0.58 y ahora se exige 0.68.
+2026-12-30 14:35:08 UTC  Noticias: no pude consultar la SEC para VRNS (<HTTPError 403: 'Forbidden'>).
+2026-12-30 14:35:09 UTC  Noticias: no pude consultar la SEC para S (<HTTPError 403: 'Forbidden'>).
+2026-12-30 14:35:10 UTC  Noticias: no pude consultar la SEC para RBRK (<HTTPError 403: 'Forbidden'>).
+2026-12-30 14:35:11 UTC  Noticias: no pude consultar la SEC para BB (<HTTPError 403: 'Forbidden'>).
+2026-12-30 14:35:12 UTC  Noticias: no pude consultar la SEC para OKTA (<HTTPError 403: 'Forbidden'>).
+2026-12-30 14:35:13 UTC  Noticias: no pude consultar la SEC para ABT (<HTTPError 403: 'Forbidden'>).
+2026-12-30 14:35:13 UTC  Noticias: no pude consultar la SEC para AVPT (<HTTPError 403: 'Forbidden'>).
+2026-12-30 14:35:14 UTC  Noticias: no pude consultar la SEC para CRWD (<HTTPError 403: 'Forbidden'>).
+2026-12-30 14:35:14 UTC  Escáner EE. UU. [Apertura EE. UU.]: VRNS (+0.0 %, vol. x1.8, noticias +0.00), BB (+5.3 %, vol. x0.25, noticias +0.16), S (+6.1 %, vol. x0.15, noticias +0.00), AVPT (+5.1 %, vol. x0.21, noticias +0.00), ABT (+5.7 %, vol. x0.1, noticias -0.09), OKTA (+5.6 %, vol. x0.14, noticias -0.11), CRWD (+4.6 %, vol. x0.11, noticias -0.09), RBRK (+6.0 %, vol. x0.13, noticias -0.29)
+2026-12-30 14:35:27 UTC  Aviso: los precios de Varonis Systems, Inc. llegan con 8436 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2026-12-30 14:35:27 UTC  15:35 Madrid: Banco Santander (rebote_vwap) tiene nota 0.59 y ahora se exige 0.68.
+2026-12-30 14:35:27 UTC  15:35 Madrid: BBVA (rebote_vwap) tiene nota 0.58 y ahora se exige 0.68.
+2026-12-30 14:36:35 UTC  15:36 Madrid: sin señal (48 valores revisados en Apertura EE. UU., Sesión Europa).
+2026-12-30 14:40:41 UTC  15:40 Madrid: Banco Santander (rebote_vwap) tiene nota 0.57 y ahora se exige 0.68.
+2026-12-30 14:41:48 UTC  15:41 Madrid: sin señal (48 valores revisados en Apertura EE. UU., Sesión Europa).
+2026-12-30 14:44:02 UTC  15:44 Madrid: Palantir da señal técnica (0.76) pero no compro: noticias negativas (nota -0.33)
+2026-12-30 14:44:02 UTC  15:44 Madrid: BBVA (rebote_vwap) tiene nota 0.52 y ahora se exige 0.68.
+2026-12-30 14:45:08 UTC  Noticias: no pude consultar la SEC para NTSK (<HTTPError 403: 'Forbidden'>).
+2026-12-30 14:45:09 UTC  Noticias: no pude consultar la SEC para FSLY (<HTTPError 403: 'Forbidden'>).
+2026-12-30 14:45:09 UTC  Escáner EE. UU. [Sesión EE. UU.]: BB (+8.8 %, vol. x0.54, noticias +0.16), S (+8.0 %, vol. x0.29, noticias +0.00), VRNS (+0.0 %, vol. x1.8, noticias +0.00), AVPT (+7.1 %, vol. x0.25, noticias +0.00), OKTA (+7.7 %, vol. x0.25, noticias -0.11), NTSK (+6.8 %, vol. x0.2, noticias +0.00), RBRK (+8.8 %, vol. x0.26, noticias -0.29), FSLY (+6.1 %, vol. x0.07, noticias +0.00)
+2026-12-30 14:45:13 UTC  15:45 Madrid: BBVA (rebote_vwap) tiene nota 0.52 y ahora se exige 0.68.
+2026-12-30 14:45:13 UTC  15:45 Madrid: Shell (rebote_vwap) tiene nota 0.54 y ahora se exige 0.68.
+2026-12-30 14:45:37 UTC  15:45 Madrid: Iberdrola (rebote_vwap) tiene nota 0.63 y ahora se exige 0.68.
+2026-12-30 14:45:38 UTC  15:45 Madrid: BP (rebote_vwap) tiene nota 0.51 y ahora se exige 0.68.
+2026-12-30 14:47:10 UTC  15:47 Madrid: sin señal (79 valores revisados en Apertura EE. UU., Sesión Europa, Sesión EE. UU.).
