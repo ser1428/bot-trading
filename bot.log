@@ -5635,3 +5635,7 @@
 2026-12-30 08:35:11 UTC  COMPRA Solana [Cripto 08:00 UTC] 131.61€ a 56.8464 | stop 56.2779 | objetivo 57.9833 | nota 0.73 | riesgo 0.2%
 2026-12-30 09:29:16 UTC  Error: NetworkError('bitvavo GET https://api.bitvavo.com/v2/ticker/24h?market=SOL-EUR')
 2026-12-30 10:00:09 UTC  --- Fin de Apertura Europa. Operaciones: 0. Saldo 877.15€
+2026-12-30 11:40:04 UTC  --- Cripto 12:00 UTC: rango 13:00-13:15, entradas hasta 15:00, cierre 16:50 (Madrid)
+2026-12-30 11:40:04 UTC  Precarga de Cripto 12:00 UTC: 4 valores listos en 0 s.
+2026-12-30 11:50:01 UTC  --- Fin de Cripto 08:00 UTC. Operaciones: 1. Saldo 877.76€
+2026-12-30 11:50:01 UTC  VENTA Solana (cierre_sesion) a 56.9785  resultado -0.35€  saldo 877.04€
