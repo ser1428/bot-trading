@@ -1,7 +1,33 @@
 {
   "saldo_simulacion": 877.0365,
   "racha_perdidas": 3,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "RBRK",
+    "nombre": "Rubrik, Inc.",
+    "region": "US",
+    "ventana": "eeuu_sesion",
+    "hora_entrada": "2026-12-30T15:05:16.119726+00:00",
+    "precio_entrada": 163.379000831604,
+    "importe_eur": 438.52,
+    "comision_entrada": 1.0,
+    "stop": 159.94129559513812,
+    "objetivo": 170.25441130453578,
+    "puntuacion": 0.64,
+    "riesgo_pct": 1.28,
+    "analisis": {
+      "tipo": "maximo_dia",
+      "tecnica": 0.83,
+      "mercado": 0.5,
+      "noticias": "Noticias -0.28: titulares -0.28 (1 con tono): «Wyoming's cyberattack emergency puts cybersecurity stocks in the spotlight. Cybersecurity » → nota de la señal 0.72 → 0.64",
+      "nota_tecnica": 0.72,
+      "nota_noticias": -0.279,
+      "tm_objetivo_pct": 13.1,
+      "tm_stop_pct": 40.6,
+      "tm_ninguno_pct": 46.3,
+      "tm_media_pct": 0.122,
+      "tm_dias": 59
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -19,7 +45,7 @@
     "europa_cierre": {
       "dia": "2026-12-30",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "eeuu_cierre": {
@@ -72,7 +98,7 @@
     },
     "eeuu_sesion": {
       "dia": "2026-12-30",
-      "ops": 0,
+      "ops": 1,
       "anunciada": true,
       "terminada": false
     }
@@ -81,7 +107,7 @@
     "fecha": "2026-12-30",
     "saldo_inicio": 879.0269,
     "ops_grupo": {
-      "US": 0,
+      "US": 1,
       "CRIPTO": 3,
       "EUROPA": 0
     }
