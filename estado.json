@@ -1,7 +1,30 @@
 {
   "saldo_simulacion": 879.0269,
   "racha_perdidas": 0,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "SOL/EUR",
+    "nombre": "Solana",
+    "region": "CRIPTO",
+    "ventana": "cripto_00",
+    "hora_entrada": "2026-12-30T01:25:20.684527+00:00",
+    "precio_entrada": 56.074023,
+    "importe_eur": 131.85,
+    "comision_entrada": 0.329625,
+    "stop": 55.513282769999996,
+    "objetivo": 57.19550346,
+    "puntuacion": 0.61,
+    "riesgo_pct": 0.22,
+    "analisis": {
+      "tipo": "rebote_vwap",
+      "tecnica": 0.8,
+      "mercado": 0.5,
+      "tm_objetivo_pct": 11.5,
+      "tm_stop_pct": 41.6,
+      "tm_ninguno_pct": 46.9,
+      "tm_media_pct": 0.019,
+      "tm_dias": 59
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -30,39 +53,39 @@
     },
     "cripto_00": {
       "dia": "2026-12-30",
-      "ops": 0,
+      "ops": 1,
       "anunciada": true,
       "terminada": false
     },
     "cripto_04": {
-      "dia": "2026-12-29",
-      "ops": 1,
-      "anunciada": true,
-      "terminada": true
+      "dia": "2026-12-30",
+      "ops": 0,
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_08": {
-      "dia": "2026-12-29",
+      "dia": "2026-12-30",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_12": {
-      "dia": "2026-12-29",
+      "dia": "2026-12-30",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_16": {
-      "dia": "2026-12-29",
+      "dia": "2026-12-30",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "cripto_20": {
-      "dia": "2026-12-29",
+      "dia": "2026-12-30",
       "ops": 0,
-      "anunciada": true,
-      "terminada": true
+      "anunciada": false,
+      "terminada": false
     },
     "europa_sesion": {
       "dia": "2026-12-30",
@@ -82,7 +105,7 @@
     "saldo_inicio": 879.0269,
     "ops_grupo": {
       "US": 0,
-      "CRIPTO": 0,
+      "CRIPTO": 1,
       "EUROPA": 0
     }
   }
