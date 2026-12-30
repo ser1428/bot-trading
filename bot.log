@@ -5633,3 +5633,4 @@
 2026-12-30 08:34:28 UTC  09:34 Madrid: sin señal (35 valores revisados en Apertura Europa, Sesión Europa, Cripto 08:00 UTC).
 2026-12-30 08:35:11 UTC    Solana: Time Machine (59 días, 5000 simulaciones): objetivo antes 10 % · stop antes 36 % · ninguno 53 % · media +0.09 % antes de costes
 2026-12-30 08:35:11 UTC  COMPRA Solana [Cripto 08:00 UTC] 131.61€ a 56.8464 | stop 56.2779 | objetivo 57.9833 | nota 0.73 | riesgo 0.2%
+2026-12-30 09:29:16 UTC  Error: NetworkError('bitvavo GET https://api.bitvavo.com/v2/ticker/24h?market=SOL-EUR')
