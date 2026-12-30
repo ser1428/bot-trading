@@ -5858,3 +5858,20 @@
 2026-12-30 19:40:14 UTC  --- Cripto 20:00 UTC: rango 21:00-21:15, entradas hasta 23:00, cierre 00:50 (Madrid)
 2026-12-30 19:40:14 UTC  Precarga de Cripto 20:00 UTC: 4 valores listos en 0 s.
 2026-12-30 19:41:51 UTC  20:41 Madrid: sin señal (29 valores revisados en Sesión EE. UU.).
+2026-12-30 19:46:51 UTC  20:46 Madrid: sin señal (29 valores revisados en Sesión EE. UU.).
+2026-12-30 19:50:02 UTC  --- Fin de Cripto 16:00 UTC. Operaciones: 0. Saldo 880.39€
+2026-12-30 19:52:12 UTC  20:52 Madrid: sin señal (29 valores revisados en Sesión EE. UU.).
+2026-12-30 19:57:32 UTC  20:57 Madrid: sin señal (29 valores revisados en Sesión EE. UU.).
+2026-12-30 20:02:52 UTC  21:02 Madrid: sin señal (29 valores revisados en Sesión EE. UU.).
+2026-12-30 20:05:12 UTC  Escáner: descarto RBRK: noticias negativas (nota -0.36)
+2026-12-30 20:05:14 UTC  Noticias: no pude consultar la SEC para IREN (<HTTPError 403: 'Forbidden'>).
+2026-12-30 20:05:14 UTC  Escáner: descarto IREN: noticias negativas (nota -0.32)
+2026-12-30 20:05:14 UTC  Escáner: descarto OKTA: noticias negativas (nota -0.55)
+2026-12-30 20:05:14 UTC  Escáner EE. UU. [Cierre EE. UU.]: BB (+10.3 %, vol. x2.47, noticias +0.53), AVPT (+13.2 %, vol. x1.91, noticias +0.23), IONQ (+6.5 %, vol. x1.98, noticias +0.20), S (+7.4 %, vol. x2.07, noticias +0.00), NTSK (+7.0 %, vol. x1.15, noticias +0.00)
+2026-12-30 20:08:06 UTC  21:08 Madrid: sin señal (61 valores revisados en Cierre EE. UU., Sesión EE. UU.).
+2026-12-30 20:13:16 UTC  21:13 Madrid: Solana (ruptura_apertura) tiene nota 0.24 y ahora se exige 0.74.
+2026-12-30 20:13:16 UTC  21:13 Madrid: sin señal (61 valores revisados en Cierre EE. UU., Sesión EE. UU.).
+2026-12-30 20:15:51 UTC  Escáner: descarto RBRK: noticias negativas (nota -0.36)
+2026-12-30 20:15:51 UTC  Escáner: descarto IREN: noticias negativas (nota -0.32)
+2026-12-30 20:15:51 UTC  Escáner: descarto OKTA: noticias negativas (nota -0.55)
+2026-12-30 20:15:51 UTC  Escáner EE. UU. [Sesión EE. UU.]: BB (+10.4 %, vol. x2.53, noticias +0.53), AVPT (+13.3 %, vol. x1.95, noticias +0.23), IONQ (+7.1 %, vol. x2.03, noticias +0.20), S (+7.6 %, vol. x2.12, noticias +0.00), NTSK (+7.4 %, vol. x1.17, noticias +0.00)
