@@ -6265,3 +6265,5 @@
 2026-12-31 19:50:03 UTC  --- Fin de Cripto 16:00 UTC. Operaciones: 0. Saldo 877.62€
 2026-12-31 19:58:35 UTC  Noticias: no pude consultar la SEC para SLS (<HTTPError 403: 'Forbidden'>).
 2026-12-31 19:58:35 UTC  Escáner EE. UU. [Sesión EE. UU.]: FCX (+12.8 %, vol. x2.38, noticias +0.64), HBM (+12.5 %, vol. x1.73, noticias +0.82), SCCO (+5.0 %, vol. x1.28, noticias +0.64), ERO (+5.2 %, vol. x1.21, noticias +0.39), IONQ (-3.7 %, vol. x1.28, noticias +0.35), BB (-1.3 %, vol. x2.06, noticias +0.19), PSLV (+5.3 %, vol. x1.08, noticias +0.00), SLS (+6.9 %, vol. x0.49, noticias +0.11)
+2026-12-31 20:05:07 UTC  Escáner EE. UU. [Cierre EE. UU.]: FCX (+13.0 %, vol. x2.4, noticias +0.64), HBM (+12.4 %, vol. x1.76, noticias +0.82), SCCO (+4.9 %, vol. x1.3, noticias +0.64), ERO (+5.2 %, vol. x1.24, noticias +0.39), BB (-1.9 %, vol. x2.09, noticias +0.19), IONQ (-4.0 %, vol. x1.3, noticias +0.35), SLS (+7.3 %, vol. x0.52, noticias +0.10), PSLV (+5.4 %, vol. x1.09, noticias +0.00)
+2026-12-31 20:15:06 UTC  VENTA Hudbay Minerals Inc. (tiempo) a 20.3289  resultado -2.80€  saldo 876.79€

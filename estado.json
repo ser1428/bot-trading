@@ -1,33 +1,7 @@
 {
-  "saldo_simulacion": 879.5864,
-  "racha_perdidas": 2,
-  "posicion": {
-    "simbolo": "HBM",
-    "nombre": "Hudbay Minerals Inc.",
-    "region": "US",
-    "ventana": "eeuu_sesion",
-    "hora_entrada": "2026-12-31T16:15:05.432198+00:00",
-    "precio_entrada": 20.366007490730286,
-    "importe_eur": 439.79,
-    "comision_entrada": 1.0,
-    "stop": 19.94092483210058,
-    "objetivo": 21.216172807989697,
-    "puntuacion": 0.76,
-    "riesgo_pct": 1.27,
-    "analisis": {
-      "tipo": "rebote_vwap",
-      "tecnica": 0.53,
-      "mercado": 0.0,
-      "noticias": "Noticias +0.82: titulares +0.82 (5 con tono): «S&P/TSX Composite Index Flat in Choppy Mid-Morning Trade As Base Metal Shares Surge. The S» → nota de la señal 0.52 → 0.76",
-      "nota_tecnica": 0.518,
-      "nota_noticias": 0.82,
-      "tm_objetivo_pct": 1.1,
-      "tm_stop_pct": 16.5,
-      "tm_ninguno_pct": 82.4,
-      "tm_media_pct": 0.038,
-      "tm_dias": 59
-    }
-  },
+  "saldo_simulacion": 876.7851,
+  "racha_perdidas": 3,
+  "posicion": null,
   "parado": false,
   "ventanas": {
     "europa_apertura": {
