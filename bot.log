@@ -5918,3 +5918,5 @@
 2026-12-31 03:40:08 UTC  Precarga de Cripto 04:00 UTC: 4 valores listos en 0 s.
 2026-12-31 03:50:06 UTC  --- Fin de Cripto 00:00 UTC. Operaciones: 1. Saldo 884.70€
 2026-12-31 03:50:06 UTC  VENTA Ethereum (cierre_sesion) a 1549.9446  resultado +1.16€  saldo 883.96€
+2026-12-31 04:15:19 UTC  Sin datos de BTC/EUR: RequestTimeout('bitvavo GET https://api.bitvavo.com/v2/BTC-EUR/candles?interval=1m&limit=1000')
+2026-12-31 04:15:23 UTC  05:15 Madrid: sin señal (3 valores revisados en Cripto 04:00 UTC).
