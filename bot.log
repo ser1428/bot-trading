@@ -6139,3 +6139,14 @@
 2026-12-31 14:10:27 UTC  Precarga de Apertura EE. UU.: 27 valores listos en 21 s.
 2026-12-31 14:10:27 UTC  --- Sesión EE. UU.: rango 15:30-15:45, entradas hasta 21:30, cierre 21:55 (Madrid)
 2026-12-31 14:10:27 UTC  Precarga de Sesión EE. UU.: 23 valores listos en 0 s.
+2026-12-31 14:35:08 UTC  Noticias: no pude consultar la SEC para FCX (<HTTPError 403: 'Forbidden'>).
+2026-12-31 14:35:09 UTC  Noticias: no pude consultar la SEC para HBM (<HTTPError 403: 'Forbidden'>).
+2026-12-31 14:35:10 UTC  Noticias: no pude consultar la SEC para SCCO (<HTTPError 403: 'Forbidden'>).
+2026-12-31 14:35:10 UTC  Noticias: no pude consultar la SEC para VRNS (<HTTPError 403: 'Forbidden'>).
+2026-12-31 14:35:11 UTC  Noticias: no pude consultar la SEC para MSTR (<HTTPError 403: 'Forbidden'>).
+2026-12-31 14:35:12 UTC  Noticias: no pude consultar la SEC para ERO (<HTTPError 403: 'Forbidden'>).
+2026-12-31 14:35:12 UTC  Noticias: no pude consultar la SEC para PSLV (<HTTPError 403: 'Forbidden'>).
+2026-12-31 14:35:13 UTC  Noticias: no pude consultar la SEC para BMNR (<HTTPError 403: 'Forbidden'>).
+2026-12-31 14:35:13 UTC  Escáner EE. UU. [Apertura EE. UU.]: FCX (+14.7 %, vol. x0.5, noticias +0.16), HBM (+13.3 %, vol. x0.17, noticias +0.16), SCCO (+8.0 %, vol. x0.33, noticias +0.16), ERO (+6.9 %, vol. x0.24, noticias +0.00), VRNS (+0.0 %, vol. x1.86, noticias -0.13), PSLV (+7.0 %, vol. x0.15, noticias +0.00), BMNR (+6.5 %, vol. x0.13, noticias +0.00), MSTR (+7.4 %, vol. x0.26, noticias -0.17)
+2026-12-31 14:45:04 UTC  Escáner EE. UU. [Sesión EE. UU.]: FCX (+13.9 %, vol. x0.74, noticias +0.16), HBM (+12.1 %, vol. x0.33, noticias +0.16), SCCO (+6.6 %, vol. x0.47, noticias +0.16), VRNS (+0.0 %, vol. x1.86, noticias -0.13), ERO (+5.9 %, vol. x0.34, noticias +0.00), PSLV (+6.6 %, vol. x0.2, noticias +0.00), MSTR (+7.0 %, vol. x0.33, noticias -0.17), BMNR (+5.3 %, vol. x0.19, noticias +0.00)
+2026-12-31 14:48:08 UTC  VENTA Solana (stop) a 58.4767  resultado -2.27€  saldo 879.59€
