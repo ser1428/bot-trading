@@ -6221,3 +6221,37 @@
 2026-12-31 16:45:18 UTC  Escáner EE. UU. [Sesión EE. UU.]: FCX (+12.4 %, vol. x1.68, noticias +0.72), HBM (+12.6 %, vol. x1.02, noticias +0.88), SCCO (+5.1 %, vol. x0.8, noticias +0.72), ERO (+5.7 %, vol. x0.74, noticias +0.46), ANT (-7.0 %, vol. x0.25, noticias +0.40), BB (-0.6 %, vol. x1.6, noticias +0.26), IONQ (-3.5 %, vol. x0.91, noticias +0.14), VRNS (+0.0 %, vol. x1.86, noticias -0.12)
 2026-12-31 16:57:56 UTC  Relevo: me apago para que siga la siguiente ejecución (retomará la posición abierta).
 2026-12-31 16:57:58 UTC  Siguiente ejecución en cola.
+2026-12-31 16:58:29 UTC  Noticias: no pude consultar la SEC para SPY (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:58:31 UTC  Noticias: no pude consultar la SEC para QQQ (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:58:32 UTC  Noticias: no pude consultar la SEC para AAPL (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:58:34 UTC  Noticias: no pude consultar la SEC para NVDA (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:58:35 UTC  Noticias: no pude consultar la SEC para TSLA (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:58:37 UTC  Noticias: no pude consultar la SEC para MSFT (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:58:38 UTC  Noticias: no pude consultar la SEC para AMZN (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:58:40 UTC  Noticias: no pude consultar la SEC para META (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:58:41 UTC  Noticias: no pude consultar la SEC para AMD (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:58:43 UTC  Noticias: no pude consultar la SEC para GOOGL (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:58:44 UTC  Noticias: no pude consultar la SEC para AVGO (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:58:46 UTC  Noticias: no pude consultar la SEC para NFLX (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:58:47 UTC  Noticias: no pude consultar la SEC para PLTR (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:58:49 UTC  Noticias: no pude consultar la SEC para MU (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:58:51 UTC  Noticias: no pude consultar la SEC para INTC (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:58:52 UTC  Noticias: no pude consultar la SEC para ORCL (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:58:53 UTC  Noticias: no pude consultar la SEC para UBER (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:58:55 UTC  Noticias: no pude consultar la SEC para JPM (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:58:56 UTC  Noticias: no pude consultar la SEC para XOM (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:58:58 UTC  Noticias: no pude consultar la SEC para LLY (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:58:59 UTC  Noticias: no pude consultar la SEC para SHOP (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:59:00 UTC  Noticias: no pude consultar la SEC para GLD (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:59:02 UTC  Noticias: no pude consultar la SEC para SMH (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:59:02 UTC  Precarga de Sesión EE. UU.: 23 valores listos en 35 s.
+2026-12-31 16:59:03 UTC  Noticias: no pude consultar la SEC para FCX (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:59:03 UTC  Noticias: no pude consultar la SEC para HBM (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:59:04 UTC  Noticias: no pude consultar la SEC para SCCO (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:59:05 UTC  Noticias: no pude consultar la SEC para ERO (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:59:06 UTC  Noticias: no pude consultar la SEC para BB (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:59:07 UTC  Noticias: no pude consultar la SEC para VRNS (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:59:08 UTC  Noticias: no pude consultar la SEC para PSLV (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:59:08 UTC  Noticias: no pude consultar la SEC para IONQ (<HTTPError 403: 'Forbidden'>).
+2026-12-31 16:59:08 UTC  Escáner EE. UU. [Sesión EE. UU.]: FCX (+12.8 %, vol. x1.77, noticias +0.72), HBM (+12.7 %, vol. x1.08, noticias +0.88), SCCO (+5.5 %, vol. x0.85, noticias +0.72), ERO (+5.8 %, vol. x0.76, noticias +0.45), BB (-1.1 %, vol. x1.7, noticias +0.26), IONQ (-3.8 %, vol. x0.95, noticias +0.13), PSLV (+5.4 %, vol. x0.67, noticias +0.00), VRNS (+0.0 %, vol. x1.86, noticias -0.12)
+2026-12-31 16:59:11 UTC  Precarga de Cripto 16:00 UTC: 4 valores listos en 2 s.
