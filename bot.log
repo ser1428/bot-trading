@@ -6258,3 +6258,10 @@
 2026-12-31 17:58:34 UTC  Noticias: no pude consultar la SEC para ANT (<HTTPError 403: 'Forbidden'>).
 2026-12-31 17:58:34 UTC  Escáner EE. UU. [Sesión EE. UU.]: FCX (+12.6 %, vol. x1.97, noticias +0.69), HBM (+12.2 %, vol. x1.33, noticias +0.86), SCCO (+5.0 %, vol. x0.96, noticias +0.69), ERO (+4.8 %, vol. x0.89, noticias +0.43), BB (-1.1 %, vol. x1.85, noticias +0.25), IONQ (-3.5 %, vol. x1.06, noticias +0.39), ANT (-7.1 %, vol. x0.31, noticias +0.38), PSLV (+5.2 %, vol. x0.89, noticias +0.00)
 2026-12-31 18:58:34 UTC  Escáner EE. UU. [Sesión EE. UU.]: FCX (+12.6 %, vol. x2.16, noticias +0.67), HBM (+12.2 %, vol. x1.55, noticias +0.84), SCCO (+5.1 %, vol. x1.05, noticias +0.67), ANT (-6.3 %, vol. x0.36, noticias +0.59), ERO (+4.8 %, vol. x1.02, noticias +0.41), BB (-1.5 %, vol. x1.95, noticias +0.20), IONQ (-3.7 %, vol. x1.17, noticias +0.37), PSLV (+5.3 %, vol. x0.99, noticias +0.00)
+2026-12-31 19:40:04 UTC  --- Cierre EE. UU.: rango 21:00-21:05, entradas hasta 21:35, cierre 21:55 (Madrid)
+2026-12-31 19:40:13 UTC  Precarga de Cierre EE. UU.: 27 valores listos en 8 s.
+2026-12-31 19:40:13 UTC  --- Cripto 20:00 UTC: rango 21:00-21:15, entradas hasta 23:00, cierre 00:50 (Madrid)
+2026-12-31 19:40:13 UTC  Precarga de Cripto 20:00 UTC: 4 valores listos en 0 s.
+2026-12-31 19:50:03 UTC  --- Fin de Cripto 16:00 UTC. Operaciones: 0. Saldo 877.62€
+2026-12-31 19:58:35 UTC  Noticias: no pude consultar la SEC para SLS (<HTTPError 403: 'Forbidden'>).
+2026-12-31 19:58:35 UTC  Escáner EE. UU. [Sesión EE. UU.]: FCX (+12.8 %, vol. x2.38, noticias +0.64), HBM (+12.5 %, vol. x1.73, noticias +0.82), SCCO (+5.0 %, vol. x1.28, noticias +0.64), ERO (+5.2 %, vol. x1.21, noticias +0.39), IONQ (-3.7 %, vol. x1.28, noticias +0.35), BB (-1.3 %, vol. x2.06, noticias +0.19), PSLV (+5.3 %, vol. x1.08, noticias +0.00), SLS (+6.9 %, vol. x0.49, noticias +0.11)
