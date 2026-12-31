@@ -6267,3 +6267,9 @@
 2026-12-31 19:58:35 UTC  Escáner EE. UU. [Sesión EE. UU.]: FCX (+12.8 %, vol. x2.38, noticias +0.64), HBM (+12.5 %, vol. x1.73, noticias +0.82), SCCO (+5.0 %, vol. x1.28, noticias +0.64), ERO (+5.2 %, vol. x1.21, noticias +0.39), IONQ (-3.7 %, vol. x1.28, noticias +0.35), BB (-1.3 %, vol. x2.06, noticias +0.19), PSLV (+5.3 %, vol. x1.08, noticias +0.00), SLS (+6.9 %, vol. x0.49, noticias +0.11)
 2026-12-31 20:05:07 UTC  Escáner EE. UU. [Cierre EE. UU.]: FCX (+13.0 %, vol. x2.4, noticias +0.64), HBM (+12.4 %, vol. x1.76, noticias +0.82), SCCO (+4.9 %, vol. x1.3, noticias +0.64), ERO (+5.2 %, vol. x1.24, noticias +0.39), BB (-1.9 %, vol. x2.09, noticias +0.19), IONQ (-4.0 %, vol. x1.3, noticias +0.35), SLS (+7.3 %, vol. x0.52, noticias +0.10), PSLV (+5.4 %, vol. x1.09, noticias +0.00)
 2026-12-31 20:15:06 UTC  VENTA Hudbay Minerals Inc. (tiempo) a 20.3289  resultado -2.80€  saldo 876.79€
+2026-12-31 20:15:15 UTC  21:15 Madrid: Tesla (ruptura_30m) tiene nota 0.56 y ahora se exige 0.70.
+2026-12-31 20:15:16 UTC  21:15 Madrid: AMD (ruptura_30m) tiene nota 0.39 y ahora se exige 0.70.
+2026-12-31 20:15:16 UTC  21:15 Madrid: Uber (maximo_dia) tiene nota 0.48 y ahora se exige 0.70.
+2026-12-31 20:15:16 UTC    SELLAS Life Sciences Group, Inc: Noticias +0.11: titulares +0.11 (1 con tono): «SELLAS Life Sciences Group (SLS) Could Be 75% Undervalued As SLS009 Approval Plans Come In» → nota de la señal 0.74 → 0.77
+2026-12-31 20:15:16 UTC    SELLAS Life Sciences Group, Inc: Time Machine (59 días, 5000 simulaciones): objetivo antes 1 % · stop antes 21 % · ninguno 78 % · media -0.01 % antes de costes
+2026-12-31 20:15:16 UTC  COMPRA SELLAS Life Sciences Group, Inc [Sesión EE. UU.] 438.39€ a 10.3181 | stop 10.1333 | objetivo 10.6877 | nota 0.77 | riesgo 1.1%

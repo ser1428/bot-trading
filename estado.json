@@ -1,7 +1,33 @@
 {
   "saldo_simulacion": 876.7851,
   "racha_perdidas": 3,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "SLS",
+    "nombre": "SELLAS Life Sciences Group, Inc",
+    "region": "US",
+    "ventana": "eeuu_sesion",
+    "hora_entrada": "2026-12-31T20:15:16.843192+00:00",
+    "precio_entrada": 10.318094080257415,
+    "importe_eur": 438.39,
+    "comision_entrada": 1.0,
+    "stop": 10.133281812918044,
+    "objetivo": 10.687718614936157,
+    "puntuacion": 0.77,
+    "riesgo_pct": 1.12,
+    "analisis": {
+      "tipo": "maximo_dia",
+      "tecnica": 0.93,
+      "mercado": 0.5,
+      "noticias": "Noticias +0.11: titulares +0.11 (1 con tono): «SELLAS Life Sciences Group (SLS) Could Be 75% Undervalued As SLS009 Approval Plans Come In» → nota de la señal 0.74 → 0.77",
+      "nota_tecnica": 0.743,
+      "nota_noticias": 0.105,
+      "tm_objetivo_pct": 1.4,
+      "tm_stop_pct": 20.8,
+      "tm_ninguno_pct": 77.8,
+      "tm_media_pct": -0.008,
+      "tm_dias": 59
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -72,7 +98,7 @@
     },
     "eeuu_sesion": {
       "dia": "2026-12-31",
-      "ops": 1,
+      "ops": 2,
       "anunciada": true,
       "terminada": false
     }
@@ -81,7 +107,7 @@
     "fecha": "2026-12-31",
     "saldo_inicio": 882.0637858493969,
     "ops_grupo": {
-      "US": 1,
+      "US": 2,
       "CRIPTO": 3,
       "EUROPA": 0
     }
