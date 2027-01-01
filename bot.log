@@ -6322,3 +6322,7 @@
 2027-01-01 03:40:05 UTC  Precarga de Cripto 04:00 UTC: 4 valores listos en 0 s.
 2027-01-01 03:49:05 UTC  Relevo: me apago para que siga la siguiente ejecución.
 2027-01-01 03:49:06 UTC  Siguiente ejecución en cola.
+2027-01-01 03:49:30 UTC  Precarga de Cripto 00:00 UTC: 4 valores listos en 2 s.
+2027-01-01 03:49:30 UTC  Precarga de Cripto 04:00 UTC: 4 valores listos en 0 s.
+2027-01-01 03:50:00 UTC  --- Fin de Cripto 00:00 UTC. Operaciones: 0. Saldo 872.82€
+2027-01-01 04:15:13 UTC  05:15 Madrid: sin señal (4 valores revisados en Cripto 04:00 UTC).
