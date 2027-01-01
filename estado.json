@@ -1,7 +1,30 @@
 {
   "saldo_simulacion": 872.8232,
   "racha_perdidas": 4,
-  "posicion": null,
+  "posicion": {
+    "simbolo": "BTC/EUR",
+    "nombre": "Bitcoin",
+    "region": "CRIPTO",
+    "ventana": "cripto_04",
+    "hora_entrada": "2027-01-01T04:20:04.732942+00:00",
+    "precio_entrada": 46783.38,
+    "importe_eur": 130.92,
+    "comision_entrada": 0.3273,
+    "stop": 46315.5462,
+    "objetivo": 47719.04759999999,
+    "puntuacion": 0.59,
+    "riesgo_pct": 0.22,
+    "analisis": {
+      "tipo": "rebote_vwap",
+      "tecnica": 0.48,
+      "mercado": 1.0,
+      "tm_objetivo_pct": 6.9,
+      "tm_stop_pct": 35.6,
+      "tm_ninguno_pct": 57.5,
+      "tm_media_pct": -0.018,
+      "tm_dias": 59
+    }
+  },
   "parado": false,
   "ventanas": {
     "europa_apertura": {
@@ -36,7 +59,7 @@
     },
     "cripto_04": {
       "dia": "2027-01-01",
-      "ops": 0,
+      "ops": 1,
       "anunciada": true,
       "terminada": false
     },
@@ -82,7 +105,7 @@
     "saldo_inicio": 872.8232,
     "ops_grupo": {
       "US": 0,
-      "CRIPTO": 0,
+      "CRIPTO": 1,
       "EUROPA": 0
     }
   }

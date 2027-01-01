@@ -6326,3 +6326,5 @@
 2027-01-01 03:49:30 UTC  Precarga de Cripto 04:00 UTC: 4 valores listos en 0 s.
 2027-01-01 03:50:00 UTC  --- Fin de Cripto 00:00 UTC. Operaciones: 0. Saldo 872.82€
 2027-01-01 04:15:13 UTC  05:15 Madrid: sin señal (4 valores revisados en Cripto 04:00 UTC).
+2027-01-01 04:20:04 UTC    Bitcoin: Time Machine (59 días, 5000 simulaciones): objetivo antes 7 % · stop antes 36 % · ninguno 57 % · media -0.02 % antes de costes
+2027-01-01 04:20:04 UTC  COMPRA Bitcoin [Cripto 04:00 UTC] 130.92€ a 46783.3800 | stop 46315.5462 | objetivo 47719.0476 | nota 0.59 | riesgo 0.2%
