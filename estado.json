@@ -72,7 +72,7 @@
     "cripto_12": {
       "dia": "2027-01-01",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "cripto_16": {
