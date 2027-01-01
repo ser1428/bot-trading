@@ -6731,3 +6731,13 @@
 2027-01-01 19:40:14 UTC  --- Cripto 20:00 UTC: rango 21:00-21:15, entradas hasta 23:00, cierre 00:50 (Madrid)
 2027-01-01 19:40:14 UTC  Precarga de Cripto 20:00 UTC: 4 valores listos en 0 s.
 2027-01-01 19:41:18 UTC  20:41 Madrid: sin señal (31 valores revisados en Sesión EE. UU.).
+2027-01-01 19:45:34 UTC  Escáner EE. UU. [Sesión EE. UU.]: FCX (+12.5 %, vol. x3.08, noticias +0.63), CRBG (-0.3 %, vol. x6.29, noticias +0.00), HBM (+13.1 %, vol. x2.23, noticias +0.26), IONQ (-4.2 %, vol. x3.55, noticias +0.12), SCCO (+4.5 %, vol. x1.76, noticias +0.51), BB (-0.8 %, vol. x2.35, noticias +0.21), ERO (+5.0 %, vol. x1.56, noticias +0.10), SLS (+7.5 %, vol. x0.93, noticias +0.00)
+2027-01-01 19:46:39 UTC  20:46 Madrid: sin señal (31 valores revisados en Sesión EE. UU.).
+2027-01-01 19:50:08 UTC  --- Fin de Cripto 16:00 UTC. Operaciones: 0. Saldo 870.49€
+2027-01-01 19:51:55 UTC  20:51 Madrid: sin señal (31 valores revisados en Sesión EE. UU.).
+2027-01-01 19:57:10 UTC  20:57 Madrid: sin señal (31 valores revisados en Sesión EE. UU.).
+2027-01-01 20:02:27 UTC  21:02 Madrid: sin señal (31 valores revisados en Sesión EE. UU.).
+2027-01-01 20:05:07 UTC  Escáner EE. UU. [Cierre EE. UU.]: FCX (+12.5 %, vol. x3.08, noticias +0.63), CRBG (-0.3 %, vol. x6.29, noticias +0.00), HBM (+13.1 %, vol. x2.23, noticias +0.25), IONQ (-4.2 %, vol. x3.55, noticias +0.12), SCCO (+4.5 %, vol. x1.76, noticias +0.50), BB (-0.8 %, vol. x2.35, noticias +0.21), ERO (+5.0 %, vol. x1.56, noticias +0.10), SLS (+7.5 %, vol. x0.93, noticias +0.00)
+2027-01-01 20:05:28 UTC  Sin datos de BTC/EUR: RequestTimeout('bitvavo GET https://api.bitvavo.com/v2/BTC-EUR/candles?interval=1m&limit=1000')
+2027-01-01 20:06:03 UTC  Relevo: me apago para que siga la siguiente ejecución.
+2027-01-01 20:06:04 UTC  Siguiente ejecución en cola.
