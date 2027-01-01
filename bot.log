@@ -6472,3 +6472,51 @@
 2027-01-01 14:10:24 UTC  --- Sesión EE. UU.: rango 15:30-15:45, entradas hasta 21:30, cierre 21:55 (Madrid)
 2027-01-01 14:10:24 UTC  Precarga de Sesión EE. UU.: 23 valores listos en 0 s.
 2027-01-01 14:34:44 UTC  VENTA Solana (stop) a 57.2174  resultado -2.10€  saldo 870.49€
+2027-01-01 14:34:47 UTC  15:34 Madrid: BBVA (maximo_dia) tiene nota 0.61 y ahora se exige 0.68.
+2027-01-01 14:34:47 UTC  15:34 Madrid: Repsol (ruptura_30m) tiene nota 0.51 y ahora se exige 0.68.
+2027-01-01 14:34:47 UTC  15:34 Madrid: sin señal (14 valores revisados en Sesión Europa).
+2027-01-01 14:35:09 UTC  Noticias: no pude consultar la SEC para CRBG (<HTTPError 403: 'Forbidden'>).
+2027-01-01 14:35:11 UTC  Noticias: no pude consultar la SEC para FCX (<HTTPError 403: 'Forbidden'>).
+2027-01-01 14:35:12 UTC  Noticias: no pude consultar la SEC para HBM (<HTTPError 403: 'Forbidden'>).
+2027-01-01 14:35:13 UTC  Noticias: no pude consultar la SEC para IONQ (<HTTPError 403: 'Forbidden'>).
+2027-01-01 14:35:15 UTC  Noticias: no pude consultar la SEC para SCCO (<HTTPError 403: 'Forbidden'>).
+2027-01-01 14:35:16 UTC  Noticias: no pude consultar la SEC para ERO (<HTTPError 403: 'Forbidden'>).
+2027-01-01 14:35:17 UTC  Noticias: no pude consultar la SEC para BB (<HTTPError 403: 'Forbidden'>).
+2027-01-01 14:35:18 UTC  Noticias: no pude consultar la SEC para SLS (<HTTPError 403: 'Forbidden'>).
+2027-01-01 14:35:18 UTC  Escáner EE. UU. [Apertura EE. UU.]: FCX (+12.5 %, vol. x3.08, noticias +0.78), CRBG (-0.3 %, vol. x6.29, noticias +0.00), HBM (+13.1 %, vol. x2.23, noticias +0.37), IONQ (-4.2 %, vol. x3.55, noticias +0.17), SCCO (+4.5 %, vol. x1.76, noticias +0.66), BB (-0.8 %, vol. x2.35, noticias +0.28), ERO (+5.0 %, vol. x1.56, noticias +0.14), SLS (+7.5 %, vol. x0.93, noticias +0.00)
+2027-01-01 14:35:22 UTC  Aviso: los precios de S&P 500 (SPY) llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Nasdaq 100 (QQQ) llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Apple llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Nvidia llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Tesla llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Microsoft llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Amazon llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Meta llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de AMD llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Alphabet llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Broadcom llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Netflix llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Palantir llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Micron llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Intel llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Oracle llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Uber llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de JPMorgan llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Exxon Mobil llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Eli Lilly llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Shopify llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Oro (GLD) llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Semiconductores (SMH) llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Freeport-McMoRan, Inc. llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Corebridge Financial Inc. llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Hudbay Minerals Inc. llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de IonQ, Inc. llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Southern Copper Corporation llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de BlackBerry Limited llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de Ero Copper Corp. llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  Aviso: los precios de SELLAS Life Sciences Group, Inc llegan con 1056 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 14:35:22 UTC  15:35 Madrid: BBVA (maximo_dia) tiene nota 0.61 y ahora se exige 0.68.
+2027-01-01 14:35:22 UTC  15:35 Madrid: Repsol (ruptura_30m) tiene nota 0.51 y ahora se exige 0.68.
+2027-01-01 14:39:58 UTC  15:39 Madrid: sin señal (18 valores revisados en Apertura EE. UU., Sesión Europa).
+2027-01-01 14:40:18 UTC  Relevo: me apago para que siga la siguiente ejecución.
+2027-01-01 14:40:19 UTC  Siguiente ejecución en cola.
