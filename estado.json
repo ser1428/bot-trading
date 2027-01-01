@@ -1,30 +1,7 @@
 {
-  "saldo_simulacion": 872.593,
-  "racha_perdidas": 0,
-  "posicion": {
-    "simbolo": "SOL/EUR",
-    "nombre": "Solana",
-    "region": "CRIPTO",
-    "ventana": "cripto_12",
-    "hora_entrada": "2027-01-01T13:10:05.557775+00:00",
-    "precio_entrada": 57.8599155,
-    "importe_eur": 130.89,
-    "comision_entrada": 0.327225,
-    "stop": 57.281316345,
-    "objetivo": 59.017113810000005,
-    "puntuacion": 0.72,
-    "riesgo_pct": 0.23,
-    "analisis": {
-      "tipo": "ruptura_30m",
-      "tecnica": 1.0,
-      "mercado": 1.0,
-      "tm_objetivo_pct": 20.9,
-      "tm_stop_pct": 58.9,
-      "tm_ninguno_pct": 20.2,
-      "tm_media_pct": -0.093,
-      "tm_dias": 59
-    }
-  },
+  "saldo_simulacion": 870.4886,
+  "racha_perdidas": 1,
+  "posicion": null,
   "parado": false,
   "ventanas": {
     "europa_apertura": {
