@@ -78,12 +78,7 @@
     }
   },
   "dia": {
-    "fecha": "2027-01-01",
-    "saldo_inicio": 872.8232,
-    "ops_grupo": {
-      "US": 0,
-      "CRIPTO": 3,
-      "EUROPA": 0
-    }
+    "fecha": "2027-01-02",
+    "saldo_inicio": 870.4886
   }
 }
