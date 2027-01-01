@@ -6741,3 +6741,76 @@
 2027-01-01 20:05:28 UTC  Sin datos de BTC/EUR: RequestTimeout('bitvavo GET https://api.bitvavo.com/v2/BTC-EUR/candles?interval=1m&limit=1000')
 2027-01-01 20:06:03 UTC  Relevo: me apago para que siga la siguiente ejecución.
 2027-01-01 20:06:04 UTC  Siguiente ejecución en cola.
+2027-01-01 20:06:34 UTC  Noticias: no pude consultar la SEC para SPY (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:35 UTC  Noticias: no pude consultar la SEC para QQQ (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:36 UTC  Noticias: no pude consultar la SEC para AAPL (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:37 UTC  Noticias: no pude consultar la SEC para NVDA (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:38 UTC  Noticias: no pude consultar la SEC para TSLA (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:39 UTC  Noticias: no pude consultar la SEC para MSFT (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:40 UTC  Noticias: no pude consultar la SEC para AMZN (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:41 UTC  Noticias: no pude consultar la SEC para META (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:42 UTC  Noticias: no pude consultar la SEC para AMD (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:43 UTC  Noticias: no pude consultar la SEC para GOOGL (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:45 UTC  Noticias: no pude consultar la SEC para AVGO (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:46 UTC  Noticias: no pude consultar la SEC para NFLX (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:47 UTC  Noticias: no pude consultar la SEC para PLTR (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:47 UTC  Noticias: no pude consultar la SEC para MU (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:48 UTC  Noticias: no pude consultar la SEC para INTC (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:49 UTC  Noticias: no pude consultar la SEC para ORCL (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:50 UTC  Noticias: no pude consultar la SEC para UBER (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:51 UTC  Noticias: no pude consultar la SEC para JPM (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:52 UTC  Noticias: no pude consultar la SEC para XOM (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:53 UTC  Noticias: no pude consultar la SEC para LLY (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:54 UTC  Noticias: no pude consultar la SEC para SHOP (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:55 UTC  Noticias: no pude consultar la SEC para GLD (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:56 UTC  Noticias: no pude consultar la SEC para SMH (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:57 UTC  Precarga de Cierre EE. UU.: 27 valores listos en 25 s.
+2027-01-01 20:06:58 UTC  Noticias: no pude consultar la SEC para CRBG (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:59 UTC  Noticias: no pude consultar la SEC para FCX (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:06:59 UTC  Noticias: no pude consultar la SEC para HBM (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:07:00 UTC  Noticias: no pude consultar la SEC para IONQ (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:07:01 UTC  Noticias: no pude consultar la SEC para SCCO (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:07:01 UTC  Noticias: no pude consultar la SEC para ERO (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:07:02 UTC  Noticias: no pude consultar la SEC para BB (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:07:03 UTC  Noticias: no pude consultar la SEC para SLS (<HTTPError 403: 'Forbidden'>).
+2027-01-01 20:07:03 UTC  Escáner EE. UU. [Cierre EE. UU.]: FCX (+12.5 %, vol. x3.08, noticias +0.62), CRBG (-0.3 %, vol. x6.29, noticias +0.00), HBM (+13.1 %, vol. x2.23, noticias +0.25), IONQ (-4.2 %, vol. x3.55, noticias +0.12), SCCO (+4.5 %, vol. x1.76, noticias +0.50), BB (-0.8 %, vol. x2.35, noticias +0.21), ERO (+5.0 %, vol. x1.56, noticias +0.10), SLS (+7.5 %, vol. x0.93, noticias +0.00)
+2027-01-01 20:07:03 UTC  Precarga de Sesión EE. UU.: 23 valores listos en 0 s.
+2027-01-01 20:07:04 UTC  Escáner EE. UU. [Sesión EE. UU.]: FCX (+12.5 %, vol. x3.08, noticias +0.62), CRBG (-0.3 %, vol. x6.29, noticias +0.00), HBM (+13.1 %, vol. x2.23, noticias +0.25), IONQ (-4.2 %, vol. x3.55, noticias +0.12), SCCO (+4.5 %, vol. x1.76, noticias +0.50), BB (-0.8 %, vol. x2.35, noticias +0.21), ERO (+5.0 %, vol. x1.56, noticias +0.10), SLS (+7.5 %, vol. x0.93, noticias +0.00)
+2027-01-01 20:07:04 UTC  Precarga de Cripto 20:00 UTC: 4 valores listos en 0 s.
+2027-01-01 20:07:08 UTC  Aviso: los precios de S&P 500 (SPY) llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Nasdaq 100 (QQQ) llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Apple llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Nvidia llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Tesla llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Microsoft llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Amazon llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Meta llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de AMD llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Alphabet llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Broadcom llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Netflix llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Palantir llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Micron llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Intel llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Oracle llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Uber llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de JPMorgan llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Exxon Mobil llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Eli Lilly llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Shopify llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Oro (GLD) llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Semiconductores (SMH) llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Freeport-McMoRan, Inc. llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Corebridge Financial Inc. llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Hudbay Minerals Inc. llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de IonQ, Inc. llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Southern Copper Corporation llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de BlackBerry Limited llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de Ero Copper Corp. llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  Aviso: los precios de SELLAS Life Sciences Group, Inc llegan con 1388 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 20:07:08 UTC  21:07 Madrid: sin señal (34 valores revisados en Cierre EE. UU., Sesión EE. UU.).
+2027-01-01 20:11:42 UTC  21:11 Madrid: sin señal (34 valores revisados en Cierre EE. UU., Sesión EE. UU.).
+2027-01-01 20:16:53 UTC  21:16 Madrid: sin señal (38 valores revisados en Cierre EE. UU., Sesión EE. UU., Cripto 20:00 UTC).
+2027-01-01 20:21:59 UTC  21:21 Madrid: sin señal (38 valores revisados en Cierre EE. UU., Sesión EE. UU., Cripto 20:00 UTC).
+2027-01-01 20:27:05 UTC  21:27 Madrid: sin señal (38 valores revisados en Cierre EE. UU., Sesión EE. UU., Cripto 20:00 UTC).
+2027-01-01 20:32:16 UTC  21:32 Madrid: sin señal (7 valores revisados en Cierre EE. UU., Cripto 20:00 UTC).
