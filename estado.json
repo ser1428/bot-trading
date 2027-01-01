@@ -25,7 +25,7 @@
     "eeuu_cierre": {
       "dia": "2027-01-01",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "cripto_00": {
@@ -61,7 +61,7 @@
     "cripto_20": {
       "dia": "2027-01-01",
       "ops": 0,
-      "anunciada": false,
+      "anunciada": true,
       "terminada": false
     },
     "europa_sesion": {
