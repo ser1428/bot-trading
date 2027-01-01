@@ -6336,3 +6336,26 @@
 2027-01-01 07:40:18 UTC  Precarga de Cripto 08:00 UTC: 4 valores listos en 0 s.
 2027-01-01 07:50:07 UTC  --- Fin de Cripto 04:00 UTC. Operaciones: 1. Saldo 873.06€
 2027-01-01 07:50:07 UTC  VENTA Bitcoin (cierre_sesion) a 46845.5655  resultado -0.48€  saldo 872.34€
+2027-01-01 08:05:10 UTC  Aviso: los precios de Banco Santander llegan con 1140 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 08:05:10 UTC  Aviso: los precios de BBVA llegan con 1136 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 08:05:10 UTC  Aviso: los precios de Inditex llegan con 1144 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 08:05:10 UTC  Aviso: los precios de Iberdrola llegan con 1136 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 08:05:10 UTC  Aviso: los precios de Telefónica llegan con 1143 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 08:05:10 UTC  Aviso: los precios de Repsol llegan con 1140 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 08:05:10 UTC  Aviso: los precios de Shell llegan con 1176 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 08:05:10 UTC  Aviso: los precios de AstraZeneca llegan con 1176 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 08:05:10 UTC  Aviso: los precios de HSBC llegan con 1176 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 08:05:10 UTC  Aviso: los precios de BP llegan con 1176 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 08:05:10 UTC  Aviso: los precios de Unilever llegan con 1176 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 08:05:10 UTC  Aviso: los precios de SAP llegan con 2577 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 08:05:10 UTC  Aviso: los precios de Siemens llegan con 2577 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 08:05:10 UTC  Aviso: los precios de Allianz llegan con 2580 min de retraso (Yahoo Finance). Las señales de este valor no son en directo.
+2027-01-01 08:05:10 UTC  09:05 Madrid: sin señal (4 valores revisados en Apertura Europa).
+2027-01-01 08:08:40 UTC  09:08 Madrid: XRP (ruptura_apertura) tiene nota 0.56 y ahora se exige 0.65.
+2027-01-01 08:10:25 UTC  09:10 Madrid: sin señal (4 valores revisados en Apertura Europa).
+2027-01-01 08:11:28 UTC  09:11 Madrid: XRP (ruptura_apertura) tiene nota 0.63 y ahora se exige 0.65.
+2027-01-01 08:15:19 UTC  09:15 Madrid: XRP (ruptura_apertura) tiene nota 0.43 y ahora se exige 0.65.
+2027-01-01 08:15:19 UTC  09:15 Madrid: BBVA (maximo_dia) tiene nota 0.61 y ahora se exige 0.68.
+2027-01-01 08:15:20 UTC  09:15 Madrid: Repsol (ruptura_30m) tiene nota 0.51 y ahora se exige 0.68.
+2027-01-01 08:15:41 UTC  09:15 Madrid: sin señal (22 valores revisados en Apertura Europa, Sesión Europa, Cripto 08:00 UTC).
+2027-01-01 08:18:50 UTC  09:18 Madrid: Bitcoin (ruptura_apertura) tiene nota 0.59 y ahora se exige 0.65.
