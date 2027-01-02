@@ -29,10 +29,10 @@
       "terminada": true
     },
     "cripto_00": {
-      "dia": "2027-01-01",
+      "dia": "2027-01-02",
       "ops": 0,
       "anunciada": true,
-      "terminada": true
+      "terminada": false
     },
     "cripto_04": {
       "dia": "2027-01-01",
@@ -62,7 +62,7 @@
       "dia": "2027-01-01",
       "ops": 0,
       "anunciada": true,
-      "terminada": false
+      "terminada": true
     },
     "europa_sesion": {
       "dia": "2027-01-01",
@@ -79,6 +79,11 @@
   },
   "dia": {
     "fecha": "2027-01-02",
-    "saldo_inicio": 870.4886
+    "saldo_inicio": 870.4886,
+    "ops_grupo": {
+      "US": 0,
+      "CRIPTO": 0,
+      "EUROPA": 0
+    }
   }
 }

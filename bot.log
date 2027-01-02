@@ -6835,3 +6835,7 @@
 2027-01-01 21:45:02 UTC  22:45 Madrid: sin señal (0 valores revisados en Cripto 20:00 UTC).
 2027-01-01 21:50:13 UTC  22:50 Madrid: sin señal (0 valores revisados en Cripto 20:00 UTC).
 2027-01-01 21:55:23 UTC  22:55 Madrid: sin señal (0 valores revisados en Cripto 20:00 UTC).
+2027-01-01 23:50:05 UTC  --- Fin de Cripto 20:00 UTC. Operaciones: 0. Saldo 870.49€
+2027-01-01 23:50:05 UTC  Esperando a Cripto 00:00 UTC (02-01 01:00 Madrid).
+2027-01-02 00:00:05 UTC  --- Cripto 00:00 UTC: rango 01:00-01:15, entradas hasta 03:00, cierre 04:50 (Madrid)
+2027-01-02 00:00:06 UTC  Precarga de Cripto 00:00 UTC: 4 valores listos en 1 s.
